@@ -24,6 +24,9 @@ public class RoleTests(GatewayFixture gateway)
     [InlineData("GET", "/api/officine/rejets")]
     [InlineData("GET", "/api/officine/bordereaux")]
     [InlineData("GET", "/api/officine/bordereaux/123")]
+    [InlineData("GET", "/api/officine/suivi")]
+    [InlineData("GET", "/api/officine/bordereaux/123/paiement")]
+    [InlineData("POST", "/api/officine/bordereaux/123/annulations")]
     [InlineData("GET", "/api/officine/watchlist")]
     [InlineData("GET", "/api/devices")]
     [InlineData("POST", "/api/devices/code")]
@@ -34,7 +37,11 @@ public class RoleTests(GatewayFixture gateway)
         var pharmacy = await gateway.RegisterAsync(GatewayFixture.CreateLicense());
         var (staff, _) = await LinkPhoneAsync(pharmacy.AgentKey, "Comptoir", DeviceRoles.Staff);
 
-        var response = await staff.SendAsync(new HttpRequestMessage(new HttpMethod(method), route));
+        // A route with a JSON body only matches a JSON request: send one, so it is the role that refuses.
+        var request = new HttpRequestMessage(new HttpMethod(method), route);
+        if (method == "POST")
+            request.Content = new StringContent("{}", System.Text.Encoding.UTF8, "application/json");
+        var response = await staff.SendAsync(request);
 
         response.StatusCode.Should().Be(HttpStatusCode.Forbidden);
         (await staff.GetAsync("/api/officine/status")).StatusCode.Should().Be(HttpStatusCode.OK);

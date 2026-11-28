@@ -12,6 +12,8 @@ builder.Services.AddWindowsService(o => o.ServiceName = "CHIFA.Agent");
 builder.Services.AddOptions<AgentOptions>().BindConfiguration(AgentOptions.Section).ValidateDataAnnotations().ValidateOnStart();
 builder.Services.AddSingleton<AgentHandlers>();
 builder.Services.AddHostedService<AgentWorker>();
+builder.Services.AddHostedService(sp => new CHIFA.Agent.Paiements.PaiementSyncWorker(
+    sp.GetRequiredService<AgentHandlers>().Paiements, sp.GetRequiredService<ILogger<CHIFA.Agent.Paiements.PaiementSyncWorker>>()));
 builder.Services.AddOptions<ChifaDbOptions>().BindConfiguration(ChifaDbOptions.Section);
 builder.Services.AddHostedService<ChifaServerStarter>();
 

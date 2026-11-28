@@ -401,8 +401,9 @@ POST /factures/{num}/annulation
 
 ### 8.2 الهاتف (CHIFA.Mobile)
 
-- صفحة **Rejets et paiements** تصبح «Suivi des paiements»: بطاقة Solde في الأعلى + chips للمراحل + نفس البطاقات مع وسم المرحلة.
-- صفحة **Bordereau N°**: خط المراحل، الأرقام، قائمة الفواتير بوسم الحالة، chips فلتر (Toutes / Rejetées / Partielles / Payées / Annulées)، قسم «Autres factures»، زر «Actualiser» (يستدعي `refresh=true`).
+- صفحة **`/rejets`** (Rejets et paiements): بطاقة Solde في الأعلى + فترات (3/6/12 شهراً، سنتان) + فلاتر (Tous / Avec rejets / En paiement / Payés / Reçus CNAS) + بطاقة لكل bordereau بمرحلته وعدد المرفوضة والجزئية. كل بطاقة تفتح `/rejets/{num}`. إذا كان الـagent قديماً تُعرض القائمة القديمة (`RejetsLegacy`).
+- صفحة **`/rejets/{num}` (RejetDetails)**: المبلغ غير المدفوع، التواريخ، زر «Interroger la CNAS maintenant»، الفواتير المرفوضة والجزئية أولاً (فلاتر Rejets / Payées / Annulées / Toutes)، إلغاء/استرجاع مع السبب، وقسم «Autres factures payées» (دفعتها CNAS وليست في هذا الـbordereau).
+- صفحة **`/bordereaux/{num}`**: زر «Paiement facture par facture (CNAS)» يفتح الصفحة السابقة.
 - بطاقة الفاتورة: ضغط مطوّل أو زر «⋯» → Annuler / Restaurer مع السبب.
 - إن كان الـagent قديماً (method غير معروفة) → نرجع للعرض الحالي بدون أخطاء.
 

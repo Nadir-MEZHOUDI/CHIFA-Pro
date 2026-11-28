@@ -88,6 +88,23 @@ public sealed class Api(HttpClient http, Session session, NavigationManager nav)
 
     public Task<Page<Bordereau>> BordereauxAsync(Period period, int skip) => PageAsync<Bordereau>("bordereaux", period, skip);
 
+    /// <summary>Bordereaux with their CNAS payment stage, and the Solde. An agent older than this feature fails.</summary>
+    public Task<SuiviPage> SuiviAsync(Period period, EtapeBordereau? etape, bool rejets, int skip) =>
+        GetAsync<SuiviPage>($"api/officine/suivi?{period.Query}&skip={skip}&take={PageSize}&rejets={(rejets ? "true" : "false")}"
+            + (etape is { } e ? $"&etape={e}" : ""));
+
+    /// <param name="refresh">Ask the CNAS now; slower.</param>
+    public Task<SuiviDetail?> PaiementAsync(string numBord, bool refresh = false) =>
+        GetAsync<SuiviDetail?>($"api/officine/bordereaux/{Uri.EscapeDataString(numBord)}/paiement?refresh={(refresh ? "true" : "false")}");
+
+    /// <returns>The bordereau again, with its totals without (or with) this facture.</returns>
+    public async Task<SuiviDetail> AnnulerFactureAsync(string numBord, string numFact, bool annulee, string? motif)
+    {
+        using var response = await SendAsync(HttpMethod.Post, $"api/officine/bordereaux/{Uri.EscapeDataString(numBord)}/annulations",
+            new AnnulationRequest(numFact, numBord, annulee, motif));
+        return (await response.Content.ReadFromJsonAsync<SuiviDetail>(JsonSerializerOptions.Web))!;
+    }
+
     public Task<BordereauDetail?> BordereauAsync(string numBord) =>
         GetAsync<BordereauDetail?>($"api/officine/bordereaux/{Uri.EscapeDataString(numBord)}");
 

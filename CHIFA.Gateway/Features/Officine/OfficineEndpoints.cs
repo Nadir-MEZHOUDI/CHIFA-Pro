@@ -64,6 +64,20 @@ public static class OfficineEndpoints
         owner.MapGet("/bordereaux/{numBord}", (string numBord, ClaimsPrincipal user, AgentInvoker agent, CancellationToken ct) =>
             agent.InvokeAsync(user.GetPharmacyId(), AgentMethods.GetBordereau, numBord, ct));
 
+        // CNAS payment follow-up: stage of each bordereau, and each facture paid, partly paid or rejected.
+        owner.MapGet("/suivi", (DateTime? from, DateTime? to, EtapeBordereau? etape, bool? rejets, int? skip, int? take,
+                ClaimsPrincipal user, AgentInvoker agent, CancellationToken ct) =>
+            agent.InvokeAsync(user.GetPharmacyId(), AgentMethods.GetSuiviBordereaux,
+                new SuiviQuery(from, to, etape, rejets ?? false, skip ?? 0, take ?? PageQuery.DefaultTake), ct));
+        owner.MapGet("/bordereaux/{numBord}/paiement", (string numBord, bool? refresh, ClaimsPrincipal user, AgentInvoker agent, CancellationToken ct) =>
+            agent.InvokeAsync(user.GetPharmacyId(), AgentMethods.GetPaiementBordereau, new PaiementQuery(numBord, refresh ?? false), ct));
+        owner.MapPost("/bordereaux/{numBord}/annulations", (string numBord, AnnulationRequest request, ClaimsPrincipal user, AgentInvoker agent, CancellationToken ct) =>
+            request.Motif?.Length > AnnulationRequest.MaxMotif
+                ? Task.FromResult(Results.Problem(statusCode: StatusCodes.Status400BadRequest, title: "Motif trop long."))
+                // The bordereau comes from the route and the author from the token, whatever the body says.
+                : agent.InvokeAsync(user.GetPharmacyId(), AgentMethods.SaveAnnulation,
+                    request with { NumBord = numBord, Par = $"Téléphone ({user.Identity?.Name ?? user.FindFirstValue("name") ?? "?"})" }, ct));
+
         owner.MapGet("/stats/recent", (ClaimsPrincipal user, AgentInvoker agent, CancellationToken ct) =>
             agent.InvokeAsync(user.GetPharmacyId(), AgentMethods.GetRecentDays, null, ct));
         owner.MapGet("/stats/{kind}", async (string kind, DateTime? from, DateTime? to, ClaimsPrincipal user, AgentInvoker agent, CancellationToken ct) =>

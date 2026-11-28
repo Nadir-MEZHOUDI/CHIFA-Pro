@@ -31,6 +31,11 @@ else
 
     <BordereauTags B="b" />
 
+    @if (!b.EstOuvert && b.PaiementSuivi)
+    {
+        <a class="button secondary wide" href="@Rejets.UrlOf(NumBord)">Paiement facture par facture (CNAS)</a>
+    }
+
     <section class="kpis">
         <div class="card kpi"><span class="label">Viré</span><span class="value">@Fmt.Money(b.Virment)</span></div>
         <div class="card kpi"><span class="label">Rejeté</span><span class="value @(rejete > 0 ? "bad-text" : "")">@(rejete is { } r ? Fmt.Money(r) : "—")</span></div>

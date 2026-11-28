@@ -31,6 +31,51 @@ public class PaiementStore(LocalDb db)
         return await ctx.PaiementsBordereaux.AsNoTracking().Where(p => nums.Contains(p.NumBord)).ToDictionaryAsync(p => p.NumBord);
     }
 
+    /// <summary>The saved answers of several bordereaux with their journal lines, and their cancelled factures.</summary>
+    public async Task<(Dictionary<string, PaiementBordereau> Etats, ILookup<string, LigneJournal> Lignes, ILookup<string, string> Annulees)>
+        GetManyAsync(IReadOnlyCollection<string> numBords)
+    {
+        await using var ctx = await db.CreateDbContextAsync();
+        var etats = await ctx.PaiementsBordereaux.AsNoTracking().Where(p => numBords.Contains(p.NumBord)).ToDictionaryAsync(p => p.NumBord);
+        var lignes = (await ctx.LignesJournal.AsNoTracking().Where(l => numBords.Contains(l.NumBord)).ToListAsync())
+            .ToLookup(l => l.NumBord);
+        var annulees = (await ctx.AnnulationsFactures.AsNoTracking().Where(a => a.Annulee && numBords.Contains(a.NumBord)).ToListAsync())
+            .ToLookup(a => a.NumBord, a => PaiementCalculator.Normalize(a.NumFact));
+        return (etats, lignes, annulees);
+    }
+
+    public async Task<List<AnnulationFacture>> GetAnnulationsAsync(string numBord)
+    {
+        await using var ctx = await db.CreateDbContextAsync();
+        return await ctx.AnnulationsFactures.AsNoTracking().Where(a => a.NumBord == numBord && a.Annulee).ToListAsync();
+    }
+
+    public async Task<string?> GetSettingAsync(string key)
+    {
+        await using var ctx = await db.CreateDbContextAsync();
+        return (await ctx.Settings.AsNoTracking().FirstOrDefaultAsync(s => s.Key == key))?.Value;
+    }
+
+    /// <summary>
+    /// Sets <paramref name="key"/> to <paramref name="value"/> unless it already holds it, in one transaction:
+    /// when the service and SmartCHIFA both try, only one gets <c>true</c>.
+    /// </summary>
+    public async Task<bool> ClaimSettingAsync(string key, string value)
+    {
+        await using var ctx = await db.CreateDbContextAsync();
+        await using var tx = await ctx.Database.BeginTransactionAsync();
+        var row = await ctx.Settings.FirstOrDefaultAsync(s => s.Key == key);
+        if (row?.Value == value)
+            return false;
+        if (row is null)
+            ctx.Settings.Add(new Setting { Key = key, Value = value });
+        else
+            row.Value = value;
+        await ctx.SaveChangesAsync();
+        await tx.CommitAsync();
+        return true;
+    }
+
     /// <summary>
     /// Saves what the CNAS answered. A null <paramref name="etat"/> or <paramref name="journal"/> means that call
     /// failed: the saved value stays. The journal's lines are replaced together, in one transaction.

@@ -63,6 +63,7 @@ public class ChifaService
             {
                 Num = b.NumBord,
                 Center = b.Center!.Nom,
+                CodeCentre = b.CodeCentre,
                 FirstFacture = t.FirstFacture,
                 LastFacture = t.LastFacture,
                 Nmbr = (int?)t.Nmbr ?? 0,
@@ -89,6 +90,7 @@ public class ChifaService
                 {
                     Num = b.NumBord,
                     Center = b.Center!.Nom,
+                    CodeCentre = b.CodeCentre,
                     Virment = b.MontVir,
                     DateDepotFtp = b.DateDepotFtp,
                     DateCloture = b.DateCloture,
@@ -145,6 +147,21 @@ public class ChifaService
             };
     }
 
+    /// <summary>What the caisse owes on each facture of these bordereaux, without names: for the payment follow-up.</summary>
+    public async ValueTask<List<FactureMontantsDto>> GetFacturesMontantsAsync(IReadOnlyCollection<string> numBords,
+        CancellationToken cancellationToken = default)
+    {
+        if (numBords.Count == 0)
+            return [];
+
+        await using var db = new ChifaDb();
+        return await db.Factures
+            .Where(f => numBords.Contains(f.NumBord!))
+            .Select(f => new FactureMontantsDto(f.NumBord!, f.NumFact!, f.MontOff ?? 0, f.MontMaj ?? 0, f.MontMajFae ?? 0))
+            .ToListAsync(cancellationToken)
+            .ConfigureAwait(false);
+    }
+
     public async ValueTask<IEnumerable<FactureDto>> GetAllFacturesAsync(bool? last, bool? ts, Period? period = null, Expression<Func<Facture, bool>>? predicate = default,
         CancellationToken cancellationToken = default)
     {
@@ -174,6 +191,7 @@ public class ChifaService
                 MontAss = f.MontAs,
                 MontOff = f.MontOff,
                 Majoration = f.MontMaj,
+                MontFae = f.MontMajFae,
                 Bordereau = f.NumBord,
                 Specialite = f.Specialite!.Libelle,
                 Centre = f.Center!.Nom,

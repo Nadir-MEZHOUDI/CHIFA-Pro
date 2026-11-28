@@ -37,6 +37,15 @@ public static class AgentMethods
 
     /// <summary>Writes the agent's own contacts file, never the CHIFA database. An empty contact is removed.</summary>
     public const string SaveContact = nameof(SaveContact);
+
+    /// <summary><see cref="SuiviQuery"/> → <see cref="SuiviPage"/>: bordereaux with their CNAS payment stage, and the Solde.</summary>
+    public const string GetSuiviBordereaux = nameof(GetSuiviBordereaux);
+
+    /// <summary><see cref="PaiementQuery"/> → <see cref="SuiviDetail"/>: each facture paid, partly paid or rejected.</summary>
+    public const string GetPaiementBordereau = nameof(GetPaiementBordereau);
+
+    /// <summary><see cref="AnnulationRequest"/> → <see cref="SuiviDetail"/>. Writes smartchifa.db only, never the CHIFA database.</summary>
+    public const string SaveAnnulation = nameof(SaveAnnulation);
 }
 
 public static class AgentHub

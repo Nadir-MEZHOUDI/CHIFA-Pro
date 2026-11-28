@@ -1,5 +1,6 @@
 using System.Globalization;
 using System.Text.Json;
+using CHIFA.Agent.Paiements;
 using CHIFA.Contract;
 using CHIFA.Services.DataServices;
 using CHIFA.Services.Dtos;
@@ -12,7 +13,7 @@ namespace CHIFA.Agent;
 /// already reported is kept in a file shared by the Windows service and SmartCHIFA, so a restart or a
 /// switch between them never repeats an alert.
 /// </summary>
-public class AlertTracker(ILogger logger, WatchlistStore watchlist)
+public class AlertTracker(ILogger logger, WatchlistStore watchlist, PaiementService? paiements = null)
 {
     /// <summary>Above this, the paid bordereaux are reported as one summary.</summary>
     public const int MaxDetailedPayments = 4;
@@ -45,12 +46,16 @@ public class AlertTracker(ILogger logger, WatchlistStore watchlist)
             // query has succeeded, so a failure halfway does not swallow the alerts of the next poll.
             var state = (_state ??= await LoadAsync()).Clone();
             var rejets = await ScopeService.Instance.GetRejetsAsync(new Period { From = DateTime.Today.AddMonths(-6) });
+            var suivi = await SuiviAsync();
+            if (suivi is not null)
+                WithCnasVirements(rejets, suivi);
             var forecast = DateTime.Now.Hour >= ChronicReminderHour && state.LastChronicDay != DateTime.Today
                 ? await ScopeService.Instance.GetChronicForecastsAsync()
                 : null;
 
             var now = DateTime.Now;
             var alerts = Compute(state, rejets, forecast, now);
+            alerts.AddRange(ComputeRejets(state, suivi));
 
             var closed = TrackClosures(state, await ScopeService.Instance.GetOpenBordereauxAsync());
             if (closed.Count > 0)
@@ -125,6 +130,77 @@ public class AlertTracker(ILogger logger, WatchlistStore watchlist)
         }
 
         return alerts;
+    }
+
+    /// <summary>The CNAS follow-up of the last six months; null when it cannot be read (the other alerts still go).</summary>
+    private async Task<List<SuiviBordereau>?> SuiviAsync()
+    {
+        if (paiements is null)
+            return null;
+        try
+        {
+            return (await paiements.GetSuiviAllAsync(DateTime.Today.AddMonths(-6), null)).Items;
+        }
+        catch (Exception ex)
+        {
+            logger.LogWarning(ex, "Alerts: payment follow-up unavailable");
+            return null;
+        }
+    }
+
+    /// <summary>
+    /// CHIFA only writes the virement when the pharmacist clicks "Suivi" in it: a bordereau the CNAS paid (as the
+    /// agent read it) counts as paid for the payment alert even before that.
+    /// </summary>
+    public static void WithCnasVirements(IEnumerable<RejetDto> rejets, IEnumerable<SuiviBordereau> suivi)
+    {
+        var vire = suivi.Where(s => s.MontantVire > 0).ToDictionary(s => s.NumBord, s => s.MontantVire);
+        foreach (var r in rejets)
+            if (!r.EstOuvert && r.MontantVirement <= 0 && r.NumBord is not null && vire.TryGetValue(r.NumBord, out var montant))
+                r.MontantVirement = montant;
+    }
+
+    /// <summary>
+    /// The bordereaux whose CNAS payment journal newly shows rejected or partly paid factures, often before the
+    /// transfer arrives. The first run only records the ones already known.
+    /// </summary>
+    public static List<AgentAlert> ComputeRejets(AlertState state, IReadOnlyCollection<SuiviBordereau>? suivi)
+    {
+        if (suivi is null)
+            return [];
+
+        var avecRejets = suivi.Where(s => s.Suivi && s.DetailDisponible && s.NbRejets > 0).ToList();
+        var nouveaux = avecRejets.Where(s => !state.RejetsSignales.Contains(s.NumBord)).OrderBy(s => s.NumBord, StringComparer.Ordinal).ToList();
+        var premier = !state.RejetsInitialized;
+        state.RejetsSignales = avecRejets.Select(s => s.NumBord).ToHashSet();
+        state.RejetsInitialized = true;
+
+        if (premier || nouveaux.Count == 0)
+            return [];
+
+        if (nouveaux.Count > MaxDetailedPayments)
+            return
+            [
+                new AgentAlert(
+                    $"rejets:{string.Join(',', nouveaux.Select(s => s.NumBord))}",
+                    $"{nouveaux.Count} bordereaux avec des factures rejetées",
+                    $"{Factures(nouveaux.Sum(s => s.NbRejetees), nouveaux.Sum(s => s.NbPartielles))} · {Money(nouveaux.Sum(s => s.MontantRejete))} non payés",
+                    "rejets")
+            ];
+
+        return nouveaux.Select(s => new AgentAlert(
+            $"rejets:{s.NumBord}",
+            $"Factures rejetées, bordereau N° {s.NumBord}",
+            $"{Factures(s.NbRejetees, s.NbPartielles)} · {Money(s.MontantRejete)} non payés par la CNAS",
+            $"rejets/{Uri.EscapeDataString(s.NumBord)}")).ToList();
+    }
+
+    private static string Factures(int rejetees, int partielles)
+    {
+        var parts = new List<string>();
+        AddCount(parts, rejetees, "facture rejetée", "factures rejetées");
+        AddCount(parts, partielles, "payée en partie", "payées en partie");
+        return string.Join(" · ", parts);
     }
 
     /// <summary>
@@ -315,6 +391,12 @@ public class AlertState
 
     /// <summary>Bordereaux open at the last poll; null until the first poll that read them.</summary>
     public HashSet<string>? OpenBordereaux { get; set; }
+
+    /// <summary>False until the first poll with the CNAS follow-up: rejections already known are then only recorded.</summary>
+    public bool RejetsInitialized { get; set; }
+
+    /// <summary>Bordereaux whose rejected factures were already reported.</summary>
+    public HashSet<string> RejetsSignales { get; set; } = [];
 
     public bool FacturesInitialized { get; set; }
     public DateTime? LastFactureDate { get; set; }

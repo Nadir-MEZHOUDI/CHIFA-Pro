@@ -1,4 +1,5 @@
 using System.Reflection;
+using CHIFA.Agent.Paiements;
 using CHIFA.Contract;
 using CHIFA.Services.DataServices;
 using CHIFA.Services.Dtos;
@@ -26,9 +27,12 @@ public class AgentHandlers
         this.logger = logger;
         var db = new LocalDb(logger);
         _watchlist = new WatchlistStore(logger, db);
-        _alerts = new AlertTracker(logger, _watchlist);
+        Paiements = PaiementService.Create(logger, db);
+        _alerts = new AlertTracker(logger, _watchlist, Paiements);
         _contacts = new ContactStore(db);
     }
+
+    public PaiementService Paiements { get; }
 
     public void Register(HubConnection connection)
     {
@@ -110,6 +114,15 @@ public class AgentHandlers
 
         connection.On(AgentMethods.GetContacts, () => RunAsync(AgentMethods.GetContacts, _contacts.LoadAllAsync));
 
+        connection.On<SuiviQuery, SuiviPage>(AgentMethods.GetSuiviBordereaux, q =>
+            RunAsync(AgentMethods.GetSuiviBordereaux, () => Paiements.GetSuiviAsync(q)));
+
+        connection.On<PaiementQuery, SuiviDetail?>(AgentMethods.GetPaiementBordereau, q =>
+            RunAsync(AgentMethods.GetPaiementBordereau, () => Paiements.GetDetailAsync(q)));
+
+        connection.On<AnnulationRequest, SuiviDetail>(AgentMethods.SaveAnnulation, r =>
+            RunAsync(AgentMethods.SaveAnnulation, () => Paiements.SaveAnnulationAsync(r, string.IsNullOrWhiteSpace(r.Par) ? "Téléphone" : r.Par.Trim())));
+
         connection.On<PatientContact, PatientContact>(AgentMethods.SaveContact, c =>
             RunAsync(AgentMethods.SaveContact, async () =>
             {
@@ -160,6 +173,10 @@ public class AgentHandlers
             throw;
         }
         catch (ContactRejectedException ex)
+        {
+            throw new HubException(ex.Message);
+        }
+        catch (PaiementRejectedException ex)
         {
             throw new HubException(ex.Message);
         }

@@ -1,0 +1,14 @@
+@using CHIFA.Contract
+<span class="tag @Css">@Libelles.Of(Etape)</span>
+
+@code {
+    [Parameter, EditorRequired] public EtapeBordereau Etape { get; set; }
+
+    private string Css => Etape switch
+    {
+        EtapeBordereau.Paye => "ok",
+        EtapeBordereau.EnPaiement => "accent",
+        EtapeBordereau.Ouvert => "",
+        _ => "warn"
+    };
+}

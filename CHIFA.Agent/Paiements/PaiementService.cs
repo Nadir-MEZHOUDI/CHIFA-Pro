@@ -1,0 +1,298 @@
+using System.Collections.Concurrent;
+using System.Globalization;
+using CHIFA.Agent.Data;
+using CHIFA.Contract;
+using CHIFA.Services.DataServices;
+using CHIFA.Services.Dtos;
+
+namespace CHIFA.Agent.Paiements;
+
+/// <summary>A cancel / restore the agent refuses, with a message for the user.</summary>
+public class PaiementRejectedException(string message) : Exception(message);
+
+/// <summary>
+/// The payment follow-up of docs/PAYMENT_TRACKING_SPEC.md: CHIFA's bordereaux and factures (read only), the CNAS
+/// answers saved in smartchifa.db, and the pharmacist's cancelled factures. Used by the agent for the phones and
+/// by SmartCHIFA on the main computer.
+/// </summary>
+public class PaiementService(PaiementStore store, CnasSuiviClient cnas, ILogger logger, Func<DateTime>? clock = null)
+{
+    /// <summary>The daily fetch does not start before this hour (Algeria).</summary>
+    public const int DailyHour = 9;
+
+    /// <summary>At most this many bordereaux per daily run, two CNAS calls each.</summary>
+    public const int MaxPerRun = 40;
+
+    public static readonly TimeSpan PauseBetweenCalls = TimeSpan.FromSeconds(2);
+
+    /// <summary>Bordereaux sent this long ago are no longer fetched every day.</summary>
+    public const int MonthsFollowed = 12;
+
+    /// <summary>A bordereau asked again within this delay is answered from the saved data.</summary>
+    public static readonly TimeSpan MinRefresh = TimeSpan.FromMinutes(1);
+
+    /// <summary>Not fetched again by the daily job before this delay.</summary>
+    public static readonly TimeSpan Refetch = TimeSpan.FromHours(20);
+
+    public const string LastSyncKey = "paiement.last_sync";
+
+    /// <summary>Time given to the CNAS when the user asks for a refresh.</summary>
+    public static readonly TimeSpan RefreshBudget = TimeSpan.FromSeconds(20);
+
+    private static readonly ConcurrentDictionary<string, DateTime> LastRefresh = new();
+    private readonly Func<DateTime> _now = clock ?? (() => DateTime.Now);
+    private string? _codePs;
+
+    public PaiementStore Store => store;
+
+    public static PaiementService Create(ILogger logger, LocalDb? db = null) =>
+        new(new PaiementStore(db ?? new LocalDb(logger)), new CnasSuiviClient(CnasSuiviClient.CreateHttpClient()), logger);
+
+    public async Task<SuiviPage> GetSuiviAsync(SuiviQuery query, CancellationToken ct = default)
+    {
+        var (all, solde) = await GetSuiviAllAsync(query.From, query.To, ct);
+        var filtered = all
+            .Where(s => query.Etape is null || s.Etape == query.Etape)
+            .Where(s => !query.AvecRejets || s.AvecRejets)
+            .ToList();
+        return new SuiviPage(filtered.Count, filtered.Skip(query.SafeSkip).Take(query.SafeTake).ToList(), solde);
+    }
+
+    /// <summary>Every bordereau of the period (default: the last 12 months), latest first, and the Solde.</summary>
+    public async Task<(List<SuiviBordereau> Items, SoldePaiements Solde)> GetSuiviAllAsync(DateTime? from, DateTime? to,
+        CancellationToken ct = default)
+    {
+        var period = new Period { From = from ?? DateTime.Today.AddMonths(-MonthsFollowed), To = to };
+        var bordereaux = (await ChifaService.Instance.GetAllBordereauxAsync(period: period, cancellationToken: ct))
+            .Where(b => !string.IsNullOrEmpty(b.Num))
+            .ToList();
+        var nums = bordereaux.Select(b => b.Num!).ToList();
+        var factures = (await ChifaService.Instance.GetFacturesMontantsAsync(nums, ct)).ToLookup(f => f.NumBord);
+        var (etats, lignes, annulees) = await store.GetManyAsync(nums);
+
+        var all = bordereaux
+            .Select(b => Summarize(b, factures[b.Num!].Select(ToDue), etats.GetValueOrDefault(b.Num!), lignes[b.Num!],
+                annulees[b.Num!].ToHashSet()).Suivi)
+            .OrderBy(s => s.Etape == EtapeBordereau.Ouvert ? 0 : 1)
+            .ThenByDescending(s => s.DateDepot ?? s.DateCloture ?? DateTime.MaxValue)
+            .ThenByDescending(s => s.NumBord, StringComparer.Ordinal)
+            .ToList();
+
+        return (all, Solde(all, etats.Values.Select(e => (DateTime?)e.FetchedAt).Max()));
+    }
+
+    public static SoldePaiements Solde(IReadOnlyCollection<SuiviBordereau> all, DateTime? derniereSync)
+    {
+        var enAttente = all.Where(s => s.Suivi && s.Etape is > EtapeBordereau.Ouvert and < EtapeBordereau.Paye).ToList();
+        var avecRejets = all.Where(s => s.Suivi && s.MontantRejete > 0).ToList();
+        return new SoldePaiements(
+            enAttente.Sum(s => Math.Max(0m, s.MontantDu - s.MontantRejete)), enAttente.Count,
+            avecRejets.Sum(s => s.MontantRejete), avecRejets.Count,
+            derniereSync);
+    }
+
+    public async Task<SuiviDetail?> GetDetailAsync(PaiementQuery query, CancellationToken ct = default)
+    {
+        var detail = await ChifaService.Instance.GetBordereauAsync(query.NumBord, ct);
+        if (detail is null)
+            return null;
+
+        var b = detail.Bordereau;
+        string? avertissement = null;
+        if (query.Refresh && BordereauDto.EstPaiementSuivi(b.Center) && b.State != 'O')
+        {
+            // The phone waits through the gateway, which gives up after 30 s.
+            using var budget = CancellationTokenSource.CreateLinkedTokenSource(ct);
+            budget.CancelAfter(RefreshBudget);
+            try
+            {
+                avertissement = await RefreshAsync(b, budget.Token);
+            }
+            catch (OperationCanceledException) when (!ct.IsCancellationRequested)
+            {
+                avertissement = "La CNAS ne répond pas : données du dernier échange.";
+            }
+        }
+
+        var (row, lignes) = await store.GetAsync(query.NumBord);
+        var annulations = (await store.GetAnnulationsAsync(query.NumBord))
+            .ToDictionary(a => PaiementCalculator.Normalize(a.NumFact));
+        var (suivi, rec) = Summarize(b, detail.Factures.Select(ToDue), row, lignes, annulations.Keys.ToHashSet());
+
+        var byNum = detail.Factures.GroupBy(f => PaiementCalculator.Normalize(f.NumFact)).ToDictionary(g => g.Key, g => g.First());
+        var factures = rec.Factures.Select(s =>
+        {
+            var key = PaiementCalculator.Normalize(s.NumFact);
+            var f = byNum[key];
+            var a = annulations.GetValueOrDefault(key);
+            return new FacturePaiement(s.NumFact, f.Malade, f.NumAssure, f.Rang, f.DateFact, s.MontantDu, s.MontantPaye, s.Statut,
+                a?.Motif, a?.Par, a?.Le);
+        }).ToList();
+
+        var autres = rec.AutresFactures
+            .Select(l => new AutreFacture(l.NumFact, l.NumAssure, l.DateFact, PaiementCalculator.MontantPaye(l)))
+            .ToList();
+
+        avertissement ??= Avertissement(suivi, row);
+        return new SuiviDetail(suivi, factures, autres, avertissement);
+    }
+
+    private static string? Avertissement(SuiviBordereau suivi, PaiementBordereau? row)
+    {
+        if (!suivi.Suivi)
+            return "Le paiement CASNOS n'est pas encore suivi par SmartCHIFA.";
+        if (suivi.Etape == EtapeBordereau.Ouvert)
+            return null;
+        if (row is null)
+            return "La CNAS n'a pas encore été interrogée pour ce bordereau.";
+        if (suivi.Etape >= EtapeBordereau.EnPaiement && !suivi.DetailDisponible)
+            return $"Détail par facture indisponible (CNAS interrogée le {row.FetchedAt.ToString("dd/MM/yyyy HH:mm", CultureInfo.InvariantCulture)}).";
+        return null;
+    }
+
+    /// <summary>Cancels or restores a facture of the bordereau. <paramref name="par"/> is who did it.</summary>
+    public async Task<SuiviDetail> SaveAnnulationAsync(AnnulationRequest request, string par, CancellationToken ct = default)
+    {
+        if (request.Motif?.Length > AnnulationRequest.MaxMotif)
+            throw new PaiementRejectedException($"Motif trop long ({AnnulationRequest.MaxMotif} caractères au plus).");
+        if (request.Annulee && string.IsNullOrWhiteSpace(request.Motif))
+            throw new PaiementRejectedException("Indiquez le motif de l'annulation.");
+
+        var factures = await ChifaService.Instance.GetFacturesMontantsAsync([request.NumBord], ct);
+        var facture = factures.FirstOrDefault(f => PaiementCalculator.Normalize(f.NumFact) == PaiementCalculator.Normalize(request.NumFact))
+            ?? throw new PaiementRejectedException("Cette facture n'appartient pas au bordereau.");
+
+        await store.SetAnnulationAsync(facture.NumFact, request.NumBord, request.Annulee, request.Motif, par, _now());
+        return (await GetDetailAsync(new PaiementQuery(request.NumBord), ct))!;
+    }
+
+    /// <summary>
+    /// Once a day after <see cref="DailyHour"/>: asks the CNAS about the sent bordereaux of the last months whose
+    /// payment is not final. The service and SmartCHIFA share the claim, so only one of them runs it.
+    /// Returns the bordereaux asked.
+    /// </summary>
+    public async Task<int> SyncDailyAsync(CancellationToken ct)
+    {
+        var algeria = CnasSuivi.AlgeriaToday(DateTime.UtcNow);
+        var today = algeria.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+        if (DateTime.UtcNow.AddHours(1).Hour < DailyHour || await store.GetSettingAsync(LastSyncKey) == today)
+            return 0;
+
+        var period = new Period { From = DateTime.Today.AddMonths(-MonthsFollowed) };
+        var bordereaux = (await ChifaService.Instance.GetAllBordereauxAsync(b => b.Etat == 'C', period, ct))
+            .Where(b => !string.IsNullOrEmpty(b.Num) && BordereauDto.EstPaiementSuivi(b.Center) && !string.IsNullOrWhiteSpace(b.CodeCentre))
+            .ToList();
+
+        // Claimed once CHIFA answered: a database down at 9 o'clock does not cost the day.
+        if (!await store.ClaimSettingAsync(LastSyncKey, today))
+            return 0;
+        var etats = await store.GetAllAsync(bordereaux.Select(b => b.Num!));
+        var now = _now();
+        var due = bordereaux
+            .Where(b => etats.GetValueOrDefault(b.Num!) is not { } e || (!e.Definitif && now - e.FetchedAt >= Refetch))
+            .OrderByDescending(b => b.DateDepotFtp ?? b.LastFacture)
+            .Take(MaxPerRun)
+            .ToList();
+
+        var asked = 0;
+        foreach (var b in due)
+        {
+            ct.ThrowIfCancellationRequested();
+            var error = await RefreshAsync(b, ct);
+            asked++;
+            if (error == CnasRefused)
+            {
+                logger.LogWarning("Payment follow-up: the CNAS refused access, daily fetch stopped");
+                break;
+            }
+
+            await Task.Delay(PauseBetweenCalls, ct);
+        }
+
+        logger.LogInformation("Payment follow-up: {Asked} of {Due} bordereaux asked to the CNAS", asked, due.Count);
+        return asked;
+    }
+
+    private const string CnasRefused = "La CNAS refuse l'accès.";
+
+    /// <summary>Asks the CNAS now. Returns a message for the user when it failed, null when it answered.</summary>
+    public async Task<string?> RefreshAsync(BordereauDto b, CancellationToken ct = default)
+    {
+        var numBord = b.Num!;
+        var now = _now();
+        if (LastRefresh.TryGetValue(numBord, out var last) && now - last < MinRefresh)
+            return null;
+        LastRefresh[numBord] = now;
+
+        var codePs = _codePs ??= (await ChifaService.Instance.GetFirstOfficineAsync())?.CodePs?.Trim();
+        var centre = b.CodeCentre?.Trim();
+        if (string.IsNullOrEmpty(codePs) || codePs.Length < 8 || string.IsNullOrEmpty(centre))
+            return "Code PS ou centre introuvable dans CHIFA.";
+
+        var etat = await cnas.GetEtatAsync(codePs, numBord, ct);
+        await LogAsync(numBord, etat, null, now);
+        var journal = await cnas.GetJournalAsync(codePs, numBord, centre, ct);
+        await LogAsync(numBord, journal, journal.Valeur?.Lignes.Count, now);
+        await store.SaveCnasAsync(numBord, centre, etat.Valeur, journal.Valeur, now);
+
+        if (etat.Ok && journal.Ok)
+            return null;
+        if (etat.HttpStatus is 401 or 403 || journal.HttpStatus is 401 or 403)
+            return CnasRefused;
+        return $"La CNAS ne répond pas ({etat.Erreur ?? journal.Erreur}) : données du dernier échange.";
+    }
+
+    private Task LogAsync<T>(string numBord, CnasReponse<T> r, int? rows, DateTime now) where T : class =>
+        store.LogAsync(new JournalFetchLog
+        {
+            NumBord = numBord,
+            Source = PaiementStore.SourceCnas,
+            Endpoint = r.Endpoint,
+            FetchedAt = now,
+            HttpStatus = r.HttpStatus,
+            RowCount = rows,
+            Error = r.Erreur
+        });
+
+    private static FactureDue ToDue(FactureMontantsDto f) => new(f.NumFact, f.MontOff, f.MontMaj, f.MontFae);
+
+    private static FactureDue ToDue(FactureDto f) =>
+        new(f.NumFact ?? string.Empty, f.MontOff ?? 0m, f.Majoration ?? 0m, f.MontFae ?? PaiementCalculator.Fae);
+
+    /// <summary>Pure: one bordereau's follow-up from CHIFA's data and the saved CNAS answer.</summary>
+    public static (SuiviBordereau Suivi, Reconciliation Reconciliation) Summarize(BordereauDto b, IEnumerable<FactureDue> factures,
+        PaiementBordereau? row, IEnumerable<LigneJournal> lignes, IReadOnlySet<string> annulees)
+    {
+        var suivi = BordereauDto.EstPaiementSuivi(b.Center);
+        var etat = suivi ? PaiementStore.ToEtat(row) : null;
+        var journal = suivi ? PaiementStore.ToJournal(row, lignes) : null;
+        var etape = PaiementCalculator.Etape(b.State == 'O', b.DateCloture, b.DateDepotFtp, b.Virment ?? 0m, etat, journal);
+        var rec = PaiementCalculator.Reconcile(etape, factures.ToList(), journal, annulees);
+
+        var vire = Math.Max(row?.MontantVire ?? 0m, b.Virment ?? 0m);
+        var detaille = rec.MontantRejete;
+        var rejete = etape == EtapeBordereau.Paye && vire > 0 ? Math.Max(0m, rec.MontantDu - vire) : detaille;
+        var ecart = rec.DetailDisponible && rejete - detaille >= PaiementCalculator.Tolerance ? rejete - detaille : 0m;
+
+        var s = new SuiviBordereau(
+            b.Num!,
+            b.Center,
+            suivi,
+            etape,
+            RejetDto.DateReelle(b.DateCloture, null),
+            RejetDto.DateReelle(null, b.DateDepotFtp),
+            row?.DateReception ?? row?.DateChargement,
+            row?.DatePaiement,
+            row?.DateVirement,
+            rec.Factures.Count,
+            rec.MontantDu,
+            vire,
+            rec.NbRejetees,
+            rec.NbPartielles,
+            rejete,
+            ecart,
+            rec.DetailDisponible,
+            row?.FetchedAt);
+        return (s, rec);
+    }
+}

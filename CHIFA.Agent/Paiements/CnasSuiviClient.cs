@@ -25,7 +25,7 @@ public class CnasSuiviClient(HttpClient http, Func<DateTime>? utcNow = null)
     /// <summary>The only hosts whose invalid certificate is tolerated (the IP has none for its name).</summary>
     public static readonly IReadOnlySet<string> CnasHosts = DefaultBases.Select(b => new Uri(b).Host).ToHashSet(StringComparer.OrdinalIgnoreCase);
 
-    public static readonly TimeSpan Timeout = TimeSpan.FromSeconds(20);
+    public static readonly TimeSpan Timeout = TimeSpan.FromSeconds(10);
 
     public IReadOnlyList<string> Bases { get; init; } = DefaultBases;
 

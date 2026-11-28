@@ -53,6 +53,7 @@ internal static partial class Program
             if (!DbChecker.EnsureConnectedAtStartup()) return;
             if (!LicenseGate.EnsureLicensed()) return;
 
+            DesktopPaiements.Start();
             Application.Run(new FrmMain());
         }
         catch (Exception ex)
@@ -68,6 +69,7 @@ internal static partial class Program
         }
         finally
         {
+            DesktopPaiements.Stop();
             LicenseGate.Dispose();
             DisposeTelemetry();
             Log.CloseAndFlush();

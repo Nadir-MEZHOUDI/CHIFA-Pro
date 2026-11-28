@@ -1,38 +1,7 @@
+using CHIFA.Contract;
 using CHIFA.Services.Dtos;
 
 namespace CHIFA.Agent.Paiements;
-
-/// <summary>Where a bordereau is, from CHIFA's own dates up to the CNAS transfer.</summary>
-public enum EtapeBordereau
-{
-    Ouvert,
-    Cloture,
-    Depose,
-    RecuCnas,
-    EnPaiement,
-    Paye
-}
-
-public enum StatutFacture
-{
-    /// <summary>The bordereau is still open in CHIFA.</summary>
-    EnCours,
-
-    /// <summary>Sent, the CNAS has not issued its payment journal yet.</summary>
-    EnAttente,
-
-    /// <summary>Paid or in payment, but the journal could not be read: never shown as paid.</summary>
-    NonDisponible,
-
-    /// <summary>Missing from the payment journal.</summary>
-    Rejetee,
-
-    PayeePartiellement,
-    Payee,
-
-    /// <summary>Cancelled by the pharmacist in SmartCHIFA, outside every total.</summary>
-    Annulee
-}
 
 /// <param name="MontFae">CHIFA's <c>facture.mont_maj_fae</c>, the 5 DA FAE.</param>
 public record FactureDue(string NumFact, decimal MontOff, decimal MontMaj, decimal MontFae)

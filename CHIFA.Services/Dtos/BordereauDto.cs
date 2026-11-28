@@ -17,6 +17,9 @@ public class BordereauDto
     [DataMember(Order = 12)] public DateTime? DateDepotFtp { get; set; }
     [DataMember(Order = 13)] public DateTime? DateCloture { get; set; }
     [DataMember(Order = 14)] public decimal? MontAss { get; set; }
+
+    /// <summary>The numeric centre code (<c>11405</c>), which the CNAS services want instead of the name.</summary>
+    [DataMember(Order = 15)] public string? CodeCentre { get; set; }
     public string DepotFtp => DateDepotFtp is { Year: > 2000 } ? DateDepotFtp.Value.ToString("MM-dd-yyyy HH:mm", CultureInfo.InvariantCulture) : string.Empty;
     public decimal? MontantRejete => Virment <= 0 ? 0 : MontGlobal - Virment;
     public decimal? MFAE => Nmbr * 5;
@@ -34,6 +37,9 @@ public class BordereauDto
     public static bool EstPaiementSuivi(string? centre) =>
         centre is null || !centre.Contains("CASNOS", StringComparison.OrdinalIgnoreCase);
 }
+
+/// <summary>One facture's amounts owed by the caisse: part caisse, majoration, FAE.</summary>
+public record FactureMontantsDto(string NumBord, string NumFact, decimal MontOff, decimal MontMaj, decimal MontFae);
 
 public class BordereauDetailDto
 {

@@ -1,3 +1,4 @@
+using CHIFA.Contract;
 using CHIFA.Agent.Paiements;
 
 namespace CHIFA.Tests.Paiements;
