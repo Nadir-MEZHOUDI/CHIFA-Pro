@@ -1165,6 +1165,8 @@ a.card.link.contact { flex-direction: row; align-items: center; gap: .8rem; }
     outline-offset: 3px;
 }
 :root .topbar :focus-visible { outline-color: var(--mint); }
+/* These fields already show focus with their own green border and halo; a second outline inside them looks broken. */
+:root :is(.search input, .login input, .form input, .form textarea, .review-form input, .review-form textarea, .watch-field input):focus-visible { outline: none; }
 
 /* Keep content in its own grid/flex track as text or browser zoom grows. */
 .main, .content > *, .kpi, .duo > * { min-width: 0; }
