@@ -15,6 +15,7 @@
 	<ItemGroup>
 		<ProjectReference Include="..\CHIFA.Contract\CHIFA.Contract.csproj" />
 		<ProjectReference Include="..\CHIFA.Services\CHIFA.Services.csproj" />
+		<ProjectReference Include="..\CHIFA.Agent.Data\CHIFA.Agent.Data.csproj" />
 	</ItemGroup>
 
 	<ItemGroup>

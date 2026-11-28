@@ -25,6 +25,9 @@ $name = 'CHIFA.Agent'
 $target = Join-Path $env:ProgramFiles 'SmartCHIFA\Agent'
 $log = Join-Path $env:ProgramData 'SmartCHIFA\agent-install.log'
 New-Item -ItemType Directory -Force (Split-Path $log) | Out-Null
+# smartchifa.db and its -wal/-shm files are written by this LocalSystem service and by SmartCHIFA under the
+# pharmacist's account: Users (S-1-5-32-545) may modify everything created in the folder.
+icacls (Split-Path $log) /grant '*S-1-5-32-545:(OI)(CI)M' /T /Q | Out-Null
 Start-Transcript -Path $log -Force | Out-Null
 
 try {

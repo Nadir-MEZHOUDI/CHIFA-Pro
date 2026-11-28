@@ -1,54 +1,46 @@
 using System.Text.Json;
+using CHIFA.Agent.Data;
 using CHIFA.Contract;
 
 namespace CHIFA.Agent;
 
 /// <summary>
-/// The watch rules, in a file next to alerts.json. Like it, the file is shared by the Windows service and
-/// SmartCHIFA, so the data stays on the pharmacy computer whichever of the two answers the phones.
+/// The watch rules, one JSON <see cref="Setting"/> in <see cref="LocalDb"/>: the rules change shape with the phone
+/// app, and a JSON value follows without a migration.
 /// </summary>
-public class WatchlistStore(ILogger logger)
+public class WatchlistStore(ILogger logger, LocalDb db)
 {
-    private readonly SemaphoreSlim _lock = new(1, 1);
+    public const string SettingKey = "watchlist";
 
-    public static string Path => System.IO.Path.Combine(SharedFile.Folder, "watchlist.json");
+    public LocalDb Db { get; } = db;
 
     public async Task<Watchlist> LoadAsync()
     {
-        await _lock.WaitAsync();
+        await using var context = await Db.CreateDbContextAsync();
+        if (await context.Settings.FindAsync(SettingKey) is not { } setting)
+            return new Watchlist();
         try
         {
-            await using var stream = File.OpenRead(Path);
-            return await JsonSerializer.DeserializeAsync<Watchlist>(stream) ?? new Watchlist();
-        }
-        catch (Exception ex) when (ex is FileNotFoundException or DirectoryNotFoundException)
-        {
-            return new Watchlist();
+            return JsonSerializer.Deserialize<Watchlist>(setting.Value) ?? new Watchlist();
         }
         catch (JsonException ex)
         {
-            logger.LogWarning(ex, "Unreadable {Path}, no watch rules", Path);
+            logger.LogWarning(ex, "Unreadable watch rules in {Path}, none applied", Db.Path);
             return new Watchlist();
-        }
-        finally
-        {
-            _lock.Release();
         }
     }
 
     public async Task<Watchlist> SaveAsync(Watchlist watchlist)
     {
         var clean = Normalize(watchlist);
-        await _lock.WaitAsync();
-        try
-        {
-            await SharedFile.WriteAsync(Path, JsonSerializer.Serialize(clean), logger);
-            return clean;
-        }
-        finally
-        {
-            _lock.Release();
-        }
+        var json = JsonSerializer.Serialize(clean);
+        await using var context = await Db.CreateDbContextAsync();
+        if (await context.Settings.FindAsync(SettingKey) is { } setting)
+            setting.Value = json;
+        else
+            context.Settings.Add(new Setting { Key = SettingKey, Value = json });
+        await context.SaveChangesAsync();
+        return clean;
     }
 
     public static Watchlist Normalize(Watchlist w) => new(

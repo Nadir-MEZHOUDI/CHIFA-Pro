@@ -9,35 +9,36 @@ public static class SharedFile
     public static string Folder =>
         Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData), "SmartCHIFA");
 
-    /// <summary>Replaces the file in one move, so a reader never sees half of it.</summary>
-    public static async Task WriteAsync(string path, string content, ILogger logger)
-    {
-        Directory.CreateDirectory(Path.GetDirectoryName(path)!);
-        var temp = path + ".tmp";
-        await File.WriteAllTextAsync(temp, content);
-        AllowUsers(temp, logger);
-        File.Move(temp, path, overwrite: true);
-    }
-
     /// <summary>
-    /// A file written by the LocalSystem service is read-only for the pharmacist's Windows account, and
-    /// SmartCHIFA could then no longer save it when it answers the phones itself.
+    /// What the LocalSystem service creates is read-only for the pharmacist's Windows account, and SmartCHIFA
+    /// could then no longer write it when it answers the phones itself. A folder passes the right to what is
+    /// created in it later. Best effort: only the owner or an administrator may change it.
     /// </summary>
-    private static void AllowUsers(string file, ILogger logger)
+    public static void AllowUsers(FileSystemInfo item, ILogger logger)
     {
         if (!OperatingSystem.IsWindows())
             return;
         try
         {
-            var info = new FileInfo(file);
-            var security = info.GetAccessControl();
-            security.AddAccessRule(new FileSystemAccessRule(
-                new SecurityIdentifier(WellKnownSidType.BuiltinUsersSid, null), FileSystemRights.Modify, AccessControlType.Allow));
-            info.SetAccessControl(security);
+            var Users = new SecurityIdentifier(WellKnownSidType.BuiltinUsersSid, null);
+            switch (item)
+            {
+                case DirectoryInfo folder:
+                    var folderSecurity = folder.GetAccessControl();
+                    folderSecurity.AddAccessRule(new FileSystemAccessRule(Users, FileSystemRights.Modify,
+                        InheritanceFlags.ContainerInherit | InheritanceFlags.ObjectInherit, PropagationFlags.None, AccessControlType.Allow));
+                    folder.SetAccessControl(folderSecurity);
+                    break;
+                case FileInfo file:
+                    var fileSecurity = file.GetAccessControl();
+                    fileSecurity.AddAccessRule(new FileSystemAccessRule(Users, FileSystemRights.Modify, AccessControlType.Allow));
+                    file.SetAccessControl(fileSecurity);
+                    break;
+            }
         }
-        catch (Exception ex) when (ex is UnauthorizedAccessException or IOException or InvalidOperationException)
+        catch (Exception ex) when (ex is UnauthorizedAccessException or IOException or InvalidOperationException or PrivilegeNotHeldException)
         {
-            logger.LogDebug(ex, "Could not open {Path} to the Users group", file);
+            logger.LogDebug(ex, "Could not open {Path} to the Users group", item.FullName);
         }
     }
 }

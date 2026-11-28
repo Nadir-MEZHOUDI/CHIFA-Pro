@@ -1,5 +1,6 @@
-using System.Text.Json;
+using CHIFA.Agent.Data;
 using CHIFA.Contract;
+using Microsoft.EntityFrameworkCore;
 
 namespace CHIFA.Agent;
 
@@ -7,28 +8,20 @@ namespace CHIFA.Agent;
 public class ContactRejectedException(string message) : Exception(message);
 
 /// <summary>
-/// The pharmacist's patient phone book, in contacts.json next to watchlist.json: on the pharmacy computer,
-/// shared by the Windows service and SmartCHIFA, never written to the CHIFA database.
+/// The pharmacist's patient phone book, in <see cref="LocalDb"/> on the pharmacy's main computer, shared by the
+/// Windows service and SmartCHIFA, never written to the CHIFA database.
 /// </summary>
-public class ContactStore(ILogger logger, string? path = null)
+public class ContactStore(LocalDb db)
 {
-    private readonly SemaphoreSlim _lock = new(1, 1);
-
-    public static string DefaultPath => Path.Combine(SharedFile.Folder, "contacts.json");
-
-    public string FilePath { get; } = path ?? DefaultPath;
+    public LocalDb Db { get; } = db;
 
     public async Task<List<PatientContact>> LoadAllAsync()
     {
-        await _lock.WaitAsync();
-        try
-        {
-            return await ReadAsync();
-        }
-        finally
-        {
-            _lock.Release();
-        }
+        await using var context = await Db.CreateDbContextAsync();
+        var all = await context.Contacts.AsNoTracking().ToListAsync();
+        return all.Select(ToContract)
+            .OrderBy(c => c.Nom, StringComparer.OrdinalIgnoreCase).ThenBy(c => c.NumAssure).ThenBy(c => c.Rang)
+            .ToList();
     }
 
     /// <returns>The saved contact, or an empty one for this patient.</returns>
@@ -36,37 +29,42 @@ public class ContactStore(ILogger logger, string? path = null)
     {
         var numAssure = key.NumAssure.Trim();
         var rang = key.Rang.Trim();
-        return (await LoadAllAsync()).FirstOrDefault(c => c.NumAssure == numAssure && c.Rang == rang)
-               ?? new PatientContact(numAssure, rang);
+        await using var context = await Db.CreateDbContextAsync();
+        var row = await context.Contacts.AsNoTracking().FirstOrDefaultAsync(c => c.NumAssure == numAssure && c.Rang == rang);
+        return row is null ? new PatientContact(numAssure, rang) : ToContract(row);
     }
 
-    /// <returns>The contact as stored (normalised phones). An empty contact is removed from the file.</returns>
+    /// <returns>The contact as stored (normalised phones). An empty contact is removed.</returns>
     public async Task<PatientContact> SaveAsync(PatientContact contact)
     {
         if (contact.Problem() is { } problem)
             throw new ContactRejectedException(problem);
 
         var clean = Normalize(contact);
-        await _lock.WaitAsync();
-        try
-        {
-            var all = await ReadAsync();
-            var existing = all.RemoveAll(c => c.NumAssure == clean.NumAssure && c.Rang == clean.Rang) > 0;
-            if (!clean.IsEmpty)
-            {
-                if (!existing && all.Count >= PatientContact.MaxContacts)
-                    throw new ContactRejectedException($"Carnet plein : au plus {PatientContact.MaxContacts} patients.");
-                all.Add(clean);
-            }
+        await using var context = await Db.CreateDbContextAsync();
+        // Takes the write lock first, so the count and the save see the same book in both processes.
+        await using var transaction = await context.Database.BeginTransactionAsync();
+        var row = await context.Contacts.FindAsync(clean.NumAssure, clean.Rang);
 
-            var sorted = all.OrderBy(c => c.Nom, StringComparer.OrdinalIgnoreCase).ThenBy(c => c.NumAssure).ThenBy(c => c.Rang);
-            await SharedFile.WriteAsync(FilePath, JsonSerializer.Serialize(sorted), logger);
-            return clean;
-        }
-        finally
+        if (clean.IsEmpty)
         {
-            _lock.Release();
+            if (row is not null)
+                context.Contacts.Remove(row);
         }
+        else if (row is null)
+        {
+            if (await context.Contacts.CountAsync() >= PatientContact.MaxContacts)
+                throw new ContactRejectedException($"Carnet plein : au plus {PatientContact.MaxContacts} patients.");
+            context.Contacts.Add(ToEntity(clean));
+        }
+        else
+        {
+            context.Entry(row).CurrentValues.SetValues(ToEntity(clean));
+        }
+
+        await context.SaveChangesAsync();
+        await transaction.CommitAsync();
+        return clean;
     }
 
     /// <summary>Trims everything, keeps national digits, and moves a lone second phone to the first.</summary>
@@ -87,22 +85,16 @@ public class ContactStore(ILogger logger, string? path = null)
             c.Favori);
     }
 
-    private async Task<List<PatientContact>> ReadAsync()
+    internal static Contact ToEntity(PatientContact c) => new()
     {
-        try
-        {
-            await using var stream = File.OpenRead(FilePath);
-            return await JsonSerializer.DeserializeAsync<List<PatientContact>>(stream) ?? [];
-        }
-        catch (Exception ex) when (ex is FileNotFoundException or DirectoryNotFoundException)
-        {
-            return [];
-        }
-        catch (JsonException ex)
-        {
-            // Never overwrite a file we could not read: the pharmacist would lose every number in it.
-            logger.LogError(ex, "Unreadable {Path}", FilePath);
-            throw new ContactRejectedException("Le carnet de contacts de la pharmacie est illisible.");
-        }
-    }
+        NumAssure = c.NumAssure,
+        Rang = c.Rang,
+        Nom = c.Nom,
+        Telephone1 = c.Telephone1,
+        Telephone2 = c.Telephone2,
+        Note = c.Note,
+        Favori = c.Favori
+    };
+
+    private static PatientContact ToContract(Contact c) => new(c.NumAssure, c.Rang, c.Nom, c.Telephone1, c.Telephone2, c.Note, c.Favori);
 }

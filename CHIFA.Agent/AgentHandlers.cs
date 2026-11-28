@@ -4,6 +4,7 @@ using CHIFA.Services.DataServices;
 using CHIFA.Services.Dtos;
 using Microsoft.AspNetCore.SignalR;
 using Microsoft.AspNetCore.SignalR.Client;
+using Microsoft.Data.Sqlite;
 using Npgsql;
 
 namespace CHIFA.Agent;
@@ -23,9 +24,10 @@ public class AgentHandlers
     public AgentHandlers(ILogger<AgentHandlers> logger)
     {
         this.logger = logger;
-        _watchlist = new WatchlistStore(logger);
+        var db = new LocalDb(logger);
+        _watchlist = new WatchlistStore(logger, db);
         _alerts = new AlertTracker(logger, _watchlist);
-        _contacts = new ContactStore(logger);
+        _contacts = new ContactStore(db);
     }
 
     public void Register(HubConnection connection)
@@ -96,9 +98,9 @@ public class AgentHandlers
                 {
                     return await _watchlist.SaveAsync(w);
                 }
-                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+                catch (Exception ex) when (ex is SqliteException or IOException or UnauthorizedAccessException)
                 {
-                    logger.LogError(ex, "Could not save {Path}", WatchlistStore.Path);
+                    logger.LogError(ex, "Could not save the watch rules in {Path}", _watchlist.Db.Path);
                     throw new HubException("Impossible d'enregistrer la surveillance sur l'ordinateur de la pharmacie.");
                 }
             }));
@@ -115,9 +117,9 @@ public class AgentHandlers
                 {
                     return await _contacts.SaveAsync(c);
                 }
-                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+                catch (Exception ex) when (ex is SqliteException or IOException or UnauthorizedAccessException)
                 {
-                    logger.LogError(ex, "Could not save {Path}", _contacts.FilePath);
+                    logger.LogError(ex, "Could not save the contact in {Path}", _contacts.Db.Path);
                     throw new HubException("Impossible d'enregistrer le contact sur l'ordinateur de la pharmacie.");
                 }
             }));
@@ -165,6 +167,11 @@ public class AgentHandlers
         {
             logger.LogError(ex, "{Method}: CHIFA database unavailable", method);
             throw new HubException("La base de données CHIFA ne répond pas sur le poste de la pharmacie.");
+        }
+        catch (Exception ex) when (ex is SqliteException or IOException or UnauthorizedAccessException)
+        {
+            logger.LogError(ex, "{Method}: SmartCHIFA local base unavailable", method);
+            throw new HubException("Les données SmartCHIFA de l'ordinateur de la pharmacie sont inaccessibles.");
         }
         catch (Exception ex)
         {

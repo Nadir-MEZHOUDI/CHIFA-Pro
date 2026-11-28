@@ -1,5 +1,8 @@
+using System.Text.Json;
 using CHIFA.Agent;
 using CHIFA.Contract;
+using Microsoft.Data.Sqlite;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging.Abstractions;
 
 namespace CHIFA.Tests.Gateway;
@@ -8,16 +11,19 @@ public sealed class ContactStoreTests : IDisposable
 {
     private readonly string _folder = Path.Combine(Path.GetTempPath(), "chifa-contacts-" + Guid.NewGuid().ToString("N"));
 
-    private ContactStore NewStore() => new(NullLogger.Instance, Path.Combine(_folder, "contacts.json"));
+    private LocalDb Db => new(NullLogger.Instance, Path.Combine(_folder, "smartchifa.db"));
+
+    private ContactStore NewStore() => new(Db);
 
     public void Dispose()
     {
+        SqliteConnection.ClearAllPools();
         if (Directory.Exists(_folder))
             Directory.Delete(_folder, recursive: true);
     }
 
     [Fact]
-    public async Task Unknown_patient_gets_an_empty_contact_and_no_file_is_needed()
+    public async Task Unknown_patient_gets_an_empty_contact()
     {
         var contact = await NewStore().GetAsync(new PatientKey("123", "00"));
 
@@ -85,7 +91,7 @@ public sealed class ContactStoreTests : IDisposable
         var save = () => store.SaveAsync(new PatientContact("1", "00", Telephone1: phone1, Telephone2: phone2));
 
         (await save.Should().ThrowAsync<ContactRejectedException>()).Which.Message.Should().Contain("invalide");
-        File.Exists(store.FilePath).Should().BeFalse();
+        File.Exists(store.Db.Path).Should().BeFalse();
     }
 
     [Fact]
@@ -97,16 +103,77 @@ public sealed class ContactStoreTests : IDisposable
     }
 
     [Fact]
-    public async Task Unreadable_file_is_never_overwritten()
+    public async Task Old_json_files_are_imported_once_and_kept_renamed()
     {
-        var store = NewStore();
         Directory.CreateDirectory(_folder);
-        await File.WriteAllTextAsync(store.FilePath, "{ not json");
+        var contactsFile = Path.Combine(_folder, "contacts.json");
+        var watchlistFile = Path.Combine(_folder, "watchlist.json");
+        await File.WriteAllTextAsync(contactsFile, JsonSerializer.Serialize(new[]
+        {
+            new PatientContact("1", "00", "A", "0661234567", Favori: true),
+            new PatientContact("2", "00", "B", "pas un numéro"),
+            new PatientContact("3", "00", "C")
+        }));
+        await File.WriteAllTextAsync(watchlistFile, JsonSerializer.Serialize(new Watchlist(true, 3000, Medicaments: [new(" M1 ", "Doliprane")])));
 
-        var save = () => store.SaveAsync(new PatientContact("1", "00", Telephone1: "0661234567"));
+        var contacts = await NewStore().LoadAllAsync();
+        var watchlist = await new WatchlistStore(NullLogger.Instance, Db).LoadAsync();
 
-        await save.Should().ThrowAsync<ContactRejectedException>();
-        (await File.ReadAllTextAsync(store.FilePath)).Should().Be("{ not json");
+        contacts.Should().BeEquivalentTo([new PatientContact("1", "00", "A", "0661234567", Favori: true)], "an invalid or empty contact is not brought in");
+        watchlist.Psychotropes.Should().BeTrue();
+        watchlist.MontantMin.Should().Be(3000);
+        watchlist.Medicaments.Should().ContainSingle().Which.NumEnr.Should().Be("M1");
+        File.Exists(contactsFile).Should().BeFalse();
+        File.Exists(contactsFile + ".imported").Should().BeTrue();
+        File.Exists(watchlistFile + ".imported").Should().BeTrue();
+    }
+
+    [Fact]
+    public async Task Unreadable_json_file_is_left_in_place_and_the_book_still_works()
+    {
+        Directory.CreateDirectory(_folder);
+        var contactsFile = Path.Combine(_folder, "contacts.json");
+        await File.WriteAllTextAsync(contactsFile, "{ not json");
+
+        var saved = await NewStore().SaveAsync(new PatientContact("1", "00", Telephone1: "0661234567"));
+
+        saved.Telephone1.Should().Be("0661234567");
+        (await File.ReadAllTextAsync(contactsFile)).Should().Be("{ not json");
+    }
+
+    [Fact]
+    public async Task Base_is_created_with_every_migration_in_wal_mode()
+    {
+        await NewStore().LoadAllAsync();
+
+        await using var db = await Db.CreateDbContextAsync();
+        (await db.Database.GetPendingMigrationsAsync()).Should().BeEmpty();
+        (await db.Database.GetAppliedMigrationsAsync()).Should().Equal(db.Database.GetMigrations());
+        (await EntityFrameworkQueryableExtensions.ToListAsync(db.Database.SqlQueryRaw<string>("SELECT journal_mode AS Value FROM pragma_journal_mode")))
+            .Should().Equal("wal");
+    }
+
+    [Fact]
+    public async Task Watch_rules_are_saved_normalised_and_read_back()
+    {
+        await new WatchlistStore(NullLogger.Instance, Db).SaveAsync(new Watchlist(BoitesMin: 0, Patients: [new(" 123 ", "01", " A "), new("123", "01", "dup")]));
+
+        var read = await new WatchlistStore(NullLogger.Instance, Db).LoadAsync();
+
+        read.BoitesMin.Should().BeNull();
+        read.Patients.Should().ContainSingle().Which.Should().Be(new WatchedPatient("123", "01", "A"));
+    }
+
+    [Fact]
+    public async Task Concurrent_saves_from_two_stores_lose_nothing()
+    {
+        var first = NewStore();
+        var second = NewStore();
+
+        await Task.WhenAll(Enumerable.Range(1, 40).Select(i =>
+            (i % 2 == 0 ? first : second).SaveAsync(new PatientContact(i.ToString(), "00", Telephone1: "0661234567"))));
+
+        (await first.LoadAllAsync()).Should().HaveCount(40);
     }
 }
 

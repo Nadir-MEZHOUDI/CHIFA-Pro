@@ -6,12 +6,12 @@ using Serilog.Extensions.Logging;
 namespace CHIFA.Pro.Views;
 
 /// <summary>
-/// The patient's phones, note and favourite star: the same contacts.json the phones edit through the agent,
+/// The patient's phones, note and favourite star: the same smartchifa.db the phones edit through the agent,
 /// kept on this computer and never in the CHIFA database.
 /// </summary>
 public class PatientContactPanel : GroupControl
 {
-    private static readonly ContactStore Store = new(new SerilogLoggerFactory(Serilog.Log.Logger).CreateLogger<PatientContactPanel>());
+    private static readonly ContactStore Store = new(new LocalDb(new SerilogLoggerFactory(Serilog.Log.Logger).CreateLogger<PatientContactPanel>()));
 
     private readonly TextEdit _phone1 = PhoneEdit();
     private readonly TextEdit _phone2 = PhoneEdit();
@@ -136,7 +136,7 @@ public class PatientContactPanel : GroupControl
         {
             ShowStatus(ex.Message, error: true);
         }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        catch (Exception ex) when (ex is Microsoft.Data.Sqlite.SqliteException or IOException or UnauthorizedAccessException)
         {
             ex.Log();
             ShowStatus("Impossible d'enregistrer le contact sur cet ordinateur.", error: true);
