@@ -240,7 +240,7 @@
                     hide();
                 } catch {
                     status.textContent = 'Toujours hors ligne. Vérifiez votre connexion.';
-                    screen.querySelector('.offline-card').animate(
+                    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) screen.querySelector('.offline-card').animate(
                         [{ transform: 'translateX(0)' }, { transform: 'translateX(-8px)' }, { transform: 'translateX(8px)' }, { transform: 'translateX(0)' }],
                         { duration: 300 });
                 } finally {
@@ -280,7 +280,7 @@
             const offer = (worker) => {
                 if (pending === worker) return;
                 pending = worker;
-                if (Date.now() - openedAt < 10000) apply();
+                if (Date.now() - openedAt < 10000 && !editing()) apply();
                 else show();
             };
             const watch = (registration) => {

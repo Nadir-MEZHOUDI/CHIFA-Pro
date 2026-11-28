@@ -63,7 +63,7 @@ else
             <div class="hours">
                 @foreach (var month in m.ParMois.TakeLast(24))
                 {
-                    <div class="hour" title="@month.Mois.ToString("00")/@month.Annee : @Fmt.Number(month.Quantite) boîtes">
+                    <div class="hour" title="@month.Mois.ToString("00")/@month.Annee : @Fmt.Number(month.Quantite) boîtes">
                         <span class="hour-bar" style="height:@Height(month.Quantite, max)"></span>
                         <span class="hour-label">@month.Mois.ToString("00")</span>
                     </div>

@@ -1,0 +1,144 @@
+{
+  "phase": "before",
+  "checks": [
+    {
+      "name": "closed-drawer-keyboard",
+      "tabOrder": [
+        {
+          "text": "Accueil",
+          "inDrawer": true,
+          "outline": "rgb(16, 16, 16) auto 1px"
+        },
+        {
+          "text": "Statistiques",
+          "inDrawer": true,
+          "outline": "rgb(16, 16, 16) auto 1px"
+        },
+        {
+          "text": "Factures",
+          "inDrawer": true,
+          "outline": "rgb(16, 16, 16) auto 1px"
+        },
+        {
+          "text": "Patients",
+          "inDrawer": true,
+          "outline": "rgb(16, 16, 16) auto 1px"
+        },
+        {
+          "text": "Chroniques à relancer",
+          "inDrawer": true,
+          "outline": "rgb(16, 16, 16) auto 1px"
+        },
+        {
+          "text": "Médicaments",
+          "inDrawer": true,
+          "outline": "rgb(16, 16, 16) auto 1px"
+        },
+        {
+          "text": "Bordereaux",
+          "inDrawer": true,
+          "outline": "rgb(16, 16, 16) auto 1px"
+        },
+        {
+          "text": "Rejets et paiements",
+          "inDrawer": true,
+          "outline": "rgb(16, 16, 16) auto 1px"
+        }
+      ]
+    },
+    {
+      "name": "drawer-escape",
+      "rootFont": "15px",
+      "width": 390,
+      "documentWidth": 390,
+      "scrollHeight": 871,
+      "drawerVisibility": "visible",
+      "focus": "<a href=\"\"><svg viewBox=\"0 0 24 24\"><path d=\"M3 12l9-9 9 9M5 10v10h5v-6h4v6h5V10\"></path></svg>Accueil</a>",
+      "placeholder": "rgb(231, 227, 217)"
+    },
+    {
+      "name": "pairing-input",
+      "value": "ABCD-23"
+    },
+    {
+      "name": "pinch-zoom",
+      "scale": 2
+    },
+    {
+      "name": "standalone-media-emulation",
+      "matches": false
+    },
+    {
+      "name": "offline-network",
+      "online": false
+    },
+    {
+      "name": "short-offline-overlay",
+      "overflowY": "visible",
+      "clientHeight": 320,
+      "scrollHeight": 548,
+      "cardTop": 18.75,
+      "titleTop": 171.75,
+      "buttonBottom": 524
+    },
+    {
+      "name": "offline-retry-reachable",
+      "top": 476.75,
+      "bottom": 524,
+      "viewport": 320
+    },
+    {
+      "name": "browser-font-200-login",
+      "rootFont": "15px",
+      "width": 390,
+      "documentWidth": 390,
+      "scrollHeight": 871,
+      "drawerVisibility": "visible",
+      "focus": "<body>\n    <div id=\"app\"><!--!--><!--!--><!--!--><!--!--><div class=\"shell \"><aside class=\"drawer\" id=\"menu\" aria-label=\"Menu\"><div class=\"drawer-brand\"><!--!--><img src=\"icon-192.",
+      "placeholder": "rgb(231, 227, 217)"
+    },
+    {
+      "name": "browser-font-200-credentials",
+      "fontSize": "16px"
+    },
+    {
+      "name": "browser-font-200-dashboard",
+      "rootFont": "15px",
+      "width": 390,
+      "documentWidth": 390,
+      "scrollHeight": 1661,
+      "drawerVisibility": "visible",
+      "focus": "<body>\n    <div id=\"app\"><!--!--><!--!--><!--!--><!--!--><div class=\"shell \"><aside class=\"drawer\" id=\"menu\" aria-label=\"Menu\"><div class=\"drawer-brand\"><!--!--><img src=\"icon-192.",
+      "placeholder": "rgb(15, 26, 22)"
+    },
+    {
+      "name": "enlarged-layout",
+      "labels": [],
+      "charts": [
+        {
+          "width": 327,
+          "scrollWidth": 327,
+          "overflow": "visible"
+        },
+        {
+          "width": 327,
+          "scrollWidth": 327,
+          "overflow": "visible"
+        }
+      ],
+      "tiles": "158.75px 158.75px"
+    },
+    {
+      "name": "keyboard-chart-selection",
+      "selected": "col c0 on",
+      "role": "listitem",
+      "pressed": null,
+      "label": null
+    },
+    {
+      "name": "forced-colors-chart",
+      "outline": "rgb(55, 0, 110) auto 1px",
+      "barBackground": "rgba(255, 255, 255, 0)"
+    }
+  ]
+}

@@ -100,7 +100,7 @@ else
             </dl>
             @if (f.Statut == StatutFacture.Annulee)
             {
-                <p class="muted small">Annulée par @f.AnnuleePar le @Fmt.Stamp(f.AnnuleeLe) : @f.Motif</p>
+                <p class="muted small">Annulée par @f.AnnuleePar le @Fmt.Stamp(f.AnnuleeLe) : @f.Motif</p>
             }
 
             @if (_edition == f.NumFact)

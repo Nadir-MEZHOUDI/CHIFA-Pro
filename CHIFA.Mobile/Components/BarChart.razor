@@ -1,12 +1,12 @@
 @* Vertical bars, oldest on the left. A bar with two values is stacked (s0 under s1). *@
-<div class="chart @(Scroll ? "scroll" : "")" role="list">
+<div class="chart @(Scroll ? "scroll" : "")" role="group" aria-label="Graphique par période">
     @foreach (var i in Order())
     {
         var bar = Bars[i];
         var index = i;
         var total = bar.Values.Sum();
-        <button type="button" role="listitem" class="col @(Colorful ? $"c{i % 8}" : "") @(i == Selected ? "on" : "")"
-                title="@bar.Title" @onclick="() => OnSelect.InvokeAsync(index)">
+        <button type="button" class="col @(Colorful ? $"c{i % 8}" : "") @(i == Selected ? "on" : "")"
+                title="@bar.Title" aria-label="@bar.Title" aria-pressed="@(i == Selected ? "true" : "false")" @onclick="() => OnSelect.InvokeAsync(index)">
             <span class="col-plot">
                 <span class="col-top">@bar.Top</span>
                 <span class="col-stack" style="height:@Height(total)">

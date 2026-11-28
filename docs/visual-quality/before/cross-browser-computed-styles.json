@@ -1,0 +1,5922 @@
+[
+  {
+    "engine": "firefox",
+    "browserVersion": "159.0",
+    "case": "mobile",
+    "state": "welcome",
+    "errors": [],
+    "dpr": 3,
+    "viewport": {
+      "width": 390,
+      "height": 844,
+      "scale": 1
+    },
+    "documentWidth": 390,
+    "fonts": [
+      {
+        "family": "Manrope",
+        "weight": "400 800",
+        "status": "loaded"
+      },
+      {
+        "family": "Bricolage Grotesque",
+        "weight": "600 800",
+        "status": "loaded"
+      }
+    ],
+    "samples": [
+      {
+        "tag": "BODY",
+        "class": "",
+        "text": "SmartCHIFA\n                    Téléphone non lié\n            AccueilStatistiquesFactu",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 998.6500244140625
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgb(246, 244, 238)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "rgb(15, 26, 22) 3px"
+      },
+      {
+        "tag": "ASIDE",
+        "class": "drawer",
+        "text": "SmartCHIFA\n                    Téléphone non lié\n            AccueilStatistiquesFactu",
+        "rect": {
+          "x": -315,
+          "y": 0,
+          "width": 300,
+          "height": 844
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgb(255, 255, 255)",
+        "transform": "matrix(1, 0, 0, 1, -315, 0)",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "rgb(15, 26, 22) 3px"
+      },
+      {
+        "tag": "HEADER",
+        "class": "topbar",
+        "text": "SmartCHIFATéléphone non lié",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 58.21665954589844
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "rgb(255, 255, 255) 3px"
+      },
+      {
+        "tag": "MAIN",
+        "class": "content",
+        "text": "مرحبا بك في SmartCHIFA\n            Bienvenue sur SmartCHIFA, votre pharmacie dans vot",
+        "rect": {
+          "x": 0,
+          "y": 58.21665954589844,
+          "width": 390,
+          "height": 940.433349609375
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "rgb(15, 26, 22) 3px"
+      },
+      {
+        "tag": "IMG",
+        "class": "guest-logo",
+        "text": "",
+        "rect": {
+          "x": 151,
+          "y": 88.21665954589844,
+          "width": 88,
+          "height": 88
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "drop-shadow(rgba(11, 59, 46, 0.18) 0px 10px 18px)",
+        "backdropFilter": "none",
+        "outline": "rgb(15, 26, 22) 3px"
+      },
+      {
+        "tag": "H1",
+        "class": "guest-welcome",
+        "text": "مرحبا بك في SmartCHIFA",
+        "rect": {
+          "x": 38.75,
+          "y": 189.71665954589844,
+          "width": 312.5,
+          "height": 39.4666748046875
+        },
+        "font": "800 27.75px / 37.4667px Segoe UI, Tahoma, Noto Sans Arabic, system-ui, sans-serif",
+        "fontFamily": "Segoe UI, Tahoma, Noto Sans Arabic, system-ui, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "rgb(15, 26, 22) 3px"
+      },
+      {
+        "tag": "BUTTON",
+        "class": "button wide ",
+        "text": "Lier ce téléphone",
+        "rect": {
+          "x": 15,
+          "y": 300.3500061035156,
+          "width": 360,
+          "height": 47.25
+        },
+        "font": "700 15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(15, 138, 72)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "rgb(255, 255, 255) 3px"
+      },
+      {
+        "tag": "A",
+        "class": "button wide secondary",
+        "text": "Télécharger SmartCHIFA pour PC",
+        "rect": {
+          "x": 15,
+          "y": 800.9166870117188,
+          "width": 360,
+          "height": 47.25
+        },
+        "font": "700 15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(14, 122, 64)",
+        "background": "rgb(221, 246, 231)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "rgb(14, 122, 64) 3px"
+      },
+      {
+        "tag": "NAV",
+        "class": "tabbar",
+        "text": "AccueilFacturesPatientsMédic.Rejets",
+        "rect": {
+          "x": 0,
+          "y": 778,
+          "width": 390,
+          "height": 66
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "color(srgb 1 1 1 / 0.88)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "blur(14px)",
+        "outline": "rgb(15, 26, 22) 3px"
+      }
+    ],
+    "overflow": [],
+    "canvases": [],
+    "images": [
+      {
+        "src": "/icon-192.png",
+        "naturalWidth": 192,
+        "width": 40,
+        "height": 40,
+        "undersized": false
+      },
+      {
+        "src": "/icon-192.png",
+        "naturalWidth": 192,
+        "width": 36,
+        "height": 36,
+        "undersized": false
+      },
+      {
+        "src": "/icon-192.png",
+        "naturalWidth": 192,
+        "width": 88,
+        "height": 88,
+        "undersized": true
+      }
+    ],
+    "tabStops": [
+      "Accueil",
+      "Statistiques",
+      "Factures",
+      "Patients",
+      "Chroniques à relancer",
+      "Médicaments",
+      "Bordereaux",
+      "Rejets et paiements",
+      "Psychotropes",
+      "Notifications",
+      "Abonnement et appareils",
+      "Assistance et contact",
+      "Partager l'application",
+      "Lier ce téléphone"
+    ]
+  },
+  {
+    "engine": "firefox",
+    "browserVersion": "159.0",
+    "case": "mobile",
+    "state": "login",
+    "errors": [],
+    "dpr": 3,
+    "viewport": {
+      "width": 390,
+      "height": 844,
+      "scale": 1
+    },
+    "documentWidth": 390,
+    "fonts": [
+      {
+        "family": "Manrope",
+        "weight": "400 800",
+        "status": "loaded"
+      },
+      {
+        "family": "Bricolage Grotesque",
+        "weight": "600 800",
+        "status": "loaded"
+      }
+    ],
+    "samples": [
+      {
+        "tag": "BODY",
+        "class": "",
+        "text": "SmartCHIFA\n                    Téléphone non lié\n            AccueilStatistiquesFactu",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 871.13330078125
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgb(246, 244, 238)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "rgb(15, 26, 22) 3px"
+      },
+      {
+        "tag": "ASIDE",
+        "class": "drawer",
+        "text": "SmartCHIFA\n                    Téléphone non lié\n            AccueilStatistiquesFactu",
+        "rect": {
+          "x": -315,
+          "y": 0,
+          "width": 300,
+          "height": 844
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgb(255, 255, 255)",
+        "transform": "matrix(1, 0, 0, 1, -315, 0)",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "rgb(15, 26, 22) 3px"
+      },
+      {
+        "tag": "HEADER",
+        "class": "topbar",
+        "text": "SmartCHIFATéléphone non lié",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 58.21665954589844
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "rgb(255, 255, 255) 3px"
+      },
+      {
+        "tag": "MAIN",
+        "class": "content",
+        "text": "Lier ce téléphone\nReliez ce téléphone à SmartCHIFA, installé sur le PC de la pharmaci",
+        "rect": {
+          "x": 0,
+          "y": 58.21665954589844,
+          "width": 390,
+          "height": 812.9166870117188
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "rgb(15, 26, 22) 3px"
+      },
+      {
+        "tag": "H1",
+        "class": "",
+        "text": "Lier ce téléphone",
+        "rect": {
+          "x": 15,
+          "y": 75.46665954589844,
+          "width": 360,
+          "height": 31.533340454101562
+        },
+        "font": "800 21.75px / 31.5333px Bricolage Grotesque, system-ui, sans-serif",
+        "fontFamily": "Bricolage Grotesque, system-ui, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "rgb(15, 26, 22) 3px"
+      },
+      {
+        "tag": "BUTTON",
+        "class": "button scan-button",
+        "text": "Scanner le QR code",
+        "rect": {
+          "x": 15,
+          "y": 385.45001220703125,
+          "width": 360,
+          "height": 47.5
+        },
+        "font": "700 15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(15, 138, 72)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "rgb(255, 255, 255) 3px"
+      },
+      {
+        "tag": "BUTTON",
+        "class": "button",
+        "text": "Lier ce téléphone",
+        "rect": {
+          "x": 15,
+          "y": 563.9000244140625,
+          "width": 360,
+          "height": 47.25
+        },
+        "font": "700 15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(15, 138, 72)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "rgb(255, 255, 255) 3px"
+      },
+      {
+        "tag": "NAV",
+        "class": "tabbar",
+        "text": "AccueilFacturesPatientsMédic.Rejets",
+        "rect": {
+          "x": 0,
+          "y": 778,
+          "width": 390,
+          "height": 66
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "color(srgb 1 1 1 / 0.88)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "blur(14px)",
+        "outline": "rgb(15, 26, 22) 3px"
+      }
+    ],
+    "overflow": [],
+    "canvases": [],
+    "images": [
+      {
+        "src": "/icon-192.png",
+        "naturalWidth": 192,
+        "width": 40,
+        "height": 40,
+        "undersized": false
+      },
+      {
+        "src": "/icon-192.png",
+        "naturalWidth": 192,
+        "width": 36,
+        "height": 36,
+        "undersized": false
+      }
+    ],
+    "tabStops": [
+      "Accueil",
+      "Statistiques",
+      "Factures",
+      "Patients",
+      "Chroniques à relancer",
+      "Médicaments",
+      "Bordereaux",
+      "Rejets et paiements",
+      "Psychotropes",
+      "Notifications",
+      "Abonnement et appareils",
+      "Assistance et contact",
+      "Partager l'application",
+      "Lier ce téléphone"
+    ]
+  },
+  {
+    "engine": "firefox",
+    "browserVersion": "159.0",
+    "case": "mobile",
+    "state": "dashboard",
+    "errors": [],
+    "dpr": 3,
+    "viewport": {
+      "width": 390,
+      "height": 844,
+      "scale": 1
+    },
+    "documentWidth": 390,
+    "fonts": [
+      {
+        "family": "Manrope",
+        "weight": "400 800",
+        "status": "loaded"
+      },
+      {
+        "family": "Bricolage Grotesque",
+        "weight": "600 800",
+        "status": "loaded"
+      }
+    ],
+    "samples": [
+      {
+        "tag": "BODY",
+        "class": "",
+        "text": "SmartCHIFA\n                    Pharmacie de démonstration\n            AccueilStatisti",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 1661.316650390625
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgb(246, 244, 238)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "rgb(15, 26, 22) 3px"
+      },
+      {
+        "tag": "ASIDE",
+        "class": "drawer",
+        "text": "SmartCHIFA\n                    Pharmacie de démonstration\n            AccueilStatisti",
+        "rect": {
+          "x": -315,
+          "y": 0,
+          "width": 300,
+          "height": 844
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgb(255, 255, 255)",
+        "transform": "matrix(1, 0, 0, 1, -315, 0)",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "rgb(15, 26, 22) 3px"
+      },
+      {
+        "tag": "HEADER",
+        "class": "topbar",
+        "text": "Pharmacie de démonstrationPharmacie en ligne",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 58.21665954589844
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "rgb(255, 255, 255) 3px"
+      },
+      {
+        "tag": "MAIN",
+        "class": "content",
+        "text": "Aujourd'hui\n                28/11/2026 · par rapport à la veille\n            Ordonnan",
+        "rect": {
+          "x": 0,
+          "y": 58.21665954589844,
+          "width": 390,
+          "height": 1603.0999755859375
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "rgb(15, 26, 22) 3px"
+      },
+      {
+        "tag": "DIV",
+        "class": "card-head",
+        "text": "Aujourd'hui\n                28/11/2026 · par rapport à la veille",
+        "rect": {
+          "x": 31.75,
+          "y": 89.21665954589844,
+          "width": 326.5,
+          "height": 22.833343505859375
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "rgb(15, 26, 22) 3px"
+      },
+      {
+        "tag": "H2",
+        "class": "",
+        "text": "Aujourd'hui",
+        "rect": {
+          "x": 31.75,
+          "y": 89.21665954589844,
+          "width": 84.56666564941406,
+          "height": 22.833343505859375
+        },
+        "font": "700 15.75px / 22.8333px Bricolage Grotesque, system-ui, sans-serif",
+        "fontFamily": "Bricolage Grotesque, system-ui, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "rgb(15, 26, 22) 3px"
+      },
+      {
+        "tag": "DIV",
+        "class": "card-head",
+        "text": "8 derniers jours\n                Statistiques →",
+        "rect": {
+          "x": 31.75,
+          "y": 338.98333740234375,
+          "width": 326.5,
+          "height": 22.833328247070312
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "rgb(15, 26, 22) 3px"
+      },
+      {
+        "tag": "H2",
+        "class": "",
+        "text": "8 derniers jours",
+        "rect": {
+          "x": 31.75,
+          "y": 338.98333740234375,
+          "width": 116.38333129882812,
+          "height": 22.833328247070312
+        },
+        "font": "700 15.75px / 22.8333px Bricolage Grotesque, system-ui, sans-serif",
+        "fontFamily": "Bricolage Grotesque, system-ui, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "rgb(15, 26, 22) 3px"
+      },
+      {
+        "tag": "BUTTON",
+        "class": "chip active",
+        "text": "Chiffre d'affaires",
+        "rect": {
+          "x": 31.75,
+          "y": 370.816650390625,
+          "width": 113.10000610351562,
+          "height": 27.533340454101562
+        },
+        "font": "600 11.4px / 16.5333px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(11, 59, 46)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "rgb(255, 255, 255) 3px"
+      },
+      {
+        "tag": "BUTTON",
+        "class": "chip ",
+        "text": "Ordonnances",
+        "rect": {
+          "x": 151.60000610351562,
+          "y": 370.816650390625,
+          "width": 96.33332824707031,
+          "height": 27.533340454101562
+        },
+        "font": "600 11.4px / 16.5333px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgb(255, 255, 255)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "rgb(15, 26, 22) 3px"
+      },
+      {
+        "tag": "BUTTON",
+        "class": "chip ",
+        "text": "Marge + Maj",
+        "rect": {
+          "x": 254.68333435058594,
+          "y": 370.816650390625,
+          "width": 87.55000305175781,
+          "height": 27.533340454101562
+        },
+        "font": "600 11.4px / 16.5333px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgb(255, 255, 255)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "rgb(15, 26, 22) 3px"
+      },
+      {
+        "tag": "BUTTON",
+        "class": "col c0 ",
+        "text": "92 k\n                \n            Sam",
+        "rect": {
+          "x": 31.75,
+          "y": 412.3500061035156,
+          "width": 35.55000305175781,
+          "height": 166.0333251953125
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "rgb(15, 26, 22) 3px"
+      },
+      {
+        "tag": "BUTTON",
+        "class": "col c1 ",
+        "text": "105 k\n                \n            Dim",
+        "rect": {
+          "x": 73.30000305175781,
+          "y": 412.3500061035156,
+          "width": 35.56666564941406,
+          "height": 166.0333251953125
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "rgb(15, 26, 22) 3px"
+      },
+      {
+        "tag": "BUTTON",
+        "class": "col c2 ",
+        "text": "118 k\n                \n            Lun",
+        "rect": {
+          "x": 114.86666870117188,
+          "y": 412.3500061035156,
+          "width": 35.55000305175781,
+          "height": 166.0333251953125
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "rgb(15, 26, 22) 3px"
+      },
+      {
+        "tag": "BUTTON",
+        "class": "col c3 ",
+        "text": "132 k\n                \n            Mar",
+        "rect": {
+          "x": 156.4166717529297,
+          "y": 412.3500061035156,
+          "width": 35.56666564941406,
+          "height": 166.0333251953125
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "rgb(15, 26, 22) 3px"
+      },
+      {
+        "tag": "BUTTON",
+        "class": "col c4 ",
+        "text": "145 k\n                \n            Mer",
+        "rect": {
+          "x": 197.98333740234375,
+          "y": 412.3500061035156,
+          "width": 35.56666564941406,
+          "height": 166.0333251953125
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "rgb(15, 26, 22) 3px"
+      },
+      {
+        "tag": "BUTTON",
+        "class": "col c5 ",
+        "text": "158 k\n                \n            Jeu",
+        "rect": {
+          "x": 239.5500030517578,
+          "y": 412.3500061035156,
+          "width": 35.56666564941406,
+          "height": 166.0333251953125
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "rgb(15, 26, 22) 3px"
+      },
+      {
+        "tag": "BUTTON",
+        "class": "col c6 ",
+        "text": "171 k\n                \n            Ven",
+        "rect": {
+          "x": 281.1166687011719,
+          "y": 412.3500061035156,
+          "width": 35.56666564941406,
+          "height": 166.0333251953125
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "rgb(15, 26, 22) 3px"
+      },
+      {
+        "tag": "BUTTON",
+        "class": "col c7 on",
+        "text": "185 k\n                \n            Sam",
+        "rect": {
+          "x": 322.683349609375,
+          "y": 412.3500061035156,
+          "width": 35.56666564941406,
+          "height": 166.0333251953125
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "rgb(15, 26, 22) 3px"
+      },
+      {
+        "tag": "H2",
+        "class": "section-title",
+        "text": "Par période",
+        "rect": {
+          "x": 15,
+          "y": 641.7833251953125,
+          "width": 360,
+          "height": 22.833328247070312
+        },
+        "font": "700 15.75px / 22.8333px Bricolage Grotesque, system-ui, sans-serif",
+        "fontFamily": "Bricolage Grotesque, system-ui, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "rgb(15, 26, 22) 3px"
+      },
+      {
+        "tag": "BUTTON",
+        "class": "chip ",
+        "text": "Aujourd'hui",
+        "rect": {
+          "x": 15,
+          "y": 676.61669921875,
+          "width": 98.28334045410156,
+          "height": 33.76666259765625
+        },
+        "font": "600 12.6px / 18.2667px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgb(255, 255, 255)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "rgb(15, 26, 22) 3px"
+      },
+      {
+        "tag": "BUTTON",
+        "class": "chip ",
+        "text": "7 jours",
+        "rect": {
+          "x": 120.03334045410156,
+          "y": 676.61669921875,
+          "width": 68.36665344238281,
+          "height": 33.76666259765625
+        },
+        "font": "600 12.6px / 18.2667px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgb(255, 255, 255)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "rgb(15, 26, 22) 3px"
+      },
+      {
+        "tag": "BUTTON",
+        "class": "chip active",
+        "text": "Ce mois",
+        "rect": {
+          "x": 195.14999389648438,
+          "y": 676.61669921875,
+          "width": 77.03334045410156,
+          "height": 33.76666259765625
+        },
+        "font": "600 12.6px / 18.2667px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(11, 59, 46)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "rgb(255, 255, 255) 3px"
+      },
+      {
+        "tag": "BUTTON",
+        "class": "chip ",
+        "text": "3 mois",
+        "rect": {
+          "x": 278.933349609375,
+          "y": 676.61669921875,
+          "width": 67.51666259765625,
+          "height": 33.76666259765625
+        },
+        "font": "600 12.6px / 18.2667px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgb(255, 255, 255)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "rgb(15, 26, 22) 3px"
+      },
+      {
+        "tag": "BUTTON",
+        "class": "chip ",
+        "text": "Cette année",
+        "rect": {
+          "x": 353.20001220703125,
+          "y": 676.61669921875,
+          "width": 103.35000610351562,
+          "height": 33.76666259765625
+        },
+        "font": "600 12.6px / 18.2667px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgb(255, 255, 255)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "rgb(15, 26, 22) 3px"
+      },
+      {
+        "tag": "BUTTON",
+        "class": "chip ",
+        "text": "2 ans",
+        "rect": {
+          "x": 463.29998779296875,
+          "y": 676.61669921875,
+          "width": 60.59999084472656,
+          "height": 33.76666259765625
+        },
+        "font": "600 12.6px / 18.2667px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgb(255, 255, 255)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "rgb(15, 26, 22) 3px"
+      },
+      {
+        "tag": "H2",
+        "class": "",
+        "text": "Par caisse",
+        "rect": {
+          "x": 31.75,
+          "y": 1048.36669921875,
+          "width": 326.5,
+          "height": 22.833328247070312
+        },
+        "font": "700 15.75px / 22.8333px Bricolage Grotesque, system-ui, sans-serif",
+        "fontFamily": "Bricolage Grotesque, system-ui, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "rgb(15, 26, 22) 3px"
+      },
+      {
+        "tag": "H2",
+        "class": "",
+        "text": "Factures par heure",
+        "rect": {
+          "x": 31.75,
+          "y": 1256.75,
+          "width": 326.5,
+          "height": 22.833328247070312
+        },
+        "font": "700 15.75px / 22.8333px Bricolage Grotesque, system-ui, sans-serif",
+        "fontFamily": "Bricolage Grotesque, system-ui, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "rgb(15, 26, 22) 3px"
+      },
+      {
+        "tag": "H2",
+        "class": "",
+        "text": "Médicaments les plus délivrés",
+        "rect": {
+          "x": 31.75,
+          "y": 1460.3333740234375,
+          "width": 326.5,
+          "height": 22.833343505859375
+        },
+        "font": "700 15.75px / 22.8333px Bricolage Grotesque, system-ui, sans-serif",
+        "fontFamily": "Bricolage Grotesque, system-ui, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "rgb(15, 26, 22) 3px"
+      },
+      {
+        "tag": "NAV",
+        "class": "tabbar",
+        "text": "AccueilFacturesPatientsMédic.Rejets",
+        "rect": {
+          "x": 0,
+          "y": 778,
+          "width": 390,
+          "height": 66
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "color(srgb 1 1 1 / 0.88)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "blur(14px)",
+        "outline": "rgb(15, 26, 22) 3px"
+      }
+    ],
+    "overflow": [
+      {
+        "tag": "BUTTON",
+        "class": "chip ",
+        "text": "Cette année",
+        "rect": {
+          "x": 353.20001220703125,
+          "y": 676.61669921875,
+          "width": 103.35000610351562,
+          "height": 33.76666259765625
+        },
+        "font": "600 12.6px / 18.2667px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgb(255, 255, 255)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "rgb(15, 26, 22) 3px"
+      },
+      {
+        "tag": "BUTTON",
+        "class": "chip ",
+        "text": "2 ans",
+        "rect": {
+          "x": 463.29998779296875,
+          "y": 676.61669921875,
+          "width": 60.59999084472656,
+          "height": 33.76666259765625
+        },
+        "font": "600 12.6px / 18.2667px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgb(255, 255, 255)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "rgb(15, 26, 22) 3px"
+      }
+    ],
+    "canvases": [],
+    "images": [
+      {
+        "src": "/icon-192.png",
+        "naturalWidth": 192,
+        "width": 40,
+        "height": 40,
+        "undersized": false
+      },
+      {
+        "src": "/icon-192.png",
+        "naturalWidth": 192,
+        "width": 36,
+        "height": 36,
+        "undersized": false
+      }
+    ],
+    "tabStops": [
+      "Accueil",
+      "Statistiques",
+      "Factures",
+      "Patients",
+      "Chroniques à relancer",
+      "Médicaments",
+      "Bordereaux",
+      "Rejets et paiements",
+      "Psychotropes",
+      "Notifications",
+      "Abonnement et appareils",
+      "Assistance et contact",
+      "Partager l'application",
+      "Se déconnecter"
+    ]
+  },
+  {
+    "engine": "firefox",
+    "browserVersion": "159.0",
+    "case": "mobile",
+    "state": "invoices",
+    "errors": [],
+    "dpr": 3,
+    "viewport": {
+      "width": 390,
+      "height": 844,
+      "scale": 1
+    },
+    "documentWidth": 390,
+    "fonts": [
+      {
+        "family": "Manrope",
+        "weight": "400 800",
+        "status": "loaded"
+      },
+      {
+        "family": "Bricolage Grotesque",
+        "weight": "600 800",
+        "status": "loaded"
+      }
+    ],
+    "samples": [
+      {
+        "tag": "BODY",
+        "class": "",
+        "text": "SmartCHIFA\n                    Pharmacie de démonstration\n            AccueilStatisti",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 1147.949951171875
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgb(246, 244, 238)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "rgb(15, 26, 22) 3px"
+      },
+      {
+        "tag": "ASIDE",
+        "class": "drawer",
+        "text": "SmartCHIFA\n                    Pharmacie de démonstration\n            AccueilStatisti",
+        "rect": {
+          "x": -315,
+          "y": 0,
+          "width": 300,
+          "height": 844
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgb(255, 255, 255)",
+        "transform": "matrix(1, 0, 0, 1, -315, 0)",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "rgb(15, 26, 22) 3px"
+      },
+      {
+        "tag": "HEADER",
+        "class": "topbar",
+        "text": "Pharmacie de démonstrationPharmacie en ligne",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 58.21665954589844
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "rgb(255, 255, 255) 3px"
+      },
+      {
+        "tag": "MAIN",
+        "class": "content",
+        "text": "Dernières factures\n    Actualiser\n\n\n    BENABDELRAHMANE Amina — nom de démonstration\n",
+        "rect": {
+          "x": 0,
+          "y": 58.21665954589844,
+          "width": 390,
+          "height": 1089.7333984375
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "rgb(15, 26, 22) 3px"
+      },
+      {
+        "tag": "H1",
+        "class": "",
+        "text": "Dernières factures",
+        "rect": {
+          "x": 15,
+          "y": 75.46665954589844,
+          "width": 264.183349609375,
+          "height": 31.533340454101562
+        },
+        "font": "800 21.75px / 31.5333px Bricolage Grotesque, system-ui, sans-serif",
+        "fontFamily": "Bricolage Grotesque, system-ui, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "rgb(15, 26, 22) 3px"
+      },
+      {
+        "tag": "BUTTON",
+        "class": "button secondary small",
+        "text": "Actualiser",
+        "rect": {
+          "x": 286.683349609375,
+          "y": 75.56666564941406,
+          "width": 88.31666564941406,
+          "height": 31.333328247070312
+        },
+        "font": "700 12.3px / 17.8333px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(14, 122, 64)",
+        "background": "rgb(221, 246, 231)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "rgb(14, 122, 64) 3px"
+      },
+      {
+        "tag": "DIV",
+        "class": "item-head",
+        "text": "BENABDELRAHMANE Amina — nom de démonstration\n        12 347,65 DA",
+        "rect": {
+          "x": 31.75,
+          "y": 196.1999969482422,
+          "width": 326.5,
+          "height": 43.5
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "rgb(15, 26, 22) 3px"
+      },
+      {
+        "tag": "DIV",
+        "class": "item-head",
+        "text": "Patient de démonstration\n        12 529,65 DA",
+        "rect": {
+          "x": 31.75,
+          "y": 362.8666687011719,
+          "width": 326.5,
+          "height": 21.75
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "rgb(15, 26, 22) 3px"
+      },
+      {
+        "tag": "DIV",
+        "class": "item-head",
+        "text": "Patient de démonstration\n        12 711,65 DA",
+        "rect": {
+          "x": 31.75,
+          "y": 507.7833251953125,
+          "width": 326.5,
+          "height": 21.75
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "rgb(15, 26, 22) 3px"
+      },
+      {
+        "tag": "DIV",
+        "class": "item-head",
+        "text": "Patient de démonstration\n        12 893,65 DA",
+        "rect": {
+          "x": 31.75,
+          "y": 652.7000122070312,
+          "width": 326.5,
+          "height": 21.75
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "rgb(15, 26, 22) 3px"
+      },
+      {
+        "tag": "DIV",
+        "class": "item-head",
+        "text": "Patient de démonstration\n        13 075,65 DA",
+        "rect": {
+          "x": 31.75,
+          "y": 797.61669921875,
+          "width": 326.5,
+          "height": 21.75
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "rgb(15, 26, 22) 3px"
+      },
+      {
+        "tag": "DIV",
+        "class": "item-head",
+        "text": "Patient de démonstration\n        13 257,65 DA",
+        "rect": {
+          "x": 31.75,
+          "y": 942.5333251953125,
+          "width": 326.5,
+          "height": 21.75
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "rgb(15, 26, 22) 3px"
+      },
+      {
+        "tag": "NAV",
+        "class": "tabbar",
+        "text": "AccueilFacturesPatientsMédic.Rejets",
+        "rect": {
+          "x": 0,
+          "y": 778,
+          "width": 390,
+          "height": 66
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "color(srgb 1 1 1 / 0.88)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "blur(14px)",
+        "outline": "rgb(15, 26, 22) 3px"
+      }
+    ],
+    "overflow": [],
+    "canvases": [],
+    "images": [
+      {
+        "src": "/icon-192.png",
+        "naturalWidth": 192,
+        "width": 40,
+        "height": 40,
+        "undersized": false
+      },
+      {
+        "src": "/icon-192.png",
+        "naturalWidth": 192,
+        "width": 36,
+        "height": 36,
+        "undersized": false
+      }
+    ],
+    "tabStops": [
+      "Accueil",
+      "Statistiques",
+      "Factures",
+      "Patients",
+      "Chroniques à relancer",
+      "Médicaments",
+      "Bordereaux",
+      "Rejets et paiements",
+      "Psychotropes",
+      "Notifications",
+      "Abonnement et appareils",
+      "Assistance et contact",
+      "Partager l'application",
+      "Se déconnecter"
+    ]
+  },
+  {
+    "engine": "firefox",
+    "browserVersion": "159.0",
+    "case": "desktop",
+    "state": "welcome",
+    "errors": [],
+    "dpr": 1,
+    "viewport": {
+      "width": 1440,
+      "height": 900,
+      "scale": 1
+    },
+    "documentWidth": 1440,
+    "fonts": [
+      {
+        "family": "Manrope",
+        "weight": "400 800",
+        "status": "loaded"
+      },
+      {
+        "family": "Bricolage Grotesque",
+        "weight": "600 800",
+        "status": "loaded"
+      }
+    ],
+    "samples": [
+      {
+        "tag": "BODY",
+        "class": "",
+        "text": "SmartCHIFA\n                    Téléphone non lié\n            AccueilStatistiquesFactu",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 1440,
+          "height": 921.9000244140625
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgb(246, 244, 238)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "rgb(15, 26, 22) 3px"
+      },
+      {
+        "tag": "ASIDE",
+        "class": "drawer",
+        "text": "SmartCHIFA\n                    Téléphone non lié\n            AccueilStatistiquesFactu",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 272,
+          "height": 900
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgb(255, 255, 255)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "rgb(15, 26, 22) 3px"
+      },
+      {
+        "tag": "HEADER",
+        "class": "topbar",
+        "text": "SmartCHIFATéléphone non lié",
+        "rect": {
+          "x": 272,
+          "y": 0,
+          "width": 1168,
+          "height": 58.21665954589844
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "rgb(255, 255, 255) 3px"
+      },
+      {
+        "tag": "MAIN",
+        "class": "content",
+        "text": "مرحبا بك في SmartCHIFA\n            Bienvenue sur SmartCHIFA, votre pharmacie dans vot",
+        "rect": {
+          "x": 272,
+          "y": 58.21665954589844,
+          "width": 1168,
+          "height": 863.683349609375
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "rgb(15, 26, 22) 3px"
+      },
+      {
+        "tag": "IMG",
+        "class": "guest-logo",
+        "text": "",
+        "rect": {
+          "x": 812,
+          "y": 95.71665954589844,
+          "width": 88,
+          "height": 88
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "drop-shadow(rgba(11, 59, 46, 0.18) 0px 10px 18px)",
+        "backdropFilter": "none",
+        "outline": "rgb(15, 26, 22) 3px"
+      },
+      {
+        "tag": "H1",
+        "class": "guest-welcome",
+        "text": "مرحبا بك في SmartCHIFA",
+        "rect": {
+          "x": 699.75,
+          "y": 197.21665954589844,
+          "width": 312.5,
+          "height": 39.4666748046875
+        },
+        "font": "800 27.75px / 37.4667px Segoe UI, Tahoma, Noto Sans Arabic, system-ui, sans-serif",
+        "fontFamily": "Segoe UI, Tahoma, Noto Sans Arabic, system-ui, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "rgb(15, 26, 22) 3px"
+      },
+      {
+        "tag": "BUTTON",
+        "class": "button wide ",
+        "text": "Lier ce téléphone",
+        "rect": {
+          "x": 666,
+          "y": 307.8500061035156,
+          "width": 380,
+          "height": 47.25
+        },
+        "font": "700 15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(15, 138, 72)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "rgb(255, 255, 255) 3px"
+      },
+      {
+        "tag": "A",
+        "class": "button wide secondary",
+        "text": "Télécharger SmartCHIFA pour PC",
+        "rect": {
+          "x": 666,
+          "y": 775.1666870117188,
+          "width": 380,
+          "height": 47.25
+        },
+        "font": "700 15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(14, 122, 64)",
+        "background": "rgb(221, 246, 231)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "rgb(14, 122, 64) 3px"
+      }
+    ],
+    "overflow": [],
+    "canvases": [],
+    "images": [
+      {
+        "src": "/icon-192.png",
+        "naturalWidth": 192,
+        "width": 40,
+        "height": 40,
+        "undersized": false
+      },
+      {
+        "src": "/icon-192.png",
+        "naturalWidth": 192,
+        "width": 88,
+        "height": 88,
+        "undersized": false
+      }
+    ],
+    "tabStops": []
+  },
+  {
+    "engine": "firefox",
+    "browserVersion": "159.0",
+    "case": "desktop",
+    "state": "login",
+    "errors": [],
+    "dpr": 1,
+    "viewport": {
+      "width": 1440,
+      "height": 900,
+      "scale": 1
+    },
+    "documentWidth": 1440,
+    "fonts": [
+      {
+        "family": "Manrope",
+        "weight": "400 800",
+        "status": "loaded"
+      },
+      {
+        "family": "Bricolage Grotesque",
+        "weight": "600 800",
+        "status": "loaded"
+      }
+    ],
+    "samples": [
+      {
+        "tag": "BODY",
+        "class": "",
+        "text": "SmartCHIFA\n                    Téléphone non lié\n            AccueilStatistiquesFactu",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 1440,
+          "height": 900
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgb(246, 244, 238)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "rgb(15, 26, 22) 3px"
+      },
+      {
+        "tag": "ASIDE",
+        "class": "drawer",
+        "text": "SmartCHIFA\n                    Téléphone non lié\n            AccueilStatistiquesFactu",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 272,
+          "height": 900
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgb(255, 255, 255)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "rgb(15, 26, 22) 3px"
+      },
+      {
+        "tag": "HEADER",
+        "class": "topbar",
+        "text": "SmartCHIFATéléphone non lié",
+        "rect": {
+          "x": 272,
+          "y": 0,
+          "width": 1168,
+          "height": 58.21665954589844
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "rgb(255, 255, 255) 3px"
+      },
+      {
+        "tag": "MAIN",
+        "class": "content",
+        "text": "Lier ce téléphone\nReliez ce téléphone à SmartCHIFA, installé sur le PC de la pharmaci",
+        "rect": {
+          "x": 272,
+          "y": 58.21665954589844,
+          "width": 1168,
+          "height": 745.4666748046875
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "rgb(15, 26, 22) 3px"
+      },
+      {
+        "tag": "H1",
+        "class": "",
+        "text": "Lier ce téléphone",
+        "rect": {
+          "x": 294.5,
+          "y": 82.96665954589844,
+          "width": 1123,
+          "height": 36.98333740234375
+        },
+        "font": "800 25.5px / 36.9833px Bricolage Grotesque, system-ui, sans-serif",
+        "fontFamily": "Bricolage Grotesque, system-ui, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "rgb(15, 26, 22) 3px"
+      },
+      {
+        "tag": "BUTTON",
+        "class": "button scan-button",
+        "text": "Scanner le QR code",
+        "rect": {
+          "x": 646,
+          "y": 387,
+          "width": 420,
+          "height": 47.5
+        },
+        "font": "700 15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(15, 138, 72)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "rgb(255, 255, 255) 3px"
+      },
+      {
+        "tag": "BUTTON",
+        "class": "button",
+        "text": "Lier ce téléphone",
+        "rect": {
+          "x": 646,
+          "y": 565.4500122070312,
+          "width": 420,
+          "height": 47.25
+        },
+        "font": "700 15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(15, 138, 72)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "rgb(255, 255, 255) 3px"
+      }
+    ],
+    "overflow": [],
+    "canvases": [],
+    "images": [
+      {
+        "src": "/icon-192.png",
+        "naturalWidth": 192,
+        "width": 40,
+        "height": 40,
+        "undersized": false
+      }
+    ],
+    "tabStops": []
+  },
+  {
+    "engine": "firefox",
+    "browserVersion": "159.0",
+    "case": "desktop",
+    "state": "dashboard",
+    "errors": [],
+    "dpr": 1,
+    "viewport": {
+      "width": 1440,
+      "height": 900,
+      "scale": 1
+    },
+    "documentWidth": 1440,
+    "fonts": [
+      {
+        "family": "Manrope",
+        "weight": "400 800",
+        "status": "loaded"
+      },
+      {
+        "family": "Bricolage Grotesque",
+        "weight": "600 800",
+        "status": "loaded"
+      }
+    ],
+    "samples": [
+      {
+        "tag": "BODY",
+        "class": "",
+        "text": "SmartCHIFA\n                    Pharmacie de démonstration\n            AccueilStatisti",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 1440,
+          "height": 1278.2166748046875
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgb(246, 244, 238)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "rgb(15, 26, 22) 3px"
+      },
+      {
+        "tag": "ASIDE",
+        "class": "drawer",
+        "text": "SmartCHIFA\n                    Pharmacie de démonstration\n            AccueilStatisti",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 272,
+          "height": 900
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgb(255, 255, 255)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "rgb(15, 26, 22) 3px"
+      },
+      {
+        "tag": "HEADER",
+        "class": "topbar",
+        "text": "Pharmacie de démonstrationPharmacie en ligne",
+        "rect": {
+          "x": 272,
+          "y": 0,
+          "width": 1168,
+          "height": 58.21665954589844
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "rgb(255, 255, 255) 3px"
+      },
+      {
+        "tag": "MAIN",
+        "class": "content",
+        "text": "Aujourd'hui\n                28/11/2026 · par rapport à la veille\n            Ordonnan",
+        "rect": {
+          "x": 272,
+          "y": 58.21665954589844,
+          "width": 1168,
+          "height": 1220
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "rgb(15, 26, 22) 3px"
+      },
+      {
+        "tag": "DIV",
+        "class": "card-head",
+        "text": "Aujourd'hui\n                28/11/2026 · par rapport à la veille",
+        "rect": {
+          "x": 311.25,
+          "y": 96.71665954589844,
+          "width": 439.26666259765625,
+          "height": 22.833343505859375
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "rgb(15, 26, 22) 3px"
+      },
+      {
+        "tag": "H2",
+        "class": "",
+        "text": "Aujourd'hui",
+        "rect": {
+          "x": 311.25,
+          "y": 96.71665954589844,
+          "width": 84.56666564941406,
+          "height": 22.833343505859375
+        },
+        "font": "700 15.75px / 22.8333px Bricolage Grotesque, system-ui, sans-serif",
+        "fontFamily": "Bricolage Grotesque, system-ui, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "rgb(15, 26, 22) 3px"
+      },
+      {
+        "tag": "DIV",
+        "class": "card-head",
+        "text": "8 derniers jours\n                Statistiques →",
+        "rect": {
+          "x": 796.0166625976562,
+          "y": 96.71665954589844,
+          "width": 604.7333374023438,
+          "height": 22.833343505859375
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "rgb(15, 26, 22) 3px"
+      },
+      {
+        "tag": "H2",
+        "class": "",
+        "text": "8 derniers jours",
+        "rect": {
+          "x": 796.0166625976562,
+          "y": 96.71665954589844,
+          "width": 116.38333129882812,
+          "height": 22.833343505859375
+        },
+        "font": "700 15.75px / 22.8333px Bricolage Grotesque, system-ui, sans-serif",
+        "fontFamily": "Bricolage Grotesque, system-ui, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "rgb(15, 26, 22) 3px"
+      },
+      {
+        "tag": "BUTTON",
+        "class": "chip active",
+        "text": "Chiffre d'affaires",
+        "rect": {
+          "x": 796.0166625976562,
+          "y": 128.5500030517578,
+          "width": 113.10000610351562,
+          "height": 27.5333251953125
+        },
+        "font": "600 11.4px / 16.5333px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(11, 59, 46)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "rgb(255, 255, 255) 3px"
+      },
+      {
+        "tag": "BUTTON",
+        "class": "chip ",
+        "text": "Ordonnances",
+        "rect": {
+          "x": 915.86669921875,
+          "y": 128.5500030517578,
+          "width": 96.33332824707031,
+          "height": 27.5333251953125
+        },
+        "font": "600 11.4px / 16.5333px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgb(255, 255, 255)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "rgb(15, 26, 22) 3px"
+      },
+      {
+        "tag": "BUTTON",
+        "class": "chip ",
+        "text": "Marge + Maj",
+        "rect": {
+          "x": 1018.9500122070312,
+          "y": 128.5500030517578,
+          "width": 87.55000305175781,
+          "height": 27.5333251953125
+        },
+        "font": "600 11.4px / 16.5333px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgb(255, 255, 255)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "rgb(15, 26, 22) 3px"
+      },
+      {
+        "tag": "BUTTON",
+        "class": "col c0 ",
+        "text": "92 k\n                \n            Sam",
+        "rect": {
+          "x": 796.0166625976562,
+          "y": 170.0833282470703,
+          "width": 70.33334350585938,
+          "height": 166.03334045410156
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "rgb(15, 26, 22) 3px"
+      },
+      {
+        "tag": "BUTTON",
+        "class": "col c1 ",
+        "text": "105 k\n                \n            Dim",
+        "rect": {
+          "x": 872.3499755859375,
+          "y": 170.0833282470703,
+          "width": 70.34999084472656,
+          "height": 166.03334045410156
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "rgb(15, 26, 22) 3px"
+      },
+      {
+        "tag": "BUTTON",
+        "class": "col c2 ",
+        "text": "118 k\n                \n            Lun",
+        "rect": {
+          "x": 948.7000122070312,
+          "y": 170.0833282470703,
+          "width": 70.33334350585938,
+          "height": 166.03334045410156
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "rgb(15, 26, 22) 3px"
+      },
+      {
+        "tag": "BUTTON",
+        "class": "col c3 ",
+        "text": "132 k\n                \n            Mar",
+        "rect": {
+          "x": 1025.0333251953125,
+          "y": 170.0833282470703,
+          "width": 70.34999084472656,
+          "height": 166.03334045410156
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "rgb(15, 26, 22) 3px"
+      },
+      {
+        "tag": "BUTTON",
+        "class": "col c4 ",
+        "text": "145 k\n                \n            Mer",
+        "rect": {
+          "x": 1101.38330078125,
+          "y": 170.0833282470703,
+          "width": 70.33332824707031,
+          "height": 166.03334045410156
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "rgb(15, 26, 22) 3px"
+      },
+      {
+        "tag": "BUTTON",
+        "class": "col c5 ",
+        "text": "158 k\n                \n            Jeu",
+        "rect": {
+          "x": 1177.7166748046875,
+          "y": 170.0833282470703,
+          "width": 70.35000610351562,
+          "height": 166.03334045410156
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "rgb(15, 26, 22) 3px"
+      },
+      {
+        "tag": "BUTTON",
+        "class": "col c6 ",
+        "text": "171 k\n                \n            Ven",
+        "rect": {
+          "x": 1254.066650390625,
+          "y": 170.0833282470703,
+          "width": 70.33332824707031,
+          "height": 166.03334045410156
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "rgb(15, 26, 22) 3px"
+      },
+      {
+        "tag": "BUTTON",
+        "class": "col c7 on",
+        "text": "185 k\n                \n            Sam",
+        "rect": {
+          "x": 1330.4000244140625,
+          "y": 170.0833282470703,
+          "width": 70.35000610351562,
+          "height": 166.03334045410156
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "rgb(15, 26, 22) 3px"
+      },
+      {
+        "tag": "H2",
+        "class": "section-title",
+        "text": "Par période",
+        "rect": {
+          "x": 294.5,
+          "y": 402.51666259765625,
+          "width": 1123,
+          "height": 22.833343505859375
+        },
+        "font": "700 15.75px / 22.8333px Bricolage Grotesque, system-ui, sans-serif",
+        "fontFamily": "Bricolage Grotesque, system-ui, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "rgb(15, 26, 22) 3px"
+      },
+      {
+        "tag": "BUTTON",
+        "class": "chip ",
+        "text": "Aujourd'hui",
+        "rect": {
+          "x": 294.5,
+          "y": 440.3500061035156,
+          "width": 98.28334045410156,
+          "height": 33.76666259765625
+        },
+        "font": "600 12.6px / 18.2667px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgb(255, 255, 255)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "rgb(15, 26, 22) 3px"
+      },
+      {
+        "tag": "BUTTON",
+        "class": "chip ",
+        "text": "7 jours",
+        "rect": {
+          "x": 399.5333251953125,
+          "y": 440.3500061035156,
+          "width": 68.36665344238281,
+          "height": 33.76666259765625
+        },
+        "font": "600 12.6px / 18.2667px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgb(255, 255, 255)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "rgb(15, 26, 22) 3px"
+      },
+      {
+        "tag": "BUTTON",
+        "class": "chip active",
+        "text": "Ce mois",
+        "rect": {
+          "x": 474.6499938964844,
+          "y": 440.3500061035156,
+          "width": 77.03334045410156,
+          "height": 33.76666259765625
+        },
+        "font": "600 12.6px / 18.2667px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(11, 59, 46)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "rgb(255, 255, 255) 3px"
+      },
+      {
+        "tag": "BUTTON",
+        "class": "chip ",
+        "text": "3 mois",
+        "rect": {
+          "x": 558.433349609375,
+          "y": 440.3500061035156,
+          "width": 67.51666259765625,
+          "height": 33.76666259765625
+        },
+        "font": "600 12.6px / 18.2667px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgb(255, 255, 255)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "rgb(15, 26, 22) 3px"
+      },
+      {
+        "tag": "BUTTON",
+        "class": "chip ",
+        "text": "Cette année",
+        "rect": {
+          "x": 632.7000122070312,
+          "y": 440.3500061035156,
+          "width": 103.35000610351562,
+          "height": 33.76666259765625
+        },
+        "font": "600 12.6px / 18.2667px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgb(255, 255, 255)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "rgb(15, 26, 22) 3px"
+      },
+      {
+        "tag": "BUTTON",
+        "class": "chip ",
+        "text": "2 ans",
+        "rect": {
+          "x": 742.7999877929688,
+          "y": 440.3500061035156,
+          "width": 60.59999084472656,
+          "height": 33.76666259765625
+        },
+        "font": "600 12.6px / 18.2667px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgb(255, 255, 255)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "rgb(15, 26, 22) 3px"
+      },
+      {
+        "tag": "H2",
+        "class": "",
+        "text": "Par caisse",
+        "rect": {
+          "x": 311.25,
+          "y": 732.0166625976562,
+          "width": 1089.5,
+          "height": 22.833343505859375
+        },
+        "font": "700 15.75px / 22.8333px Bricolage Grotesque, system-ui, sans-serif",
+        "fontFamily": "Bricolage Grotesque, system-ui, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "rgb(15, 26, 22) 3px"
+      },
+      {
+        "tag": "H2",
+        "class": "",
+        "text": "Factures par heure",
+        "rect": {
+          "x": 311.25,
+          "y": 943.4000244140625,
+          "width": 1089.5,
+          "height": 22.833343505859375
+        },
+        "font": "700 15.75px / 22.8333px Bricolage Grotesque, system-ui, sans-serif",
+        "fontFamily": "Bricolage Grotesque, system-ui, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "rgb(15, 26, 22) 3px"
+      },
+      {
+        "tag": "H2",
+        "class": "",
+        "text": "Médicaments les plus délivrés",
+        "rect": {
+          "x": 311.25,
+          "y": 1149.9833984375,
+          "width": 1089.5,
+          "height": 22.833328247070312
+        },
+        "font": "700 15.75px / 22.8333px Bricolage Grotesque, system-ui, sans-serif",
+        "fontFamily": "Bricolage Grotesque, system-ui, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "rgb(15, 26, 22) 3px"
+      }
+    ],
+    "overflow": [],
+    "canvases": [],
+    "images": [
+      {
+        "src": "/icon-192.png",
+        "naturalWidth": 192,
+        "width": 40,
+        "height": 40,
+        "undersized": false
+      }
+    ],
+    "tabStops": []
+  },
+  {
+    "engine": "firefox",
+    "browserVersion": "159.0",
+    "case": "desktop",
+    "state": "invoices",
+    "errors": [],
+    "dpr": 1,
+    "viewport": {
+      "width": 1440,
+      "height": 900,
+      "scale": 1
+    },
+    "documentWidth": 1440,
+    "fonts": [
+      {
+        "family": "Manrope",
+        "weight": "400 800",
+        "status": "loaded"
+      },
+      {
+        "family": "Bricolage Grotesque",
+        "weight": "600 800",
+        "status": "loaded"
+      }
+    ],
+    "samples": [
+      {
+        "tag": "BODY",
+        "class": "",
+        "text": "SmartCHIFA\n                    Pharmacie de démonstration\n            AccueilStatisti",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 1440,
+          "height": 900
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgb(246, 244, 238)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "rgb(15, 26, 22) 3px"
+      },
+      {
+        "tag": "ASIDE",
+        "class": "drawer",
+        "text": "SmartCHIFA\n                    Pharmacie de démonstration\n            AccueilStatisti",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 272,
+          "height": 900
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgb(255, 255, 255)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "rgb(15, 26, 22) 3px"
+      },
+      {
+        "tag": "HEADER",
+        "class": "topbar",
+        "text": "Pharmacie de démonstrationPharmacie en ligne",
+        "rect": {
+          "x": 272,
+          "y": 0,
+          "width": 1168,
+          "height": 58.21665954589844
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "rgb(255, 255, 255) 3px"
+      },
+      {
+        "tag": "MAIN",
+        "class": "content",
+        "text": "Dernières factures\n    Actualiser\n\n\n    BENABDELRAHMANE Amina — nom de démonstration\n",
+        "rect": {
+          "x": 272,
+          "y": 58.21665954589844,
+          "width": 1168,
+          "height": 481.01666259765625
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "rgb(15, 26, 22) 3px"
+      },
+      {
+        "tag": "H1",
+        "class": "",
+        "text": "Dernières factures",
+        "rect": {
+          "x": 294.5,
+          "y": 82.96665954589844,
+          "width": 1027.183349609375,
+          "height": 36.98333740234375
+        },
+        "font": "800 25.5px / 36.9833px Bricolage Grotesque, system-ui, sans-serif",
+        "fontFamily": "Bricolage Grotesque, system-ui, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "rgb(15, 26, 22) 3px"
+      },
+      {
+        "tag": "BUTTON",
+        "class": "button secondary small",
+        "text": "Actualiser",
+        "rect": {
+          "x": 1329.183349609375,
+          "y": 85.78334045410156,
+          "width": 88.31666564941406,
+          "height": 31.333328247070312
+        },
+        "font": "700 12.3px / 17.8333px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(14, 122, 64)",
+        "background": "rgb(221, 246, 231)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "rgb(14, 122, 64) 3px"
+      },
+      {
+        "tag": "DIV",
+        "class": "item-head",
+        "text": "BENABDELRAHMANE Amina — nom de démonstration\n        12 347,65 DA",
+        "rect": {
+          "x": 311.25,
+          "y": 215.14999389648438,
+          "width": 330.83331298828125,
+          "height": 43.5
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "rgb(15, 26, 22) 3px"
+      },
+      {
+        "tag": "DIV",
+        "class": "item-head",
+        "text": "Patient de démonstration\n        12 529,65 DA",
+        "rect": {
+          "x": 690.5833129882812,
+          "y": 215.14999389648438,
+          "width": 330.8333435058594,
+          "height": 21.75
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "rgb(15, 26, 22) 3px"
+      },
+      {
+        "tag": "DIV",
+        "class": "item-head",
+        "text": "Patient de démonstration\n        12 711,65 DA",
+        "rect": {
+          "x": 1069.9166259765625,
+          "y": 215.14999389648438,
+          "width": 330.83331298828125,
+          "height": 21.75
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "rgb(15, 26, 22) 3px"
+      },
+      {
+        "tag": "DIV",
+        "class": "item-head",
+        "text": "Patient de démonstration\n        12 893,65 DA",
+        "rect": {
+          "x": 311.25,
+          "y": 384.816650390625,
+          "width": 330.83331298828125,
+          "height": 21.75
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "rgb(15, 26, 22) 3px"
+      },
+      {
+        "tag": "DIV",
+        "class": "item-head",
+        "text": "Patient de démonstration\n        13 075,65 DA",
+        "rect": {
+          "x": 690.5833129882812,
+          "y": 384.816650390625,
+          "width": 330.8333435058594,
+          "height": 21.75
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "rgb(15, 26, 22) 3px"
+      },
+      {
+        "tag": "DIV",
+        "class": "item-head",
+        "text": "Patient de démonstration\n        13 257,65 DA",
+        "rect": {
+          "x": 1069.9166259765625,
+          "y": 384.816650390625,
+          "width": 330.83331298828125,
+          "height": 21.75
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "rgb(15, 26, 22) 3px"
+      }
+    ],
+    "overflow": [],
+    "canvases": [],
+    "images": [
+      {
+        "src": "/icon-192.png",
+        "naturalWidth": 192,
+        "width": 40,
+        "height": 40,
+        "undersized": false
+      }
+    ],
+    "tabStops": []
+  },
+  {
+    "engine": "webkit",
+    "browserVersion": "27.2",
+    "case": "mobile",
+    "state": "welcome",
+    "errors": [],
+    "dpr": 3,
+    "viewport": {
+      "width": 390,
+      "height": 844,
+      "scale": 1
+    },
+    "documentWidth": 390,
+    "fonts": [
+      {
+        "family": "Manrope",
+        "weight": "400 800",
+        "status": "loaded"
+      },
+      {
+        "family": "Bricolage Grotesque",
+        "weight": "600 800",
+        "status": "loaded"
+      }
+    ],
+    "samples": [
+      {
+        "tag": "BODY",
+        "class": "",
+        "text": "SmartCHIFA\n                    Téléphone non lié\n            AccueilStatistiquesFactu",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 998.375
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgb(246, 244, 238)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "3px none rgb(15, 26, 22)",
+        "fontSmoothing": "antialiased"
+      },
+      {
+        "tag": "ASIDE",
+        "class": "drawer",
+        "text": "SmartCHIFA\n                    Téléphone non lié\n            AccueilStatistiquesFactu",
+        "rect": {
+          "x": -315,
+          "y": 0,
+          "width": 300,
+          "height": 844
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgb(255, 255, 255)",
+        "transform": "matrix(1, 0, 0, 1, -315, 0)",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "3px none rgb(15, 26, 22)",
+        "fontSmoothing": "antialiased"
+      },
+      {
+        "tag": "HEADER",
+        "class": "topbar",
+        "text": "SmartCHIFATéléphone non lié",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 58.1875
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "3px none rgb(255, 255, 255)",
+        "fontSmoothing": "antialiased"
+      },
+      {
+        "tag": "MAIN",
+        "class": "content",
+        "text": "مرحبا بك في SmartCHIFA\n            Bienvenue sur SmartCHIFA, votre pharmacie dans vot",
+        "rect": {
+          "x": 0,
+          "y": 58.1875,
+          "width": 390,
+          "height": 940.1875
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "3px none rgb(15, 26, 22)",
+        "fontSmoothing": "antialiased"
+      },
+      {
+        "tag": "IMG",
+        "class": "guest-logo",
+        "text": "",
+        "rect": {
+          "x": 151,
+          "y": 88.1875,
+          "width": 88,
+          "height": 88
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "drop-shadow(rgba(11, 59, 46, 0.18) 0px 10px 18px)",
+        "backdropFilter": "none",
+        "outline": "3px none rgb(15, 26, 22)",
+        "fontSmoothing": "antialiased"
+      },
+      {
+        "tag": "H1",
+        "class": "guest-welcome",
+        "text": "مرحبا بك في SmartCHIFA",
+        "rect": {
+          "x": 35.203125,
+          "y": 189.6875,
+          "width": 319.578125,
+          "height": 39.453125
+        },
+        "font": "800 27.75px / 37.462502px Segoe UI, Tahoma, Noto Sans Arabic, system-ui, sans-serif",
+        "fontFamily": "Segoe UI, Tahoma, Noto Sans Arabic, system-ui, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "3px none rgb(15, 26, 22)",
+        "fontSmoothing": "antialiased"
+      },
+      {
+        "tag": "BUTTON",
+        "class": "button wide ",
+        "text": "Lier ce téléphone",
+        "rect": {
+          "x": 15,
+          "y": 300.296875,
+          "width": 360,
+          "height": 47.25
+        },
+        "font": "700 15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(15, 138, 72)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "3px none rgb(255, 255, 255)",
+        "fontSmoothing": "antialiased"
+      },
+      {
+        "tag": "A",
+        "class": "button wide secondary",
+        "text": "Télécharger SmartCHIFA pour PC",
+        "rect": {
+          "x": 15,
+          "y": 800.640625,
+          "width": 360,
+          "height": 47.25
+        },
+        "font": "700 15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(14, 122, 64)",
+        "background": "rgb(221, 246, 231)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "3px none rgb(14, 122, 64)",
+        "fontSmoothing": "antialiased"
+      },
+      {
+        "tag": "NAV",
+        "class": "tabbar",
+        "text": "AccueilFacturesPatientsMédic.Rejets",
+        "rect": {
+          "x": 0,
+          "y": 778,
+          "width": 390,
+          "height": 66
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "color(srgb 1 1 1 / 0.88)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "blur(14px)",
+        "outline": "3px none rgb(15, 26, 22)",
+        "fontSmoothing": "antialiased"
+      }
+    ],
+    "overflow": [],
+    "canvases": [],
+    "images": [
+      {
+        "src": "/icon-192.png",
+        "naturalWidth": 192,
+        "width": 40,
+        "height": 40,
+        "undersized": false
+      },
+      {
+        "src": "/icon-192.png",
+        "naturalWidth": 192,
+        "width": 36,
+        "height": 36,
+        "undersized": false
+      },
+      {
+        "src": "/icon-192.png",
+        "naturalWidth": 192,
+        "width": 88,
+        "height": 88,
+        "undersized": true
+      }
+    ],
+    "tabStops": [
+      "Accueil",
+      "Statistiques",
+      "Factures",
+      "Patients",
+      "Chroniques à relancer",
+      "Médicaments",
+      "Bordereaux",
+      "Rejets et paiements",
+      "Psychotropes",
+      "Notifications",
+      "Abonnement et appareils",
+      "Assistance et contact",
+      "Partager l'application",
+      "Lier ce téléphone"
+    ]
+  },
+  {
+    "engine": "webkit",
+    "browserVersion": "27.2",
+    "case": "mobile",
+    "state": "login",
+    "errors": [],
+    "dpr": 3,
+    "viewport": {
+      "width": 390,
+      "height": 844,
+      "scale": 1
+    },
+    "documentWidth": 390,
+    "fonts": [
+      {
+        "family": "Manrope",
+        "weight": "400 800",
+        "status": "loaded"
+      },
+      {
+        "family": "Bricolage Grotesque",
+        "weight": "600 800",
+        "status": "loaded"
+      }
+    ],
+    "samples": [
+      {
+        "tag": "BODY",
+        "class": "",
+        "text": "SmartCHIFA\n                    Téléphone non lié\n            AccueilStatistiquesFactu",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 870.953125
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgb(246, 244, 238)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "3px none rgb(15, 26, 22)",
+        "fontSmoothing": "antialiased"
+      },
+      {
+        "tag": "ASIDE",
+        "class": "drawer",
+        "text": "SmartCHIFA\n                    Téléphone non lié\n            AccueilStatistiquesFactu",
+        "rect": {
+          "x": -315,
+          "y": 0,
+          "width": 300,
+          "height": 844
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgb(255, 255, 255)",
+        "transform": "matrix(1, 0, 0, 1, -315, 0)",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "3px none rgb(15, 26, 22)",
+        "fontSmoothing": "antialiased"
+      },
+      {
+        "tag": "HEADER",
+        "class": "topbar",
+        "text": "SmartCHIFATéléphone non lié",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 58.1875
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "3px none rgb(255, 255, 255)",
+        "fontSmoothing": "antialiased"
+      },
+      {
+        "tag": "MAIN",
+        "class": "content",
+        "text": "Lier ce téléphone\nReliez ce téléphone à SmartCHIFA, installé sur le PC de la pharmaci",
+        "rect": {
+          "x": 0,
+          "y": 58.1875,
+          "width": 390,
+          "height": 812.765625
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "3px none rgb(15, 26, 22)",
+        "fontSmoothing": "antialiased"
+      },
+      {
+        "tag": "H1",
+        "class": "",
+        "text": "Lier ce téléphone",
+        "rect": {
+          "x": 15,
+          "y": 75.4375,
+          "width": 360,
+          "height": 31.53125
+        },
+        "font": "800 21.75px / 31.5375px Bricolage Grotesque, system-ui, sans-serif",
+        "fontFamily": "Bricolage Grotesque, system-ui, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "3px none rgb(15, 26, 22)",
+        "fontSmoothing": "antialiased"
+      },
+      {
+        "tag": "BUTTON",
+        "class": "button scan-button",
+        "text": "Scanner le QR code",
+        "rect": {
+          "x": 15,
+          "y": 385.3125,
+          "width": 360,
+          "height": 47.5
+        },
+        "font": "700 15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(15, 138, 72)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "3px none rgb(255, 255, 255)",
+        "fontSmoothing": "antialiased"
+      },
+      {
+        "tag": "BUTTON",
+        "class": "button",
+        "text": "Lier ce téléphone",
+        "rect": {
+          "x": 15,
+          "y": 563.71875,
+          "width": 360,
+          "height": 47.25
+        },
+        "font": "700 15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(15, 138, 72)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "3px none rgb(255, 255, 255)",
+        "fontSmoothing": "antialiased"
+      },
+      {
+        "tag": "NAV",
+        "class": "tabbar",
+        "text": "AccueilFacturesPatientsMédic.Rejets",
+        "rect": {
+          "x": 0,
+          "y": 778,
+          "width": 390,
+          "height": 66
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "color(srgb 1 1 1 / 0.88)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "blur(14px)",
+        "outline": "3px none rgb(15, 26, 22)",
+        "fontSmoothing": "antialiased"
+      }
+    ],
+    "overflow": [],
+    "canvases": [],
+    "images": [
+      {
+        "src": "/icon-192.png",
+        "naturalWidth": 192,
+        "width": 40,
+        "height": 40,
+        "undersized": false
+      },
+      {
+        "src": "/icon-192.png",
+        "naturalWidth": 192,
+        "width": 36,
+        "height": 36,
+        "undersized": false
+      }
+    ],
+    "tabStops": [
+      "Accueil",
+      "Statistiques",
+      "Factures",
+      "Patients",
+      "Chroniques à relancer",
+      "Médicaments",
+      "Bordereaux",
+      "Rejets et paiements",
+      "Psychotropes",
+      "Notifications",
+      "Abonnement et appareils",
+      "Assistance et contact",
+      "Partager l'application",
+      "Lier ce téléphone"
+    ]
+  },
+  {
+    "engine": "webkit",
+    "browserVersion": "27.2",
+    "case": "mobile",
+    "state": "dashboard",
+    "errors": [],
+    "dpr": 3,
+    "viewport": {
+      "width": 390,
+      "height": 844,
+      "scale": 1
+    },
+    "documentWidth": 390,
+    "fonts": [
+      {
+        "family": "Manrope",
+        "weight": "400 800",
+        "status": "loaded"
+      },
+      {
+        "family": "Bricolage Grotesque",
+        "weight": "600 800",
+        "status": "loaded"
+      }
+    ],
+    "samples": [
+      {
+        "tag": "BODY",
+        "class": "",
+        "text": "SmartCHIFA\n                    Pharmacie de démonstration\n            AccueilStatisti",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 1660.921875
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgb(246, 244, 238)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "3px none rgb(15, 26, 22)",
+        "fontSmoothing": "antialiased"
+      },
+      {
+        "tag": "ASIDE",
+        "class": "drawer",
+        "text": "SmartCHIFA\n                    Pharmacie de démonstration\n            AccueilStatisti",
+        "rect": {
+          "x": -315,
+          "y": 0,
+          "width": 300,
+          "height": 844
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgb(255, 255, 255)",
+        "transform": "matrix(1, 0, 0, 1, -315, 0)",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "3px none rgb(15, 26, 22)",
+        "fontSmoothing": "antialiased"
+      },
+      {
+        "tag": "HEADER",
+        "class": "topbar",
+        "text": "Pharmacie de démonstrationPharmacie en ligne",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 58.1875
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "3px none rgb(255, 255, 255)",
+        "fontSmoothing": "antialiased"
+      },
+      {
+        "tag": "MAIN",
+        "class": "content",
+        "text": "Aujourd'hui\n                28/11/2026 · par rapport à la veille\n            Ordonnan",
+        "rect": {
+          "x": 0,
+          "y": 58.1875,
+          "width": 390,
+          "height": 1602.734375
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "3px none rgb(15, 26, 22)",
+        "fontSmoothing": "antialiased"
+      },
+      {
+        "tag": "DIV",
+        "class": "card-head",
+        "text": "Aujourd'hui\n                28/11/2026 · par rapport à la veille",
+        "rect": {
+          "x": 31.75,
+          "y": 89.1875,
+          "width": 326.5,
+          "height": 22.828125
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "3px none rgb(15, 26, 22)",
+        "fontSmoothing": "antialiased"
+      },
+      {
+        "tag": "H2",
+        "class": "",
+        "text": "Aujourd'hui",
+        "rect": {
+          "x": 31.75,
+          "y": 89.1875,
+          "width": 74.359375,
+          "height": 22.828125
+        },
+        "font": "700 15.75px / 22.837502px Bricolage Grotesque, system-ui, sans-serif",
+        "fontFamily": "Bricolage Grotesque, system-ui, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "3px none rgb(15, 26, 22)",
+        "fontSmoothing": "antialiased"
+      },
+      {
+        "tag": "DIV",
+        "class": "card-head",
+        "text": "8 derniers jours\n                Statistiques →",
+        "rect": {
+          "x": 31.75,
+          "y": 338.828125,
+          "width": 326.5,
+          "height": 22.828125
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "3px none rgb(15, 26, 22)",
+        "fontSmoothing": "antialiased"
+      },
+      {
+        "tag": "H2",
+        "class": "",
+        "text": "8 derniers jours",
+        "rect": {
+          "x": 31.75,
+          "y": 338.828125,
+          "width": 104.140625,
+          "height": 22.828125
+        },
+        "font": "700 15.75px / 22.837502px Bricolage Grotesque, system-ui, sans-serif",
+        "fontFamily": "Bricolage Grotesque, system-ui, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "3px none rgb(15, 26, 22)",
+        "fontSmoothing": "antialiased"
+      },
+      {
+        "tag": "BUTTON",
+        "class": "chip active",
+        "text": "Chiffre d'affaires",
+        "rect": {
+          "x": 31.75,
+          "y": 370.65625,
+          "width": 113.046875,
+          "height": 27.515625
+        },
+        "font": "600 11.4px / 16.530001px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(11, 59, 46)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "3px none rgb(255, 255, 255)",
+        "fontSmoothing": "antialiased"
+      },
+      {
+        "tag": "BUTTON",
+        "class": "chip ",
+        "text": "Ordonnances",
+        "rect": {
+          "x": 151.546875,
+          "y": 370.65625,
+          "width": 96.296875,
+          "height": 27.515625
+        },
+        "font": "600 11.4px / 16.530001px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgb(255, 255, 255)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "3px none rgb(15, 26, 22)",
+        "fontSmoothing": "antialiased"
+      },
+      {
+        "tag": "BUTTON",
+        "class": "chip ",
+        "text": "Marge + Maj",
+        "rect": {
+          "x": 254.59375,
+          "y": 370.65625,
+          "width": 87.53125,
+          "height": 27.515625
+        },
+        "font": "600 11.4px / 16.530001px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgb(255, 255, 255)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "3px none rgb(15, 26, 22)",
+        "fontSmoothing": "antialiased"
+      },
+      {
+        "tag": "BUTTON",
+        "class": "col c0 ",
+        "text": "92 k\n                \n            Sam",
+        "rect": {
+          "x": 31.75,
+          "y": 412.171875,
+          "width": 35.5625,
+          "height": 166.03125
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "3px none rgb(15, 26, 22)",
+        "fontSmoothing": "antialiased"
+      },
+      {
+        "tag": "BUTTON",
+        "class": "col c1 ",
+        "text": "105 k\n                \n            Dim",
+        "rect": {
+          "x": 73.3125,
+          "y": 412.171875,
+          "width": 35.5625,
+          "height": 166.03125
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "3px none rgb(15, 26, 22)",
+        "fontSmoothing": "antialiased"
+      },
+      {
+        "tag": "BUTTON",
+        "class": "col c2 ",
+        "text": "118 k\n                \n            Lun",
+        "rect": {
+          "x": 114.875,
+          "y": 412.171875,
+          "width": 35.5625,
+          "height": 166.03125
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "3px none rgb(15, 26, 22)",
+        "fontSmoothing": "antialiased"
+      },
+      {
+        "tag": "BUTTON",
+        "class": "col c3 ",
+        "text": "132 k\n                \n            Mar",
+        "rect": {
+          "x": 156.4375,
+          "y": 412.171875,
+          "width": 35.5625,
+          "height": 166.03125
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "3px none rgb(15, 26, 22)",
+        "fontSmoothing": "antialiased"
+      },
+      {
+        "tag": "BUTTON",
+        "class": "col c4 ",
+        "text": "145 k\n                \n            Mer",
+        "rect": {
+          "x": 198,
+          "y": 412.171875,
+          "width": 35.5625,
+          "height": 166.03125
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "3px none rgb(15, 26, 22)",
+        "fontSmoothing": "antialiased"
+      },
+      {
+        "tag": "BUTTON",
+        "class": "col c5 ",
+        "text": "158 k\n                \n            Jeu",
+        "rect": {
+          "x": 239.5625,
+          "y": 412.171875,
+          "width": 35.5625,
+          "height": 166.03125
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "3px none rgb(15, 26, 22)",
+        "fontSmoothing": "antialiased"
+      },
+      {
+        "tag": "BUTTON",
+        "class": "col c6 ",
+        "text": "171 k\n                \n            Ven",
+        "rect": {
+          "x": 281.125,
+          "y": 412.171875,
+          "width": 35.5625,
+          "height": 166.03125
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "3px none rgb(15, 26, 22)",
+        "fontSmoothing": "antialiased"
+      },
+      {
+        "tag": "BUTTON",
+        "class": "col c7 on",
+        "text": "185 k\n                \n            Sam",
+        "rect": {
+          "x": 322.6875,
+          "y": 412.171875,
+          "width": 35.5625,
+          "height": 166.03125
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "3px none rgb(15, 26, 22)",
+        "fontSmoothing": "antialiased"
+      },
+      {
+        "tag": "H2",
+        "class": "section-title",
+        "text": "Par période",
+        "rect": {
+          "x": 15,
+          "y": 641.59375,
+          "width": 360,
+          "height": 22.828125
+        },
+        "font": "700 15.75px / 22.837502px Bricolage Grotesque, system-ui, sans-serif",
+        "fontFamily": "Bricolage Grotesque, system-ui, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "3px none rgb(15, 26, 22)",
+        "fontSmoothing": "antialiased"
+      },
+      {
+        "tag": "BUTTON",
+        "class": "chip ",
+        "text": "Aujourd'hui",
+        "rect": {
+          "x": 15,
+          "y": 676.421875,
+          "width": 98.28125,
+          "height": 33.75
+        },
+        "font": "600 12.6px / 18.27px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgb(255, 255, 255)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "3px none rgb(15, 26, 22)",
+        "fontSmoothing": "antialiased"
+      },
+      {
+        "tag": "BUTTON",
+        "class": "chip ",
+        "text": "7 jours",
+        "rect": {
+          "x": 120.03125,
+          "y": 676.421875,
+          "width": 68.390625,
+          "height": 33.75
+        },
+        "font": "600 12.6px / 18.27px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgb(255, 255, 255)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "3px none rgb(15, 26, 22)",
+        "fontSmoothing": "antialiased"
+      },
+      {
+        "tag": "BUTTON",
+        "class": "chip active",
+        "text": "Ce mois",
+        "rect": {
+          "x": 195.171875,
+          "y": 676.421875,
+          "width": 77.046875,
+          "height": 33.75
+        },
+        "font": "600 12.6px / 18.27px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(11, 59, 46)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "3px none rgb(255, 255, 255)",
+        "fontSmoothing": "antialiased"
+      },
+      {
+        "tag": "BUTTON",
+        "class": "chip ",
+        "text": "3 mois",
+        "rect": {
+          "x": 278.96875,
+          "y": 676.421875,
+          "width": 67.53125,
+          "height": 33.75
+        },
+        "font": "600 12.6px / 18.27px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgb(255, 255, 255)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "3px none rgb(15, 26, 22)",
+        "fontSmoothing": "antialiased"
+      },
+      {
+        "tag": "BUTTON",
+        "class": "chip ",
+        "text": "Cette année",
+        "rect": {
+          "x": 353.25,
+          "y": 676.421875,
+          "width": 103.359375,
+          "height": 33.75
+        },
+        "font": "600 12.6px / 18.27px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgb(255, 255, 255)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "3px none rgb(15, 26, 22)",
+        "fontSmoothing": "antialiased"
+      },
+      {
+        "tag": "BUTTON",
+        "class": "chip ",
+        "text": "2 ans",
+        "rect": {
+          "x": 463.359375,
+          "y": 676.421875,
+          "width": 60.609375,
+          "height": 33.75
+        },
+        "font": "600 12.6px / 18.27px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgb(255, 255, 255)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "3px none rgb(15, 26, 22)",
+        "fontSmoothing": "antialiased"
+      },
+      {
+        "tag": "H2",
+        "class": "",
+        "text": "Par caisse",
+        "rect": {
+          "x": 31.75,
+          "y": 1048.015625,
+          "width": 326.5,
+          "height": 22.828125
+        },
+        "font": "700 15.75px / 22.837502px Bricolage Grotesque, system-ui, sans-serif",
+        "fontFamily": "Bricolage Grotesque, system-ui, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "3px none rgb(15, 26, 22)",
+        "fontSmoothing": "antialiased"
+      },
+      {
+        "tag": "H2",
+        "class": "",
+        "text": "Factures par heure",
+        "rect": {
+          "x": 31.75,
+          "y": 1256.375,
+          "width": 326.5,
+          "height": 22.828125
+        },
+        "font": "700 15.75px / 22.837502px Bricolage Grotesque, system-ui, sans-serif",
+        "fontFamily": "Bricolage Grotesque, system-ui, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "3px none rgb(15, 26, 22)",
+        "fontSmoothing": "antialiased"
+      },
+      {
+        "tag": "H2",
+        "class": "",
+        "text": "Médicaments les plus délivrés",
+        "rect": {
+          "x": 31.75,
+          "y": 1459.953125,
+          "width": 326.5,
+          "height": 22.828125
+        },
+        "font": "700 15.75px / 22.837502px Bricolage Grotesque, system-ui, sans-serif",
+        "fontFamily": "Bricolage Grotesque, system-ui, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "3px none rgb(15, 26, 22)",
+        "fontSmoothing": "antialiased"
+      },
+      {
+        "tag": "NAV",
+        "class": "tabbar",
+        "text": "AccueilFacturesPatientsMédic.Rejets",
+        "rect": {
+          "x": 0,
+          "y": 778,
+          "width": 390,
+          "height": 66
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "color(srgb 1 1 1 / 0.88)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "blur(14px)",
+        "outline": "3px none rgb(15, 26, 22)",
+        "fontSmoothing": "antialiased"
+      }
+    ],
+    "overflow": [
+      {
+        "tag": "BUTTON",
+        "class": "chip ",
+        "text": "Cette année",
+        "rect": {
+          "x": 353.25,
+          "y": 676.421875,
+          "width": 103.359375,
+          "height": 33.75
+        },
+        "font": "600 12.6px / 18.27px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgb(255, 255, 255)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "3px none rgb(15, 26, 22)",
+        "fontSmoothing": "antialiased"
+      },
+      {
+        "tag": "BUTTON",
+        "class": "chip ",
+        "text": "2 ans",
+        "rect": {
+          "x": 463.359375,
+          "y": 676.421875,
+          "width": 60.609375,
+          "height": 33.75
+        },
+        "font": "600 12.6px / 18.27px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgb(255, 255, 255)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "3px none rgb(15, 26, 22)",
+        "fontSmoothing": "antialiased"
+      }
+    ],
+    "canvases": [],
+    "images": [
+      {
+        "src": "/icon-192.png",
+        "naturalWidth": 192,
+        "width": 40,
+        "height": 40,
+        "undersized": false
+      },
+      {
+        "src": "/icon-192.png",
+        "naturalWidth": 192,
+        "width": 36,
+        "height": 36,
+        "undersized": false
+      }
+    ],
+    "tabStops": [
+      "Accueil",
+      "Statistiques",
+      "Factures",
+      "Patients",
+      "Chroniques à relancer",
+      "Médicaments",
+      "Bordereaux",
+      "Rejets et paiements",
+      "Psychotropes",
+      "Notifications",
+      "Abonnement et appareils",
+      "Assistance et contact",
+      "Partager l'application",
+      "Se déconnecter"
+    ]
+  },
+  {
+    "engine": "webkit",
+    "browserVersion": "27.2",
+    "case": "mobile",
+    "state": "invoices",
+    "errors": [],
+    "dpr": 3,
+    "viewport": {
+      "width": 390,
+      "height": 844,
+      "scale": 1
+    },
+    "documentWidth": 390,
+    "fonts": [
+      {
+        "family": "Manrope",
+        "weight": "400 800",
+        "status": "loaded"
+      },
+      {
+        "family": "Bricolage Grotesque",
+        "weight": "600 800",
+        "status": "loaded"
+      }
+    ],
+    "samples": [
+      {
+        "tag": "BODY",
+        "class": "",
+        "text": "SmartCHIFA\n                    Pharmacie de démonstration\n            AccueilStatisti",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 1147.375
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgb(246, 244, 238)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "3px none rgb(15, 26, 22)",
+        "fontSmoothing": "antialiased"
+      },
+      {
+        "tag": "ASIDE",
+        "class": "drawer",
+        "text": "SmartCHIFA\n                    Pharmacie de démonstration\n            AccueilStatisti",
+        "rect": {
+          "x": -315,
+          "y": 0,
+          "width": 300,
+          "height": 844
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgb(255, 255, 255)",
+        "transform": "matrix(1, 0, 0, 1, -315, 0)",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "3px none rgb(15, 26, 22)",
+        "fontSmoothing": "antialiased"
+      },
+      {
+        "tag": "HEADER",
+        "class": "topbar",
+        "text": "Pharmacie de démonstrationPharmacie en ligne",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 58.1875
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "3px none rgb(255, 255, 255)",
+        "fontSmoothing": "antialiased"
+      },
+      {
+        "tag": "MAIN",
+        "class": "content",
+        "text": "Dernières factures\n    Actualiser\n\n\n    BENABDELRAHMANE Amina — nom de démonstration\n",
+        "rect": {
+          "x": 0,
+          "y": 58.1875,
+          "width": 390,
+          "height": 1089.1875
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "3px none rgb(15, 26, 22)",
+        "fontSmoothing": "antialiased"
+      },
+      {
+        "tag": "H1",
+        "class": "",
+        "text": "Dernières factures",
+        "rect": {
+          "x": 15,
+          "y": 75.4375,
+          "width": 264.1875,
+          "height": 31.53125
+        },
+        "font": "800 21.75px / 31.5375px Bricolage Grotesque, system-ui, sans-serif",
+        "fontFamily": "Bricolage Grotesque, system-ui, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "3px none rgb(15, 26, 22)",
+        "fontSmoothing": "antialiased"
+      },
+      {
+        "tag": "BUTTON",
+        "class": "button secondary small",
+        "text": "Actualiser",
+        "rect": {
+          "x": 286.6875,
+          "y": 75.53125,
+          "width": 88.3125,
+          "height": 31.328125
+        },
+        "font": "700 12.3px / 17.835001px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(14, 122, 64)",
+        "background": "rgb(221, 246, 231)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "3px none rgb(14, 122, 64)",
+        "fontSmoothing": "antialiased"
+      },
+      {
+        "tag": "DIV",
+        "class": "item-head",
+        "text": "BENABDELRAHMANE Amina — nom de démonstration\n        12 347,65 DA",
+        "rect": {
+          "x": 31.75,
+          "y": 196.15625,
+          "width": 326.5,
+          "height": 43.5
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "3px none rgb(15, 26, 22)",
+        "fontSmoothing": "antialiased"
+      },
+      {
+        "tag": "DIV",
+        "class": "item-head",
+        "text": "Patient de démonstration\n        12 529,65 DA",
+        "rect": {
+          "x": 31.75,
+          "y": 362.734375,
+          "width": 326.5,
+          "height": 21.75
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "3px none rgb(15, 26, 22)",
+        "fontSmoothing": "antialiased"
+      },
+      {
+        "tag": "DIV",
+        "class": "item-head",
+        "text": "Patient de démonstration\n        12 711,65 DA",
+        "rect": {
+          "x": 31.75,
+          "y": 507.5625,
+          "width": 326.5,
+          "height": 21.75
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "3px none rgb(15, 26, 22)",
+        "fontSmoothing": "antialiased"
+      },
+      {
+        "tag": "DIV",
+        "class": "item-head",
+        "text": "Patient de démonstration\n        12 893,65 DA",
+        "rect": {
+          "x": 31.75,
+          "y": 652.390625,
+          "width": 326.5,
+          "height": 21.75
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "3px none rgb(15, 26, 22)",
+        "fontSmoothing": "antialiased"
+      },
+      {
+        "tag": "DIV",
+        "class": "item-head",
+        "text": "Patient de démonstration\n        13 075,65 DA",
+        "rect": {
+          "x": 31.75,
+          "y": 797.21875,
+          "width": 326.5,
+          "height": 21.75
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "3px none rgb(15, 26, 22)",
+        "fontSmoothing": "antialiased"
+      },
+      {
+        "tag": "DIV",
+        "class": "item-head",
+        "text": "Patient de démonstration\n        13 257,65 DA",
+        "rect": {
+          "x": 31.75,
+          "y": 942.046875,
+          "width": 326.5,
+          "height": 21.75
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "3px none rgb(15, 26, 22)",
+        "fontSmoothing": "antialiased"
+      },
+      {
+        "tag": "NAV",
+        "class": "tabbar",
+        "text": "AccueilFacturesPatientsMédic.Rejets",
+        "rect": {
+          "x": 0,
+          "y": 778,
+          "width": 390,
+          "height": 66
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "color(srgb 1 1 1 / 0.88)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "blur(14px)",
+        "outline": "3px none rgb(15, 26, 22)",
+        "fontSmoothing": "antialiased"
+      }
+    ],
+    "overflow": [],
+    "canvases": [],
+    "images": [
+      {
+        "src": "/icon-192.png",
+        "naturalWidth": 192,
+        "width": 40,
+        "height": 40,
+        "undersized": false
+      },
+      {
+        "src": "/icon-192.png",
+        "naturalWidth": 192,
+        "width": 36,
+        "height": 36,
+        "undersized": false
+      }
+    ],
+    "tabStops": [
+      "Accueil",
+      "Statistiques",
+      "Factures",
+      "Patients",
+      "Chroniques à relancer",
+      "Médicaments",
+      "Bordereaux",
+      "Rejets et paiements",
+      "Psychotropes",
+      "Notifications",
+      "Abonnement et appareils",
+      "Assistance et contact",
+      "Partager l'application",
+      "Se déconnecter"
+    ]
+  },
+  {
+    "engine": "webkit",
+    "browserVersion": "27.2",
+    "case": "desktop",
+    "state": "welcome",
+    "errors": [],
+    "dpr": 1,
+    "viewport": {
+      "width": 1440,
+      "height": 900,
+      "scale": 1
+    },
+    "documentWidth": 1440,
+    "fonts": [
+      {
+        "family": "Manrope",
+        "weight": "400 800",
+        "status": "loaded"
+      },
+      {
+        "family": "Bricolage Grotesque",
+        "weight": "600 800",
+        "status": "loaded"
+      }
+    ],
+    "samples": [
+      {
+        "tag": "BODY",
+        "class": "",
+        "text": "SmartCHIFA\n                    Téléphone non lié\n            AccueilStatistiquesFactu",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 1440,
+          "height": 921.6875
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgb(246, 244, 238)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "3px none rgb(15, 26, 22)",
+        "fontSmoothing": "antialiased"
+      },
+      {
+        "tag": "ASIDE",
+        "class": "drawer",
+        "text": "SmartCHIFA\n                    Téléphone non lié\n            AccueilStatistiquesFactu",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 272,
+          "height": 900
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgb(255, 255, 255)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "3px none rgb(15, 26, 22)",
+        "fontSmoothing": "antialiased"
+      },
+      {
+        "tag": "HEADER",
+        "class": "topbar",
+        "text": "SmartCHIFATéléphone non lié",
+        "rect": {
+          "x": 272,
+          "y": 0,
+          "width": 1168,
+          "height": 58.1875
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "3px none rgb(255, 255, 255)",
+        "fontSmoothing": "antialiased"
+      },
+      {
+        "tag": "MAIN",
+        "class": "content",
+        "text": "مرحبا بك في SmartCHIFA\n            Bienvenue sur SmartCHIFA, votre pharmacie dans vot",
+        "rect": {
+          "x": 272,
+          "y": 58.1875,
+          "width": 1168,
+          "height": 863.5
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "3px none rgb(15, 26, 22)",
+        "fontSmoothing": "antialiased"
+      },
+      {
+        "tag": "IMG",
+        "class": "guest-logo",
+        "text": "",
+        "rect": {
+          "x": 811.984375,
+          "y": 95.6875,
+          "width": 88,
+          "height": 88
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "drop-shadow(rgba(11, 59, 46, 0.18) 0px 10px 18px)",
+        "backdropFilter": "none",
+        "outline": "3px none rgb(15, 26, 22)",
+        "fontSmoothing": "antialiased"
+      },
+      {
+        "tag": "H1",
+        "class": "guest-welcome",
+        "text": "مرحبا بك في SmartCHIFA",
+        "rect": {
+          "x": 696.1875,
+          "y": 197.1875,
+          "width": 319.578125,
+          "height": 39.453125
+        },
+        "font": "800 27.75px / 37.462502px Segoe UI, Tahoma, Noto Sans Arabic, system-ui, sans-serif",
+        "fontFamily": "Segoe UI, Tahoma, Noto Sans Arabic, system-ui, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "3px none rgb(15, 26, 22)",
+        "fontSmoothing": "antialiased"
+      },
+      {
+        "tag": "BUTTON",
+        "class": "button wide ",
+        "text": "Lier ce téléphone",
+        "rect": {
+          "x": 665.984375,
+          "y": 307.796875,
+          "width": 380,
+          "height": 47.25
+        },
+        "font": "700 15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(15, 138, 72)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "3px none rgb(255, 255, 255)",
+        "fontSmoothing": "antialiased"
+      },
+      {
+        "tag": "A",
+        "class": "button wide secondary",
+        "text": "Télécharger SmartCHIFA pour PC",
+        "rect": {
+          "x": 665.984375,
+          "y": 774.953125,
+          "width": 380,
+          "height": 47.25
+        },
+        "font": "700 15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(14, 122, 64)",
+        "background": "rgb(221, 246, 231)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "3px none rgb(14, 122, 64)",
+        "fontSmoothing": "antialiased"
+      }
+    ],
+    "overflow": [],
+    "canvases": [],
+    "images": [
+      {
+        "src": "/icon-192.png",
+        "naturalWidth": 192,
+        "width": 40,
+        "height": 40,
+        "undersized": false
+      },
+      {
+        "src": "/icon-192.png",
+        "naturalWidth": 192,
+        "width": 88,
+        "height": 88,
+        "undersized": false
+      }
+    ],
+    "tabStops": []
+  },
+  {
+    "engine": "webkit",
+    "browserVersion": "27.2",
+    "case": "desktop",
+    "state": "login",
+    "errors": [],
+    "dpr": 1,
+    "viewport": {
+      "width": 1440,
+      "height": 900,
+      "scale": 1
+    },
+    "documentWidth": 1440,
+    "fonts": [
+      {
+        "family": "Manrope",
+        "weight": "400 800",
+        "status": "loaded"
+      },
+      {
+        "family": "Bricolage Grotesque",
+        "weight": "600 800",
+        "status": "loaded"
+      }
+    ],
+    "samples": [
+      {
+        "tag": "BODY",
+        "class": "",
+        "text": "SmartCHIFA\n                    Téléphone non lié\n            AccueilStatistiquesFactu",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 1440,
+          "height": 900
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgb(246, 244, 238)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "3px none rgb(15, 26, 22)",
+        "fontSmoothing": "antialiased"
+      },
+      {
+        "tag": "ASIDE",
+        "class": "drawer",
+        "text": "SmartCHIFA\n                    Téléphone non lié\n            AccueilStatistiquesFactu",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 272,
+          "height": 900
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgb(255, 255, 255)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "3px none rgb(15, 26, 22)",
+        "fontSmoothing": "antialiased"
+      },
+      {
+        "tag": "HEADER",
+        "class": "topbar",
+        "text": "SmartCHIFATéléphone non lié",
+        "rect": {
+          "x": 272,
+          "y": 0,
+          "width": 1168,
+          "height": 58.1875
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "3px none rgb(255, 255, 255)",
+        "fontSmoothing": "antialiased"
+      },
+      {
+        "tag": "MAIN",
+        "class": "content",
+        "text": "Lier ce téléphone\nReliez ce téléphone à SmartCHIFA, installé sur le PC de la pharmaci",
+        "rect": {
+          "x": 272,
+          "y": 58.1875,
+          "width": 1168,
+          "height": 745.3125
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "3px none rgb(15, 26, 22)",
+        "fontSmoothing": "antialiased"
+      },
+      {
+        "tag": "H1",
+        "class": "",
+        "text": "Lier ce téléphone",
+        "rect": {
+          "x": 294.5,
+          "y": 82.9375,
+          "width": 1122.984375,
+          "height": 36.96875
+        },
+        "font": "800 25.5px / 36.975002px Bricolage Grotesque, system-ui, sans-serif",
+        "fontFamily": "Bricolage Grotesque, system-ui, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "3px none rgb(15, 26, 22)",
+        "fontSmoothing": "antialiased"
+      },
+      {
+        "tag": "BUTTON",
+        "class": "button scan-button",
+        "text": "Scanner le QR code",
+        "rect": {
+          "x": 645.984375,
+          "y": 386.859375,
+          "width": 420,
+          "height": 47.5
+        },
+        "font": "700 15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(15, 138, 72)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "3px none rgb(255, 255, 255)",
+        "fontSmoothing": "antialiased"
+      },
+      {
+        "tag": "BUTTON",
+        "class": "button",
+        "text": "Lier ce téléphone",
+        "rect": {
+          "x": 645.984375,
+          "y": 565.265625,
+          "width": 420,
+          "height": 47.25
+        },
+        "font": "700 15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(15, 138, 72)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "3px none rgb(255, 255, 255)",
+        "fontSmoothing": "antialiased"
+      }
+    ],
+    "overflow": [],
+    "canvases": [],
+    "images": [
+      {
+        "src": "/icon-192.png",
+        "naturalWidth": 192,
+        "width": 40,
+        "height": 40,
+        "undersized": false
+      }
+    ],
+    "tabStops": []
+  },
+  {
+    "engine": "webkit",
+    "browserVersion": "27.2",
+    "case": "desktop",
+    "state": "dashboard",
+    "errors": [],
+    "dpr": 1,
+    "viewport": {
+      "width": 1440,
+      "height": 900,
+      "scale": 1
+    },
+    "documentWidth": 1440,
+    "fonts": [
+      {
+        "family": "Manrope",
+        "weight": "400 800",
+        "status": "loaded"
+      },
+      {
+        "family": "Bricolage Grotesque",
+        "weight": "600 800",
+        "status": "loaded"
+      }
+    ],
+    "samples": [
+      {
+        "tag": "BODY",
+        "class": "",
+        "text": "SmartCHIFA\n                    Pharmacie de démonstration\n            AccueilStatisti",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 1440,
+          "height": 1278
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgb(246, 244, 238)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "3px none rgb(15, 26, 22)",
+        "fontSmoothing": "antialiased"
+      },
+      {
+        "tag": "ASIDE",
+        "class": "drawer",
+        "text": "SmartCHIFA\n                    Pharmacie de démonstration\n            AccueilStatisti",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 272,
+          "height": 900
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgb(255, 255, 255)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "3px none rgb(15, 26, 22)",
+        "fontSmoothing": "antialiased"
+      },
+      {
+        "tag": "HEADER",
+        "class": "topbar",
+        "text": "Pharmacie de démonstrationPharmacie en ligne",
+        "rect": {
+          "x": 272,
+          "y": 0,
+          "width": 1168,
+          "height": 58.1875
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "3px none rgb(255, 255, 255)",
+        "fontSmoothing": "antialiased"
+      },
+      {
+        "tag": "MAIN",
+        "class": "content",
+        "text": "Aujourd'hui\n                28/11/2026 · par rapport à la veille\n            Ordonnan",
+        "rect": {
+          "x": 272,
+          "y": 58.1875,
+          "width": 1168,
+          "height": 1219.8125
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "3px none rgb(15, 26, 22)",
+        "fontSmoothing": "antialiased"
+      },
+      {
+        "tag": "DIV",
+        "class": "card-head",
+        "text": "Aujourd'hui\n                28/11/2026 · par rapport à la veille",
+        "rect": {
+          "x": 311.25,
+          "y": 96.6875,
+          "width": 439.25,
+          "height": 22.828125
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "3px none rgb(15, 26, 22)",
+        "fontSmoothing": "antialiased"
+      },
+      {
+        "tag": "H2",
+        "class": "",
+        "text": "Aujourd'hui",
+        "rect": {
+          "x": 311.25,
+          "y": 96.6875,
+          "width": 74.359375,
+          "height": 22.828125
+        },
+        "font": "700 15.75px / 22.837502px Bricolage Grotesque, system-ui, sans-serif",
+        "fontFamily": "Bricolage Grotesque, system-ui, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "3px none rgb(15, 26, 22)",
+        "fontSmoothing": "antialiased"
+      },
+      {
+        "tag": "DIV",
+        "class": "card-head",
+        "text": "8 derniers jours\n                Statistiques →",
+        "rect": {
+          "x": 796,
+          "y": 96.6875,
+          "width": 604.734375,
+          "height": 22.828125
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "3px none rgb(15, 26, 22)",
+        "fontSmoothing": "antialiased"
+      },
+      {
+        "tag": "H2",
+        "class": "",
+        "text": "8 derniers jours",
+        "rect": {
+          "x": 796,
+          "y": 96.6875,
+          "width": 104.140625,
+          "height": 22.828125
+        },
+        "font": "700 15.75px / 22.837502px Bricolage Grotesque, system-ui, sans-serif",
+        "fontFamily": "Bricolage Grotesque, system-ui, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "3px none rgb(15, 26, 22)",
+        "fontSmoothing": "antialiased"
+      },
+      {
+        "tag": "BUTTON",
+        "class": "chip active",
+        "text": "Chiffre d'affaires",
+        "rect": {
+          "x": 796,
+          "y": 128.515625,
+          "width": 113.046875,
+          "height": 27.515625
+        },
+        "font": "600 11.4px / 16.530001px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(11, 59, 46)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "3px none rgb(255, 255, 255)",
+        "fontSmoothing": "antialiased"
+      },
+      {
+        "tag": "BUTTON",
+        "class": "chip ",
+        "text": "Ordonnances",
+        "rect": {
+          "x": 915.796875,
+          "y": 128.515625,
+          "width": 96.296875,
+          "height": 27.515625
+        },
+        "font": "600 11.4px / 16.530001px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgb(255, 255, 255)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "3px none rgb(15, 26, 22)",
+        "fontSmoothing": "antialiased"
+      },
+      {
+        "tag": "BUTTON",
+        "class": "chip ",
+        "text": "Marge + Maj",
+        "rect": {
+          "x": 1018.84375,
+          "y": 128.515625,
+          "width": 87.53125,
+          "height": 27.515625
+        },
+        "font": "600 11.4px / 16.530001px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgb(255, 255, 255)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "3px none rgb(15, 26, 22)",
+        "fontSmoothing": "antialiased"
+      },
+      {
+        "tag": "BUTTON",
+        "class": "col c0 ",
+        "text": "92 k\n                \n            Sam",
+        "rect": {
+          "x": 796,
+          "y": 170.03125,
+          "width": 70.34375,
+          "height": 166.03125
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "3px none rgb(15, 26, 22)",
+        "fontSmoothing": "antialiased"
+      },
+      {
+        "tag": "BUTTON",
+        "class": "col c1 ",
+        "text": "105 k\n                \n            Dim",
+        "rect": {
+          "x": 872.34375,
+          "y": 170.03125,
+          "width": 70.34375,
+          "height": 166.03125
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "3px none rgb(15, 26, 22)",
+        "fontSmoothing": "antialiased"
+      },
+      {
+        "tag": "BUTTON",
+        "class": "col c2 ",
+        "text": "118 k\n                \n            Lun",
+        "rect": {
+          "x": 948.6875,
+          "y": 170.03125,
+          "width": 70.34375,
+          "height": 166.03125
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "3px none rgb(15, 26, 22)",
+        "fontSmoothing": "antialiased"
+      },
+      {
+        "tag": "BUTTON",
+        "class": "col c3 ",
+        "text": "132 k\n                \n            Mar",
+        "rect": {
+          "x": 1025.03125,
+          "y": 170.03125,
+          "width": 70.34375,
+          "height": 166.03125
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "3px none rgb(15, 26, 22)",
+        "fontSmoothing": "antialiased"
+      },
+      {
+        "tag": "BUTTON",
+        "class": "col c4 ",
+        "text": "145 k\n                \n            Mer",
+        "rect": {
+          "x": 1101.375,
+          "y": 170.03125,
+          "width": 70.328125,
+          "height": 166.03125
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "3px none rgb(15, 26, 22)",
+        "fontSmoothing": "antialiased"
+      },
+      {
+        "tag": "BUTTON",
+        "class": "col c5 ",
+        "text": "158 k\n                \n            Jeu",
+        "rect": {
+          "x": 1177.703125,
+          "y": 170.03125,
+          "width": 70.34375,
+          "height": 166.03125
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "3px none rgb(15, 26, 22)",
+        "fontSmoothing": "antialiased"
+      },
+      {
+        "tag": "BUTTON",
+        "class": "col c6 ",
+        "text": "171 k\n                \n            Ven",
+        "rect": {
+          "x": 1254.046875,
+          "y": 170.03125,
+          "width": 70.34375,
+          "height": 166.03125
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "3px none rgb(15, 26, 22)",
+        "fontSmoothing": "antialiased"
+      },
+      {
+        "tag": "BUTTON",
+        "class": "col c7 on",
+        "text": "185 k\n                \n            Sam",
+        "rect": {
+          "x": 1330.390625,
+          "y": 170.03125,
+          "width": 70.34375,
+          "height": 166.03125
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "3px none rgb(15, 26, 22)",
+        "fontSmoothing": "antialiased"
+      },
+      {
+        "tag": "H2",
+        "class": "section-title",
+        "text": "Par période",
+        "rect": {
+          "x": 294.5,
+          "y": 402.453125,
+          "width": 1122.984375,
+          "height": 22.828125
+        },
+        "font": "700 15.75px / 22.837502px Bricolage Grotesque, system-ui, sans-serif",
+        "fontFamily": "Bricolage Grotesque, system-ui, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "3px none rgb(15, 26, 22)",
+        "fontSmoothing": "antialiased"
+      },
+      {
+        "tag": "BUTTON",
+        "class": "chip ",
+        "text": "Aujourd'hui",
+        "rect": {
+          "x": 294.5,
+          "y": 440.28125,
+          "width": 98.28125,
+          "height": 33.75
+        },
+        "font": "600 12.6px / 18.27px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgb(255, 255, 255)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "3px none rgb(15, 26, 22)",
+        "fontSmoothing": "antialiased"
+      },
+      {
+        "tag": "BUTTON",
+        "class": "chip ",
+        "text": "7 jours",
+        "rect": {
+          "x": 399.53125,
+          "y": 440.28125,
+          "width": 68.390625,
+          "height": 33.75
+        },
+        "font": "600 12.6px / 18.27px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgb(255, 255, 255)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "3px none rgb(15, 26, 22)",
+        "fontSmoothing": "antialiased"
+      },
+      {
+        "tag": "BUTTON",
+        "class": "chip active",
+        "text": "Ce mois",
+        "rect": {
+          "x": 474.671875,
+          "y": 440.28125,
+          "width": 77.046875,
+          "height": 33.75
+        },
+        "font": "600 12.6px / 18.27px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(11, 59, 46)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "3px none rgb(255, 255, 255)",
+        "fontSmoothing": "antialiased"
+      },
+      {
+        "tag": "BUTTON",
+        "class": "chip ",
+        "text": "3 mois",
+        "rect": {
+          "x": 558.46875,
+          "y": 440.28125,
+          "width": 67.53125,
+          "height": 33.75
+        },
+        "font": "600 12.6px / 18.27px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgb(255, 255, 255)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "3px none rgb(15, 26, 22)",
+        "fontSmoothing": "antialiased"
+      },
+      {
+        "tag": "BUTTON",
+        "class": "chip ",
+        "text": "Cette année",
+        "rect": {
+          "x": 632.75,
+          "y": 440.28125,
+          "width": 103.359375,
+          "height": 33.75
+        },
+        "font": "600 12.6px / 18.27px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgb(255, 255, 255)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "3px none rgb(15, 26, 22)",
+        "fontSmoothing": "antialiased"
+      },
+      {
+        "tag": "BUTTON",
+        "class": "chip ",
+        "text": "2 ans",
+        "rect": {
+          "x": 742.859375,
+          "y": 440.28125,
+          "width": 60.609375,
+          "height": 33.75
+        },
+        "font": "600 12.6px / 18.27px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgb(255, 255, 255)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "3px none rgb(15, 26, 22)",
+        "fontSmoothing": "antialiased"
+      },
+      {
+        "tag": "H2",
+        "class": "",
+        "text": "Par caisse",
+        "rect": {
+          "x": 311.25,
+          "y": 731.84375,
+          "width": 1089.484375,
+          "height": 22.828125
+        },
+        "font": "700 15.75px / 22.837502px Bricolage Grotesque, system-ui, sans-serif",
+        "fontFamily": "Bricolage Grotesque, system-ui, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "3px none rgb(15, 26, 22)",
+        "fontSmoothing": "antialiased"
+      },
+      {
+        "tag": "H2",
+        "class": "",
+        "text": "Factures par heure",
+        "rect": {
+          "x": 311.25,
+          "y": 943.203125,
+          "width": 1089.484375,
+          "height": 22.828125
+        },
+        "font": "700 15.75px / 22.837502px Bricolage Grotesque, system-ui, sans-serif",
+        "fontFamily": "Bricolage Grotesque, system-ui, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "3px none rgb(15, 26, 22)",
+        "fontSmoothing": "antialiased"
+      },
+      {
+        "tag": "H2",
+        "class": "",
+        "text": "Médicaments les plus délivrés",
+        "rect": {
+          "x": 311.25,
+          "y": 1149.78125,
+          "width": 1089.484375,
+          "height": 22.828125
+        },
+        "font": "700 15.75px / 22.837502px Bricolage Grotesque, system-ui, sans-serif",
+        "fontFamily": "Bricolage Grotesque, system-ui, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "3px none rgb(15, 26, 22)",
+        "fontSmoothing": "antialiased"
+      }
+    ],
+    "overflow": [],
+    "canvases": [],
+    "images": [
+      {
+        "src": "/icon-192.png",
+        "naturalWidth": 192,
+        "width": 40,
+        "height": 40,
+        "undersized": false
+      }
+    ],
+    "tabStops": []
+  },
+  {
+    "engine": "webkit",
+    "browserVersion": "27.2",
+    "case": "desktop",
+    "state": "invoices",
+    "errors": [],
+    "dpr": 1,
+    "viewport": {
+      "width": 1440,
+      "height": 900,
+      "scale": 1
+    },
+    "documentWidth": 1440,
+    "fonts": [
+      {
+        "family": "Manrope",
+        "weight": "400 800",
+        "status": "loaded"
+      },
+      {
+        "family": "Bricolage Grotesque",
+        "weight": "600 800",
+        "status": "loaded"
+      }
+    ],
+    "samples": [
+      {
+        "tag": "BODY",
+        "class": "",
+        "text": "SmartCHIFA\n                    Pharmacie de démonstration\n            AccueilStatisti",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 1440,
+          "height": 900
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgb(246, 244, 238)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "3px none rgb(15, 26, 22)",
+        "fontSmoothing": "antialiased"
+      },
+      {
+        "tag": "ASIDE",
+        "class": "drawer",
+        "text": "SmartCHIFA\n                    Pharmacie de démonstration\n            AccueilStatisti",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 272,
+          "height": 900
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgb(255, 255, 255)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "3px none rgb(15, 26, 22)",
+        "fontSmoothing": "antialiased"
+      },
+      {
+        "tag": "HEADER",
+        "class": "topbar",
+        "text": "Pharmacie de démonstrationPharmacie en ligne",
+        "rect": {
+          "x": 272,
+          "y": 0,
+          "width": 1168,
+          "height": 58.1875
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "3px none rgb(255, 255, 255)",
+        "fontSmoothing": "antialiased"
+      },
+      {
+        "tag": "MAIN",
+        "class": "content",
+        "text": "Dernières factures\n    Actualiser\n\n\n    BENABDELRAHMANE Amina — nom de démonstration\n",
+        "rect": {
+          "x": 272,
+          "y": 58.1875,
+          "width": 1168,
+          "height": 480.8125
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "3px none rgb(15, 26, 22)",
+        "fontSmoothing": "antialiased"
+      },
+      {
+        "tag": "H1",
+        "class": "",
+        "text": "Dernières factures",
+        "rect": {
+          "x": 294.5,
+          "y": 82.9375,
+          "width": 1027.171875,
+          "height": 36.96875
+        },
+        "font": "800 25.5px / 36.975002px Bricolage Grotesque, system-ui, sans-serif",
+        "fontFamily": "Bricolage Grotesque, system-ui, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "3px none rgb(15, 26, 22)",
+        "fontSmoothing": "antialiased"
+      },
+      {
+        "tag": "BUTTON",
+        "class": "button secondary small",
+        "text": "Actualiser",
+        "rect": {
+          "x": 1329.171875,
+          "y": 85.75,
+          "width": 88.3125,
+          "height": 31.328125
+        },
+        "font": "700 12.3px / 17.835001px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(14, 122, 64)",
+        "background": "rgb(221, 246, 231)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "3px none rgb(14, 122, 64)",
+        "fontSmoothing": "antialiased"
+      },
+      {
+        "tag": "DIV",
+        "class": "item-head",
+        "text": "BENABDELRAHMANE Amina — nom de démonstration\n        12 347,65 DA",
+        "rect": {
+          "x": 311.25,
+          "y": 215.09375,
+          "width": 330.828125,
+          "height": 43.5
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "3px none rgb(15, 26, 22)",
+        "fontSmoothing": "antialiased"
+      },
+      {
+        "tag": "DIV",
+        "class": "item-head",
+        "text": "Patient de démonstration\n        12 529,65 DA",
+        "rect": {
+          "x": 690.578125,
+          "y": 215.09375,
+          "width": 330.828125,
+          "height": 21.75
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "3px none rgb(15, 26, 22)",
+        "fontSmoothing": "antialiased"
+      },
+      {
+        "tag": "DIV",
+        "class": "item-head",
+        "text": "Patient de démonstration\n        12 711,65 DA",
+        "rect": {
+          "x": 1069.90625,
+          "y": 215.09375,
+          "width": 330.828125,
+          "height": 21.75
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "3px none rgb(15, 26, 22)",
+        "fontSmoothing": "antialiased"
+      },
+      {
+        "tag": "DIV",
+        "class": "item-head",
+        "text": "Patient de démonstration\n        12 893,65 DA",
+        "rect": {
+          "x": 311.25,
+          "y": 384.671875,
+          "width": 330.828125,
+          "height": 21.75
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "3px none rgb(15, 26, 22)",
+        "fontSmoothing": "antialiased"
+      },
+      {
+        "tag": "DIV",
+        "class": "item-head",
+        "text": "Patient de démonstration\n        13 075,65 DA",
+        "rect": {
+          "x": 690.578125,
+          "y": 384.671875,
+          "width": 330.828125,
+          "height": 21.75
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "3px none rgb(15, 26, 22)",
+        "fontSmoothing": "antialiased"
+      },
+      {
+        "tag": "DIV",
+        "class": "item-head",
+        "text": "Patient de démonstration\n        13 257,65 DA",
+        "rect": {
+          "x": 1069.90625,
+          "y": 384.671875,
+          "width": 330.828125,
+          "height": 21.75
+        },
+        "font": "15px / 21.75px Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "fontFamily": "Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+        "color": "rgb(15, 26, 22)",
+        "background": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "zoom": "1",
+        "willChange": "auto",
+        "filter": "none",
+        "backdropFilter": "none",
+        "outline": "3px none rgb(15, 26, 22)",
+        "fontSmoothing": "antialiased"
+      }
+    ],
+    "overflow": [],
+    "canvases": [],
+    "images": [
+      {
+        "src": "/icon-192.png",
+        "naturalWidth": 192,
+        "width": 40,
+        "height": 40,
+        "undersized": false
+      }
+    ],
+    "tabStops": []
+  }
+]

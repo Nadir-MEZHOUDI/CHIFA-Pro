@@ -1,0 +1,35 @@
+{
+  "baselineCommit": "e7f29ae2337b917870b8d09eb3408362cb296a9c",
+  "publications": {
+    "before": {
+      "assetVersion": "H0fqrBCo",
+      "cssSha256": "8e1f9cb9eea6381d3f10cd9d4967740f0c0a568d755a089bfdf6f5f2bc2638a6",
+      "indexSha256": "1b7882411a88f06ba907eb84feac51569d4ff80e57727e954721e387b5704ed1"
+    },
+    "after": {
+      "assetVersion": "Q5Qolnkw",
+      "cssSha256": "dbeaf3df2989f052e7dfcc5336a1db297a0500e85656bbc9742084369467a0c3",
+      "indexSha256": "6344175ecb8d3c3b2cfbb19524b82d0467c932d0fc1a434fe19944da8246ddec"
+    }
+  },
+  "regressionTests": {
+    "total": 433,
+    "executed": 433,
+    "passed": 433,
+    "failed": 0,
+    "error": 0,
+    "timeout": 0,
+    "aborted": 0,
+    "inconclusive": 0,
+    "passedButRunAborted": 0,
+    "notRunnable": 0,
+    "notExecuted": 0,
+    "disconnected": 0,
+    "warning": 0,
+    "completed": 0,
+    "inProgress": 0,
+    "pending": 0,
+    "filter": "Category!=DbFunctional&Category!=Perf",
+    "processUrlOverride": "http://127.0.0.1:0"
+  }
+}

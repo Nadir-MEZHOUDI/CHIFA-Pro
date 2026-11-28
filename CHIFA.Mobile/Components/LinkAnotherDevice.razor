@@ -21,7 +21,7 @@
     <p class="hint muted small">
         @(_role == Roles.Staff
             ? "Patients, médicaments, factures et psychotropes, sans chiffre d'affaires, marges, bordereaux ni paiements."
-            : "Tout, comme ce téléphone : chiffre d'affaires, statistiques, paiements et gestion des appareils.")
+            : "Tout, comme ce téléphone : chiffre d'affaires, statistiques, paiements et gestion des appareils.")
     </p>
 
     @if (_error is not null)
@@ -51,7 +51,7 @@
                 <button class="button secondary small" @onclick="ShareAsync">Envoyer le lien</button>
                 <button class="button secondary small" disabled="@_busy" @onclick="NewCodeAsync">Nouveau code</button>
             </div>
-            <p class="hint small bad-text">Ce code ouvre les données de la pharmacie : ne le donnez qu'à une personne de confiance.</p>
+            <p class="hint small bad-text">Ce code ouvre les données de la pharmacie : ne le donnez qu'à une personne de confiance.</p>
         }
         else
         {

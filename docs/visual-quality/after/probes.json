@@ -1,0 +1,187 @@
+{
+  "phase": "after",
+  "checks": [
+    {
+      "name": "closed-drawer-keyboard",
+      "tabOrder": [
+        {
+          "text": "Aller au contenu",
+          "inDrawer": false,
+          "outline": "rgb(14, 122, 64) solid 2px"
+        },
+        {
+          "text": "",
+          "inDrawer": false,
+          "outline": "rgb(52, 209, 122) solid 2px"
+        },
+        {
+          "text": "Scanner le QR code",
+          "inDrawer": false,
+          "outline": "rgb(14, 122, 64) solid 2px"
+        },
+        {
+          "text": "",
+          "inDrawer": false,
+          "outline": "rgb(14, 122, 64) solid 2px"
+        },
+        {
+          "text": "Se connecter avec un identifiant",
+          "inDrawer": false,
+          "outline": "rgb(14, 122, 64) solid 2px"
+        },
+        {
+          "text": "Découvrir SmartCHIFA",
+          "inDrawer": false,
+          "outline": "rgb(14, 122, 64) solid 2px"
+        },
+        {
+          "text": "Accueil",
+          "inDrawer": false,
+          "outline": "rgb(14, 122, 64) solid 2px"
+        },
+        {
+          "text": "Factures",
+          "inDrawer": false,
+          "outline": "rgb(14, 122, 64) solid 2px"
+        }
+      ]
+    },
+    {
+      "name": "drawer-escape",
+      "rootFont": "15px",
+      "width": 390,
+      "documentWidth": 390,
+      "scrollHeight": 871,
+      "drawerVisibility": "hidden",
+      "focus": "<button class=\"icon-button menu-button\" title=\"Menu\" aria-controls=\"menu\" aria-expanded=\"false\" _bl_2=\"\"><!--!--><svg viewBox=\"0 0 24 24\"><path d=\"M4 6h16M4 12h16M4 18h16\"></path><",
+      "placeholder": "rgb(85, 100, 93)"
+    },
+    {
+      "name": "pairing-input",
+      "value": "ABCD-23"
+    },
+    {
+      "name": "pinch-zoom",
+      "scale": 2
+    },
+    {
+      "name": "standalone-media-emulation",
+      "matches": false
+    },
+    {
+      "name": "offline-network",
+      "online": false
+    },
+    {
+      "name": "short-offline-overlay",
+      "overflowY": "auto",
+      "clientHeight": 320,
+      "scrollHeight": 567,
+      "cardTop": 18.75,
+      "titleTop": 171.75,
+      "buttonBottom": 524
+    },
+    {
+      "name": "offline-retry-reachable",
+      "top": 229.75,
+      "bottom": 277,
+      "viewport": 320
+    },
+    {
+      "name": "browser-font-200-login",
+      "rootFont": "30px",
+      "width": 390,
+      "documentWidth": 390,
+      "scrollHeight": 2434,
+      "drawerVisibility": "hidden",
+      "focus": "<body>\n    <div id=\"app\"><!--!--><!--!--><!--!--><!--!--><!--!--><a class=\"skip-link\" href=\"#main-content\">Aller au contenu</a>\n<div class=\"shell \"><aside class=\"drawer\" id=\"menu\" ",
+      "placeholder": "rgb(85, 100, 93)"
+    },
+    {
+      "name": "browser-font-200-credentials",
+      "fontSize": "30px"
+    },
+    {
+      "name": "browser-font-200-dashboard",
+      "rootFont": "30px",
+      "width": 390,
+      "documentWidth": 390,
+      "scrollHeight": 4595,
+      "drawerVisibility": "hidden",
+      "focus": "<body>\n    <div id=\"app\"><!--!--><!--!--><!--!--><!--!--><!--!--><a class=\"skip-link\" href=\"#main-content\">Aller au contenu</a>\n<div class=\"shell \"><aside class=\"drawer\" id=\"menu\" ",
+      "placeholder": "rgb(15, 26, 22)"
+    },
+    {
+      "name": "enlarged-layout",
+      "labels": [
+        {
+          "text": "Accueil",
+          "width": 75.5,
+          "scrollWidth": 76,
+          "height": 25.1875
+        },
+        {
+          "text": "Factures",
+          "width": 87.8125,
+          "scrollWidth": 88,
+          "height": 25.1875
+        },
+        {
+          "text": "Patients",
+          "width": 84.46875,
+          "scrollWidth": 84,
+          "height": 25.1875
+        },
+        {
+          "text": "Médic.",
+          "width": 66.265625,
+          "scrollWidth": 66,
+          "height": 25.1875
+        },
+        {
+          "text": "Rejets",
+          "width": 64.640625,
+          "scrollWidth": 65,
+          "height": 25.1875
+        }
+      ],
+      "charts": [
+        {
+          "width": 273,
+          "scrollWidth": 530,
+          "overflow": "auto"
+        },
+        {
+          "width": 265,
+          "scrollWidth": 573,
+          "overflow": "auto"
+        }
+      ],
+      "tiles": "265px"
+    },
+    {
+      "name": "keyboard-chart-selection",
+      "selected": "col c0 on",
+      "role": null,
+      "pressed": "true",
+      "label": "21/11/2026 : 91 828,51 DA"
+    },
+    {
+      "name": "forced-colors-chart",
+      "outline": "rgb(55, 0, 110) solid 2px",
+      "barBackground": "rgb(0, 0, 0)"
+    },
+    {
+      "name": "published-worker-upgrade",
+      "typed": "ABCD-23",
+      "oldCaches": [
+        "offline-cache-Q5Qolnkw"
+      ],
+      "names": [
+        "offline-cache-audit-Q5Qolnkw"
+      ],
+      "cssUpdated": true,
+      "arabicCached": true
+    }
+  ]
+}

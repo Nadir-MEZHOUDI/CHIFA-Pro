@@ -5,6 +5,7 @@
 @inject NavigationManager Nav
 @inject IJSRuntime Js
 
+<a class="skip-link" href="#main-content">Aller au contenu</a>
 <div class="shell @(_menuOpen ? "menu-open" : "")" @onkeydown="OnKeyDown">
         <aside class="drawer" id="menu" aria-label="Menu">
             <div class="drawer-brand">
@@ -50,7 +51,7 @@
 
         <div class="main">
             <header class="topbar">
-                <button class="icon-button menu-button" title="Menu" aria-controls="menu" aria-expanded="@(_menuOpen ? "true" : "false")" @onclick="ToggleMenu">
+                <button @ref="_menuButton" class="icon-button menu-button" title="Menu" aria-controls="menu" aria-expanded="@(_menuOpen ? "true" : "false")" @onclick="ToggleMenu">
                     <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
                 </button>
                 <img class="topbar-logo" src="icon-192.png" alt="" />
@@ -79,7 +80,7 @@
                 }
             </header>
 
-            <main class="content">
+            <main class="content" id="main-content" tabindex="-1">
                 @if (!Session.IsSignedIn)
                 {
                     if (GuestPages.Contains(CurrentPage))
@@ -123,7 +124,7 @@
             @foreach (var item in NavItem.For(Session.IsStaff).Where(i => i.InTabBar))
             {
                 <NavLink href="@item.Href" Match="@(item.Href == "" ? NavLinkMatch.All : NavLinkMatch.Prefix)">
-                    <svg viewBox="0 0 24 24"><path d="@item.Icon" /></svg>@(item.Short ?? item.Label)
+                    <svg viewBox="0 0 24 24"><path d="@item.Icon" /></svg><span class="tab-label">@(item.Short ?? item.Label)</span>
                 </NavLink>
             }
         </nav>
@@ -134,6 +135,7 @@
     private PeriodicTimer? _timer;
     private string _install = "none";
     private bool _menuOpen;
+    private ElementReference _menuButton;
     private DotNetObjectReference<MainLayout>? _self;
 
     protected override void OnInitialized()
@@ -210,10 +212,13 @@
 
     private void CloseMenu() => _menuOpen = false;
 
-    private void OnKeyDown(KeyboardEventArgs e)
+    private async Task OnKeyDown(KeyboardEventArgs e)
     {
-        if (e.Key == "Escape")
+        if (e.Key == "Escape" && _menuOpen)
+        {
             _menuOpen = false;
+            await _menuButton.FocusAsync();
+        }
     }
 
     private void OnLocationChanged(object? sender, LocationChangedEventArgs e)

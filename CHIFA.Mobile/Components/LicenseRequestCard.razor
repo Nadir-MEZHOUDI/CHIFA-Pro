@@ -31,7 +31,7 @@ else if (_state is { } s && (s.CanRequest || s.Status != "none"))
                     <div class="locked-field">
                         <span>Pharmacien</span>
                         <strong>@FullName</strong>
-                        <small>Nom, adresse et code PS du logiciel CHIFA : non modifiables.</small>
+                        <small>Nom, adresse et code PS du logiciel CHIFA : non modifiables.</small>
                     </div>
                 }
                 else
@@ -75,7 +75,7 @@ else if (_state is { } s && (s.CanRequest || s.Status != "none"))
         }
         else if (s.Status == "approved")
         {
-            <p><strong class="ok-text">Licence validée.</strong> Ouvrez SmartCHIFA sur le PC de la pharmacie : il s'active tout seul (Internet nécessaire), et ce téléphone se débloque.</p>
+            <p><strong class="ok-text">Licence validée.</strong> Ouvrez SmartCHIFA sur le PC de la pharmacie : il s'active tout seul (Internet nécessaire), et ce téléphone se débloque.</p>
             @if (s.Serial is { } serial)
             {
                 <div class="copy-row">
@@ -101,7 +101,7 @@ else if (_state is { } s && (s.CanRequest || s.Status != "none"))
             {
                 <p class="bad-text small">Votre demande a été refusée@(string.IsNullOrWhiteSpace(s.Message) ? "." : $" : {s.Message}") Vous pouvez en envoyer une nouvelle.</p>
             }
-            <p class="muted small">Demandez votre licence d'ici, sans passer par le PC : SmartApp vous appelle pour le paiement, puis SmartCHIFA s'active tout seul.</p>
+            <p class="muted small">Demandez votre licence d'ici, sans passer par le PC : SmartApp vous appelle pour le paiement, puis SmartCHIFA s'active tout seul.</p>
             @if (s.Contact is { } c)
             {
                 <dl class="facts contact-facts">

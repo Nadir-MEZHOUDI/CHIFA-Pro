@@ -46,7 +46,7 @@
             <div class="hours">
                 @foreach (var h in data.ActiviteHoraire.OrderBy(h => h.Heure))
                 {
-                    <div class="hour" title="@h.Heure h : @h.NombreFactures factures">
+                    <div class="hour" title="@h.Heure h : @h.NombreFactures factures">
                         <span class="hour-bar" style="height:@Width(h.NombreFactures, max)"></span>
                         <span class="hour-label">@h.Heure</span>
                     </div>

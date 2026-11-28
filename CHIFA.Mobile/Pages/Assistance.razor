@@ -3,7 +3,7 @@
 @inject IJSRuntime Js
 
 <div class="page-head"><h1>Assistance et contact</h1></div>
-<p class="muted small">Installation, licence, paiement ou problème : l'équipe SmartApp vous répond.</p>
+<p class="muted small">Installation, licence, paiement ou problème : l'équipe SmartApp vous répond.</p>
 
 <section class="contacts">
     <a class="card link contact" href="@($"tel:{Phone.Replace(" ", "")}")">
@@ -16,11 +16,11 @@
     </a>
     <a class="card link contact" href="paiement">
         <svg viewBox="0 0 24 24"><path d="M2 6h20v12H2zM2 10h20M6 15h4" /></svg>
-        <span><strong>Tarifs et paiement</strong><span class="muted small">CCP, BaridiMob ou virement bancaire : les comptes à copier.</span></span>
+        <span><strong>Tarifs et paiement</strong><span class="muted small">CCP, BaridiMob ou virement bancaire : les comptes à copier.</span></span>
     </a>
     <a class="card link contact" href="@($"{Website}/#assistance")" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24"><path d="M2 4h20v12H2zM8 20h8M12 16v4" /></svg>
-        <span><strong>Assistance à distance</strong><span class="muted small">Sur le PC de la pharmacie, avec RustDesk : nous réglons le problème avec vous.</span></span>
+        <span><strong>Assistance à distance</strong><span class="muted small">Sur le PC de la pharmacie, avec RustDesk : nous réglons le problème avec vous.</span></span>
     </a>
     <a class="card link contact" href="@Website" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20" /></svg>
@@ -51,6 +51,6 @@
 
     public static async Task Share(IJSRuntime js) =>
         await js.InvokeVoidAsync("chifa.share", "SmartCHIFA",
-            "SmartCHIFA, le logiciel CHIFA pour officine : bordereaux, rejets, psychotropes, patients et statistiques, sur PC et téléphone.",
+            "SmartCHIFA, le logiciel CHIFA pour officine : bordereaux, rejets, psychotropes, patients et statistiques, sur PC et téléphone.",
             Website);
 }
