@@ -83,7 +83,7 @@ else
     private static readonly (string Label, Filtre Filtre)[] Filtres =
     [
         ("Tous", Filtre.Tous), ("Avec rejets", Filtre.AvecRejets), ("En paiement", Filtre.EnPaiement),
-        ("Payés", Filtre.Payes), ("Reçus CNAS", Filtre.EnAttente)
+        ("Payés", Filtre.Payes), ("En attente", Filtre.EnAttente)
     ];
 
     // Bordereaux are paid two or three months after they are sent: the short periods would show nothing.
@@ -139,10 +139,10 @@ else
                 Filtre.AvecRejets => ((EtapeBordereau?)null, true),
                 Filtre.EnPaiement => (EtapeBordereau.EnPaiement, false),
                 Filtre.Payes => (EtapeBordereau.Paye, false),
-                Filtre.EnAttente => (EtapeBordereau.RecuCnas, false),
                 _ => (null, false)
             };
-            var page = await Api.SuiviAsync(_period, etape, rejets, _items.Count);
+            // "En attente" is every sent bordereau not paid yet, the same ones the Solde counts.
+            var page = await Api.SuiviAsync(_period, etape, rejets, _filtre == Filtre.EnAttente, _items.Count);
             if (generation != _generation)
                 return;
             _total = page.Total;
@@ -151,8 +151,8 @@ else
         }
         catch (ApiException ex) when (generation == _generation)
         {
-            // An agent older than the follow-up does not know this call: show the list it does know.
-            if (_items.Count == 0 && _solde is null)
+            // An agent older than the follow-up does not know this call (424): show the list it does know.
+            if (ex.Status == 424)
                 _legacy = true;
             else
                 _error = ex;

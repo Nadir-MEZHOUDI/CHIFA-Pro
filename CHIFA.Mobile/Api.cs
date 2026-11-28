@@ -9,10 +9,13 @@ using Microsoft.AspNetCore.Components;
 namespace CHIFA.Mobile;
 
 /// <summary>Error to show as-is to the user (already in French).</summary>
-public sealed class ApiException(string title, string? detail = null) : Exception(title)
+public sealed class ApiException(string title, string? detail = null, int? status = null) : Exception(title)
 {
     public string Title { get; } = title;
     public string? Detail { get; } = detail;
+
+    /// <summary>The gateway's HTTP status, when it answered; 424 = the pharmacy's SmartCHIFA is too old for this call.</summary>
+    public int? Status { get; } = status;
 }
 
 /// <summary>
@@ -89,9 +92,9 @@ public sealed class Api(HttpClient http, Session session, NavigationManager nav)
     public Task<Page<Bordereau>> BordereauxAsync(Period period, int skip) => PageAsync<Bordereau>("bordereaux", period, skip);
 
     /// <summary>Bordereaux with their CNAS payment stage, and the Solde. An agent older than this feature fails.</summary>
-    public Task<SuiviPage> SuiviAsync(Period period, EtapeBordereau? etape, bool rejets, int skip) =>
+    public Task<SuiviPage> SuiviAsync(Period period, EtapeBordereau? etape, bool rejets, bool attente, int skip) =>
         GetAsync<SuiviPage>($"api/officine/suivi?{period.Query}&skip={skip}&take={PageSize}&rejets={(rejets ? "true" : "false")}"
-            + (etape is { } e ? $"&etape={e}" : ""));
+            + (attente ? "&attente=true" : "") + (etape is { } e ? $"&etape={e}" : ""));
 
     /// <param name="refresh">Ask the CNAS now; slower.</param>
     public Task<SuiviDetail?> PaiementAsync(string numBord, bool refresh = false) =>
@@ -236,7 +239,8 @@ public sealed class Api(HttpClient http, Session session, NavigationManager nav)
 
             // The gateway answers agent problems (offline, timeout, error) with French ProblemDetails.
             var problem = await ReadProblemAsync(response);
-            throw new ApiException(problem?.Title ?? "Liaison impossible.", problem?.Detail ?? $"Erreur {(int)response.StatusCode}. Réessayez.");
+            throw new ApiException(problem?.Title ?? "Liaison impossible.", problem?.Detail ?? $"Erreur {(int)response.StatusCode}. Réessayez.",
+                (int)response.StatusCode);
         }
     }
 

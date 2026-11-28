@@ -28,11 +28,12 @@ public record Reconciliation(
     public int NbPartielles => Factures.Count(f => f.Statut == StatutFacture.PayeePartiellement);
 
     /// <summary>
-    /// What the CNAS did not pay on the factures still counted; 0 without a journal. A facture paid a little more
-    /// does not hide another one's rejection.
+    /// What the CNAS did not pay on the rejected and partly paid factures; 0 without a journal. A facture paid a
+    /// little more does not hide another one's rejection, and rounding on a paid one is not a rejection.
     /// </summary>
     public decimal MontantRejete => DetailDisponible
-        ? Comptees.Sum(f => Math.Max(0m, f.Difference ?? 0m))
+        ? Factures.Where(f => f.Statut is StatutFacture.Rejetee or StatutFacture.PayeePartiellement)
+            .Sum(f => Math.Max(0m, f.Difference ?? 0m))
         : 0m;
 
     public decimal MontantPaye => Comptees.Sum(f => f.MontantPaye ?? 0m);

@@ -50,6 +50,27 @@ public class PaiementServiceTests
         s.MontantRejete.Should().Be(55m);
     }
 
+    [Theory]
+    [InlineData(104.70, 0)]
+    [InlineData(104.00, 1)]
+    public void Transfer_short_by_less_than_one_dinar_is_rounding(double vire, double rejete)
+    {
+        var (s, _) = PaiementService.Summarize(Bord(), [Due("1", 100m)], Row((decimal)vire, new DateTime(2026, 11, 19)), [Ligne("1", 100m)], Aucune);
+
+        s.MontantRejete.Should().Be((decimal)rejete);
+        s.AvecRejets.Should().Be(rejete > 0);
+    }
+
+    [Fact]
+    public void Rounding_on_a_paid_facture_is_not_counted_as_rejected()
+    {
+        var (s, rec) = PaiementService.Summarize(Bord(), [Due("1", 100m)], Row(0m, null), [Ligne("1", 99.60m)], Aucune);
+
+        rec.Factures.Single().Statut.Should().Be(StatutFacture.Payee);
+        s.MontantRejete.Should().Be(0m);
+        s.AvecRejets.Should().BeFalse();
+    }
+
     [Fact]
     public void Chifa_virement_alone_still_shows_the_bordereau_level_rejection()
     {
@@ -87,6 +108,10 @@ public class PaiementServiceTests
 
         solde.EnAttente.Should().Be(500m + 280m);
         solde.NbEnAttente.Should().Be(2);
+        new[] { S(EtapeBordereau.Cloture, 1m, 0m), S(EtapeBordereau.RecuCnas, 1m, 0m), S(EtapeBordereau.EnPaiement, 1m, 0m) }
+            .Should().OnlyContain(b => b.EnAttente, "the phone's \"En attente\" filter lists what the Solde counts");
+        S(EtapeBordereau.Paye, 1m, 0m).EnAttente.Should().BeFalse();
+        S(EtapeBordereau.Depose, 1m, 0m, suivi: false).EnAttente.Should().BeFalse();
         solde.Rejete.Should().Be(70m);
         solde.NbAvecRejets.Should().Be(2);
         solde.Total.Should().Be(850m);

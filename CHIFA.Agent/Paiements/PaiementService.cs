@@ -54,6 +54,7 @@ public class PaiementService(PaiementStore store, CnasSuiviClient cnas, ILogger 
         var filtered = all
             .Where(s => query.Etape is null || s.Etape == query.Etape)
             .Where(s => !query.AvecRejets || s.AvecRejets)
+            .Where(s => !query.EnAttente || s.EnAttente)
             .ToList();
         return new SuiviPage(filtered.Count, filtered.Skip(query.SafeSkip).Take(query.SafeTake).ToList(), solde);
     }
@@ -83,7 +84,7 @@ public class PaiementService(PaiementStore store, CnasSuiviClient cnas, ILogger 
 
     public static SoldePaiements Solde(IReadOnlyCollection<SuiviBordereau> all, DateTime? derniereSync)
     {
-        var enAttente = all.Where(s => s.Suivi && s.Etape is > EtapeBordereau.Ouvert and < EtapeBordereau.Paye).ToList();
+        var enAttente = all.Where(s => s.EnAttente).ToList();
         var avecRejets = all.Where(s => s.Suivi && s.MontantRejete > 0).ToList();
         return new SoldePaiements(
             enAttente.Sum(s => Math.Max(0m, s.MontantDu - s.MontantRejete)), enAttente.Count,
@@ -117,15 +118,21 @@ public class PaiementService(PaiementStore store, CnasSuiviClient cnas, ILogger 
         var (row, lignes) = await store.GetAsync(query.NumBord);
         var annulations = (await store.GetAnnulationsAsync(query.NumBord))
             .ToDictionary(a => PaiementCalculator.Normalize(a.NumFact));
-        var (suivi, rec) = Summarize(b, detail.Factures.Select(ToDue), row, lignes, annulations.Keys.ToHashSet());
-
+        // The amounts come from the same query as the list: GetBordereauAsync leaves out the factures without a date.
         var byNum = detail.Factures.GroupBy(f => PaiementCalculator.Normalize(f.NumFact)).ToDictionary(g => g.Key, g => g.First());
+        var rang = detail.Factures.Select((f, i) => (Key: PaiementCalculator.Normalize(f.NumFact), i))
+            .DistinctBy(x => x.Key).ToDictionary(x => x.Key, x => x.i);
+        var montants = (await ChifaService.Instance.GetFacturesMontantsAsync([query.NumBord], ct))
+            .OrderBy(f => rang.GetValueOrDefault(PaiementCalculator.Normalize(f.NumFact), int.MaxValue))
+            .ThenBy(f => f.NumFact, StringComparer.Ordinal);
+        var (suivi, rec) = Summarize(b, montants.Select(ToDue), row, lignes, annulations.Keys.ToHashSet());
+
         var factures = rec.Factures.Select(s =>
         {
             var key = PaiementCalculator.Normalize(s.NumFact);
-            var f = byNum[key];
+            var f = byNum.GetValueOrDefault(key);
             var a = annulations.GetValueOrDefault(key);
-            return new FacturePaiement(s.NumFact, f.Malade, f.NumAssure, f.Rang, f.DateFact, s.MontantDu, s.MontantPaye, s.Statut,
+            return new FacturePaiement(s.NumFact, f?.Malade, f?.NumAssure, f?.Rang, f?.DateFact, s.MontantDu, s.MontantPaye, s.Statut,
                 a?.Motif, a?.Par, a?.Le);
         }).ToList();
 
@@ -229,12 +236,35 @@ public class PaiementService(PaiementStore store, CnasSuiviClient cnas, ILogger 
         if (string.IsNullOrEmpty(codePs) || codePs.Length < 8 || string.IsNullOrEmpty(centre))
             return "Code PS ou centre introuvable dans CHIFA.";
 
-        var etat = await cnas.GetEtatAsync(codePs, numBord, ct);
-        await LogAsync(numBord, etat, null, now);
-        var journal = await cnas.GetJournalAsync(codePs, numBord, centre, ct);
-        await LogAsync(numBord, journal, journal.Valeur?.Lignes.Count, now);
-        await store.SaveCnasAsync(numBord, centre, etat.Valeur, journal.Valeur, now);
+        // Both at once, so a slow CNAS fits the refresh budget; what answered is saved even if the other was cut.
+        var etatTask = cnas.GetEtatAsync(codePs, numBord, ct);
+        var journalTask = cnas.GetJournalAsync(codePs, numBord, centre, ct);
+        CnasReponse<CnasEtatBord>? etat = null;
+        CnasReponse<CnasJournal>? journal = null;
+        try
+        {
+            await Task.WhenAll(etatTask, journalTask);
+        }
+        finally
+        {
+            if (etatTask.IsCompletedSuccessfully)
+            {
+                etat = await etatTask;
+                await LogAsync(numBord, etat, null, now);
+            }
 
+            if (journalTask.IsCompletedSuccessfully)
+            {
+                journal = await journalTask;
+                await LogAsync(numBord, journal, journal.Valeur?.Lignes.Count, now);
+            }
+
+            await store.SaveCnasAsync(numBord, centre, etat?.Valeur, journal?.Valeur, now);
+        }
+
+        // Both finished when WhenAll did not throw.
+        etat = await etatTask;
+        journal = await journalTask;
         if (etat.Ok && journal.Ok)
             return null;
         if (etat.HttpStatus is 401 or 403 || journal.HttpStatus is 401 or 403)
@@ -254,10 +284,7 @@ public class PaiementService(PaiementStore store, CnasSuiviClient cnas, ILogger 
             Error = r.Erreur
         });
 
-    private static FactureDue ToDue(FactureMontantsDto f) => new(f.NumFact, f.MontOff, f.MontMaj, f.MontFae);
-
-    private static FactureDue ToDue(FactureDto f) =>
-        new(f.NumFact ?? string.Empty, f.MontOff ?? 0m, f.Majoration ?? 0m, f.MontFae ?? PaiementCalculator.Fae);
+    private static FactureDue ToDue(FactureMontantsDto f) => new(f.NumFact, f.MontOff, f.MontMaj, f.MontFae ?? PaiementCalculator.Fae);
 
     /// <summary>Pure: one bordereau's follow-up from CHIFA's data and the saved CNAS answer.</summary>
     public static (SuiviBordereau Suivi, Reconciliation Reconciliation) Summarize(BordereauDto b, IEnumerable<FactureDue> factures,
@@ -271,7 +298,10 @@ public class PaiementService(PaiementStore store, CnasSuiviClient cnas, ILogger 
 
         var vire = Math.Max(row?.MontantVire ?? 0m, b.Virment ?? 0m);
         var detaille = rec.MontantRejete;
-        var rejete = etape == EtapeBordereau.Paye && vire > 0 ? Math.Max(0m, rec.MontantDu - vire) : detaille;
+        var manque = rec.MontantDu - vire;
+        var rejete = etape == EtapeBordereau.Paye && vire > 0
+            ? manque >= PaiementCalculator.Tolerance ? manque : 0m
+            : detaille;
         var ecart = rec.DetailDisponible && rejete - detaille >= PaiementCalculator.Tolerance ? rejete - detaille : 0m;
 
         var s = new SuiviBordereau(

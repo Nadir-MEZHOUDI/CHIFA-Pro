@@ -157,7 +157,7 @@ public class ChifaService
         await using var db = new ChifaDb();
         return await db.Factures
             .Where(f => numBords.Contains(f.NumBord!))
-            .Select(f => new FactureMontantsDto(f.NumBord!, f.NumFact!, f.MontOff ?? 0, f.MontMaj ?? 0, f.MontMajFae ?? 0))
+            .Select(f => new FactureMontantsDto(f.NumBord!, f.NumFact!, f.MontOff ?? 0, f.MontMaj ?? 0, f.MontMajFae))
             .ToListAsync(cancellationToken)
             .ConfigureAwait(false);
     }

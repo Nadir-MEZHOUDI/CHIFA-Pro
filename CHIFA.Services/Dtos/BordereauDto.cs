@@ -38,8 +38,8 @@ public class BordereauDto
         centre is null || !centre.Contains("CASNOS", StringComparison.OrdinalIgnoreCase);
 }
 
-/// <summary>One facture's amounts owed by the caisse: part caisse, majoration, FAE.</summary>
-public record FactureMontantsDto(string NumBord, string NumFact, decimal MontOff, decimal MontMaj, decimal MontFae);
+/// <summary>One facture's amounts owed by the caisse: part caisse, majoration, FAE (null when CHIFA left it empty).</summary>
+public record FactureMontantsDto(string NumBord, string NumFact, decimal MontOff, decimal MontMaj, decimal? MontFae);
 
 public class BordereauDetailDto
 {

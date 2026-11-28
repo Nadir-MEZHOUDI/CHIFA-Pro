@@ -31,6 +31,9 @@ public class CnasSuiviClient(HttpClient http, Func<DateTime>? utcNow = null)
 
     private readonly Func<DateTime> _utcNow = utcNow ?? (() => DateTime.UtcNow);
 
+    /// <summary>The base that answered last, tried first: a dead address costs its timeout once, not on every call.</summary>
+    private volatile string? _lastGood;
+
     public static HttpClient CreateHttpClient() => new(CreateHandler()) { Timeout = Timeout };
 
     public static SocketsHttpHandler CreateHandler() => new()
@@ -76,14 +79,16 @@ public class CnasSuiviClient(HttpClient http, Func<DateTime>? utcNow = null)
 
     /// <summary>
     /// Each base in turn. A refused key is tried again with the day before and after, in case the PC's clock is
-    /// a little off around midnight; a 404 is a real answer and stops there.
+    /// a little off around midnight; a server error moves to the next base; a 404 is a real answer and stops there.
     /// </summary>
     private async Task<(string? Text, int? Status, string? Error)> GetAsync(string codePs, string path, CancellationToken ct)
     {
         var today = CnasSuivi.AlgeriaToday(_utcNow());
         (string? Text, int? Status, string? Error) last = (null, null, "Aucun serveur CNAS");
+        var lastGood = _lastGood;
+        var bases = Bases.OrderBy(b => b == lastGood ? 0 : 1).ToList();
 
-        foreach (var baseUrl in Bases)
+        foreach (var baseUrl in bases)
         {
             foreach (var day in new[] { today, today.AddDays(-1), today.AddDays(1) })
             {
@@ -100,10 +105,18 @@ public class CnasSuiviClient(HttpClient http, Func<DateTime>? utcNow = null)
                         continue;
                     }
 
+                    if (status >= 500)
+                    {
+                        last = (null, status, $"HTTP {status}");
+                        break;
+                    }
+
                     if (!response.IsSuccessStatusCode)
                         return (null, status, $"HTTP {status}");
 
-                    return (await response.Content.ReadAsStringAsync(ct), status, null);
+                    var text = await response.Content.ReadAsStringAsync(ct);
+                    _lastGood = baseUrl;
+                    return (text, status, null);
                 }
                 catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException && !ct.IsCancellationRequested)
                 {

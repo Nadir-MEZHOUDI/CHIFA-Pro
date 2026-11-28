@@ -65,10 +65,10 @@ public static class OfficineEndpoints
             agent.InvokeAsync(user.GetPharmacyId(), AgentMethods.GetBordereau, numBord, ct));
 
         // CNAS payment follow-up: stage of each bordereau, and each facture paid, partly paid or rejected.
-        owner.MapGet("/suivi", (DateTime? from, DateTime? to, EtapeBordereau? etape, bool? rejets, int? skip, int? take,
+        owner.MapGet("/suivi", (DateTime? from, DateTime? to, EtapeBordereau? etape, bool? rejets, bool? attente, int? skip, int? take,
                 ClaimsPrincipal user, AgentInvoker agent, CancellationToken ct) =>
             agent.InvokeAsync(user.GetPharmacyId(), AgentMethods.GetSuiviBordereaux,
-                new SuiviQuery(from, to, etape, rejets ?? false, skip ?? 0, take ?? PageQuery.DefaultTake), ct));
+                new SuiviQuery(from, to, etape, rejets ?? false, skip ?? 0, take ?? PageQuery.DefaultTake, attente ?? false), ct));
         owner.MapGet("/bordereaux/{numBord}/paiement", (string numBord, bool? refresh, ClaimsPrincipal user, AgentInvoker agent, CancellationToken ct) =>
             agent.InvokeAsync(user.GetPharmacyId(), AgentMethods.GetPaiementBordereau, new PaiementQuery(numBord, refresh ?? false), ct));
         owner.MapPost("/bordereaux/{numBord}/annulations", (string numBord, AnnulationRequest request, ClaimsPrincipal user, AgentInvoker agent, CancellationToken ct) =>

@@ -70,6 +70,21 @@ public class CnasSuiviClientTests
     }
 
     [Fact]
+    public async Task Server_error_on_the_ip_falls_back_to_the_domain_and_the_domain_is_tried_first_next()
+    {
+        var (client, handler) = Client(req => req.RequestUri!.Host == "41.111.149.250"
+            ? Text("Service Unavailable", HttpStatusCode.ServiceUnavailable)
+            : Text("01/10/2026;null;null;null;0"));
+
+        (await client.GetEtatAsync(CodePs, "023926")).Ok.Should().BeTrue();
+        handler.Requests.Select(r => r.RequestUri!.Host).Should().Equal("41.111.149.250", "elhanaa.cnas.dz");
+
+        handler.Requests.Clear();
+        (await client.GetEtatAsync(CodePs, "023927")).Ok.Should().BeTrue();
+        handler.Requests.Single().RequestUri!.Host.Should().Be("elhanaa.cnas.dz");
+    }
+
+    [Fact]
     public async Task Not_found_is_reported_without_trying_other_keys()
     {
         var (client, handler) = Client(_ => Text("<html>Not Found</html>", HttpStatusCode.NotFound));

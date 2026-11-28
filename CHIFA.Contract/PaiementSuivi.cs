@@ -61,8 +61,9 @@ public static class Libelles
 }
 
 /// <param name="Etape">Only this stage; <c>null</c> = all. <see cref="AvecRejets"/> keeps the paid ones with rejections.</param>
+/// <param name="EnAttente">Only the ones the Solde counts as awaited (<see cref="SuiviBordereau.EnAttente"/>).</param>
 public record SuiviQuery(DateTime? From, DateTime? To, EtapeBordereau? Etape = null, bool AvecRejets = false,
-    int Skip = 0, int Take = PageQuery.DefaultTake)
+    int Skip = 0, int Take = PageQuery.DefaultTake, bool EnAttente = false)
 {
     public int SafeSkip => Math.Max(0, Skip);
     public int SafeTake => Math.Clamp(Take, 1, PageQuery.MaxTake);
@@ -101,6 +102,9 @@ public record SuiviBordereau(
 {
     public int NbRejets => NbRejetees + NbPartielles;
     public bool AvecRejets => MontantRejete > 0 || NbRejets > 0;
+
+    /// <summary>Sent and followed, not paid yet: what the Solde's "en attente" counts.</summary>
+    public bool EnAttente => Suivi && Etape is > EtapeBordereau.Ouvert and < EtapeBordereau.Paye;
 }
 
 public record SuiviPage(int Total, IReadOnlyList<SuiviBordereau> Items, SoldePaiements Solde);
