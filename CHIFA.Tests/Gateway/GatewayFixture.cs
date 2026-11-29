@@ -1,4 +1,5 @@
 using System.Buffers.Text;
+using System.Net;
 using System.Net.Http.Headers;
 using System.Net.Http.Json;
 using System.Security.Cryptography;
@@ -63,7 +64,8 @@ public sealed class GatewayFixture : IAsyncLifetime
                 s.AddHttpClient<LicensingServer>().ConfigurePrimaryHttpMessageHandler(() => Licensing);
             });
         });
-        _factory.UseKestrel(0);
+        // Port 0 through UseKestrel(int) leaves Kestrel on its default localhost:5000, which Windows may reserve.
+        _factory.UseKestrel(o => o.Listen(IPAddress.Loopback, 0));
         _factory.StartServer();
         BaseAddress = _factory.ClientOptions.BaseAddress;
     }
