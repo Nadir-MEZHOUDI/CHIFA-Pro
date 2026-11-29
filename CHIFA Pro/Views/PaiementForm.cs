@@ -144,7 +144,7 @@ public sealed class PaiementForm : XtraForm
             .Select(f => new Ligne(f))
             .ToList();
         HideRecordColumn(_view);
-        _view.BestFitColumns();
+        _view.FitColumns();
         if (focused is not null)
             _view.FocusedRowHandle = _view.LocateByValue(nameof(Ligne.Facture), focused);
 

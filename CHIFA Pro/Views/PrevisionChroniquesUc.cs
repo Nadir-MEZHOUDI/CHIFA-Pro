@@ -76,7 +76,7 @@ public partial class PrevisionChroniquesUc : XtraUserControl, INavigable
             lblCaEstimeVal.Text = $"{summary.EstimationCaPrevisionnel:N2} DA";
 
             gridForecast.DataSource = _allForecasts;
-            viewForecast.BestFitColumns();
+            viewForecast.FitColumns();
 
             ConfigureSummary();
         }

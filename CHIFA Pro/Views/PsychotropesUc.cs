@@ -67,7 +67,7 @@ public partial class PsychotropesUc : XtraUserControl, INavigable
             if (cancellationToken.IsCancellationRequested || IsDisposed) return;
 
             gridPsychotropes.DataSource = data;
-            viewPsychotropes.BestFitColumns();
+            viewPsychotropes.FitColumns();
 
             ConfigureColumns();
             ConfigureSummary();
@@ -111,7 +111,7 @@ public partial class PsychotropesUc : XtraUserControl, INavigable
         if (viewPsychotropes.Columns["NumeroOrdonnance"] is { } ordonnanceCol)
             ordonnanceCol.Visible = false;
 
-        viewPsychotropes.BestFitColumns();
+        viewPsychotropes.FitColumns();
     }
 
     private void SetColumn(string fieldName, string caption, int visibleIndex)

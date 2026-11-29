@@ -56,7 +56,7 @@ public static class XtraHelper
 
                 if (token.IsCancellationRequested) return;
 
-                gridView.BestFitColumns();
+                gridView.FitColumns();
             });
         }
         catch (OperationCanceledException) when (token.IsCancellationRequested)
@@ -102,7 +102,7 @@ public static class XtraHelper
 
                 if (token.IsCancellationRequested) return;
 
-                gridView.BestFitColumns();
+                gridView.FitColumns();
             });
         }
         catch (OperationCanceledException) when (token.IsCancellationRequested)
@@ -181,6 +181,16 @@ public static class XtraHelper
                 ex.Log();
             }
         };
+    }
+
+    private const int ManyColumns = 12;
+
+    /// <summary>Widens each column to its content; a grid with many columns then scrolls instead of squeezing them all onto the screen.</summary>
+    public static void FitColumns(this GridView view)
+    {
+        if (view.VisibleColumns.Count >= ManyColumns)
+            view.OptionsView.ColumnAutoWidth = false;
+        view.BestFitColumns();
     }
 
     public static void SetOptions(this GridView? grid)

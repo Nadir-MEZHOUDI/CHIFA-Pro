@@ -33,6 +33,14 @@ public partial class BordereauxUc : XtraUserControl, INavigable
 
     private void AddPaiementColumns()
     {
+        // The CNAS columns replace CHIFA's own estimate: two "rejeté" side by side disagree.
+        colMontantRejete.Visible = false;
+        colTauxRejet.Visible = false;
+        colStatutRejet.Visible = false;
+
+        colCenter.Fixed = FixedStyle.Left;
+        colNum.Fixed = FixedStyle.Left;
+
         AddUnbound("Etape", "Étape CNAS", UnboundColumnType.String);
         AddUnbound("PayeLe", "Payé le", UnboundColumnType.DateTime);
         AddUnbound("Rejets", "Fact. rejetées", UnboundColumnType.Integer);
@@ -102,6 +110,7 @@ public partial class BordereauxUc : XtraUserControl, INavigable
                 $" · <color=crimson>non payé {solde.Rejete:N2} DA ({solde.NbAvecRejets} bord.)</color>" +
                 $" · CNAS consultée {solde.DerniereSync?.ToString("dd/MM/yyyy HH:mm") ?? "jamais"} · double-clic ou Entrée : détail par facture";
             gridView1.RefreshData();
+            gridView1.FitColumns();
         }
         catch (Exception ex)
         {

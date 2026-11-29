@@ -300,6 +300,7 @@ public partial class StatisticsUc : XtraUserControl, INavigable
                     return;
 
                 bordStatDtoBindingSource.DataSource = data;
+                viewBord.FitColumns();
             }
             if (tab.Name is nameof(tabMonthly) or nameof(tabMonthlyTable))
             {
@@ -308,6 +309,7 @@ public partial class StatisticsUc : XtraUserControl, INavigable
                     return;
 
                 monthlyStatBindingSource.DataSource = data;
+                viewMonthly.FitColumns();
             }
             if (tab.Name is nameof(tabWeekly) or nameof(tabWeeklyTable))
             {
@@ -316,6 +318,7 @@ public partial class StatisticsUc : XtraUserControl, INavigable
                     return;
 
                 weeklyStatBindingSource.DataSource = data;
+                viewWeekly.FitColumns();
             }
             if (tab.Name is nameof(tabDaily) or nameof(tabDailyTable))
             {
@@ -324,6 +327,7 @@ public partial class StatisticsUc : XtraUserControl, INavigable
                     return;
 
                 dailyStatBindingSource.DataSource = data;
+                viewDaily.FitColumns();
             }
             if (tab.Name is nameof(tabClients) or nameof(tabClientsTable))
             {
@@ -340,6 +344,7 @@ public partial class StatisticsUc : XtraUserControl, INavigable
                     return;
 
                 productStatBindingSource.DataSource = data;
+                viewProducts.FitColumns();
             }
             if (tab.Name is nameof(tabYearly) or nameof(tabYearlyTable))
             {
@@ -348,6 +353,7 @@ public partial class StatisticsUc : XtraUserControl, INavigable
                     return;
 
                 yearlyStatBindingSource.DataSource = data;
+                viewYearly.FitColumns();
             }
 
             if (!cancellationToken.IsCancellationRequested)
