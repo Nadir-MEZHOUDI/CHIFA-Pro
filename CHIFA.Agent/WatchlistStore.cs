@@ -10,7 +10,7 @@ namespace CHIFA.Agent;
 /// </summary>
 public class WatchlistStore(ILogger logger, LocalDb db)
 {
-    public const string SettingKey = "watchlist";
+    private const string SettingKey = "watchlist";
 
     public LocalDb Db { get; } = db;
 

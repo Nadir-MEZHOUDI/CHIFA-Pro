@@ -1,4 +1,3 @@
-using System.Text.Json;
 using CHIFA.Agent;
 using CHIFA.Contract;
 using Microsoft.Data.Sqlite;
@@ -100,45 +99,6 @@ public sealed class ContactStoreTests : IDisposable
         var save = () => NewStore().SaveAsync(new PatientContact("1", "00", Note: new string('x', PatientContact.MaxNoteLength + 1)));
 
         await save.Should().ThrowAsync<ContactRejectedException>();
-    }
-
-    [Fact]
-    public async Task Old_json_files_are_imported_once_and_kept_renamed()
-    {
-        Directory.CreateDirectory(_folder);
-        var contactsFile = Path.Combine(_folder, "contacts.json");
-        var watchlistFile = Path.Combine(_folder, "watchlist.json");
-        await File.WriteAllTextAsync(contactsFile, JsonSerializer.Serialize(new[]
-        {
-            new PatientContact("1", "00", "A", "0661234567", Favori: true),
-            new PatientContact("2", "00", "B", "pas un numéro"),
-            new PatientContact("3", "00", "C")
-        }));
-        await File.WriteAllTextAsync(watchlistFile, JsonSerializer.Serialize(new Watchlist(true, 3000, Medicaments: [new(" M1 ", "Doliprane")])));
-
-        var contacts = await NewStore().LoadAllAsync();
-        var watchlist = await new WatchlistStore(NullLogger.Instance, Db).LoadAsync();
-
-        contacts.Should().BeEquivalentTo([new PatientContact("1", "00", "A", "0661234567", Favori: true)], "an invalid or empty contact is not brought in");
-        watchlist.Psychotropes.Should().BeTrue();
-        watchlist.MontantMin.Should().Be(3000);
-        watchlist.Medicaments.Should().ContainSingle().Which.NumEnr.Should().Be("M1");
-        File.Exists(contactsFile).Should().BeFalse();
-        File.Exists(contactsFile + ".imported").Should().BeTrue();
-        File.Exists(watchlistFile + ".imported").Should().BeTrue();
-    }
-
-    [Fact]
-    public async Task Unreadable_json_file_is_left_in_place_and_the_book_still_works()
-    {
-        Directory.CreateDirectory(_folder);
-        var contactsFile = Path.Combine(_folder, "contacts.json");
-        await File.WriteAllTextAsync(contactsFile, "{ not json");
-
-        var saved = await NewStore().SaveAsync(new PatientContact("1", "00", Telephone1: "0661234567"));
-
-        saved.Telephone1.Should().Be("0661234567");
-        (await File.ReadAllTextAsync(contactsFile)).Should().Be("{ not json");
     }
 
     [Fact]

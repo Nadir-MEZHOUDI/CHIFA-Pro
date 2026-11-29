@@ -85,7 +85,7 @@ public class ContactStore(LocalDb db)
             c.Favori);
     }
 
-    internal static Contact ToEntity(PatientContact c) => new()
+    private static Contact ToEntity(PatientContact c) => new()
     {
         NumAssure = c.NumAssure,
         Rang = c.Rang,
