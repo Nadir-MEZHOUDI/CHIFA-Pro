@@ -1065,6 +1065,7 @@ a.card.link.contact { flex-direction: row; align-items: center; gap: .8rem; }
 .console-table tbody tr { cursor: pointer; }
 .console-table tbody tr:hover td { background: color-mix(in srgb, var(--primary-soft) 45%, transparent); }
 .console-table tr.revoked td { color: var(--muted); }
+.pager { display: flex; align-items: center; justify-content: space-between; gap: .6rem; margin-top: .8rem; flex-wrap: wrap; }
 
 @media (min-width: 900px) {
     .console-duo { grid-template-columns: 1fr 1fr; }

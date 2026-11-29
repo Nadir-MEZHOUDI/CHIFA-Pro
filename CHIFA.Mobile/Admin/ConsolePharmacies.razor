@@ -5,14 +5,14 @@
 
 <PageTitle>Pharmacies · Console SmartCHIFA</PageTitle>
 
-<div class="page-head"><h1>Pharmacies@(_rows is { } r ? $" ({Shown.Count()}/{r.Count})" : "")</h1></div>
+<div class="page-head"><h1>Pharmacies@(_rows is { } r ? $" ({Filtered.Count}/{r.Count})" : "")</h1></div>
 
-<SearchBox Placeholder="Nom de la pharmacie" Search="s => _search = s" />
+<SearchBox Placeholder="Nom de la pharmacie" Search="s => { _search = s; _page = 0; }" />
 
 <div class="chips">
     @foreach (var (key, label) in Filters)
     {
-        <button class="chip @(_filter == key ? "active" : "")" @onclick="() => _filter = key">@label</button>
+        <button class="chip @(_filter == key ? "active" : "")" @onclick="() => { _filter = key; _page = 0; }">@label@(_rows is null ? "" : $" ({Searched.Count(p => Matches(p, key))})")</button>
     }
 </div>
 
@@ -30,7 +30,7 @@
                 </tr>
             </thead>
             <tbody>
-                @foreach (var p in Shown)
+                @foreach (var p in Filtered.Skip(_page * PageSize).Take(PageSize))
                 {
                     <tr @onclick="@(() => Nav.NavigateTo($"console/pharmacies/{p.Id}"))">
                         <td>
@@ -60,37 +60,51 @@
             </tbody>
         </table>
     </div>
+    @if (PageCount > 1)
+    {
+        <div class="pager">
+            <button class="button secondary small" disabled="@(_page == 0)" @onclick="() => _page--">‹ Précédent</button>
+            <span class="muted small">@(_page * PageSize + 1)–@Math.Min((_page + 1) * PageSize, Filtered.Count) sur @Filtered.Count · page @(_page + 1)/@PageCount</span>
+            <button class="button secondary small" disabled="@(_page >= PageCount - 1)" @onclick="() => _page++">Suivant ›</button>
+        </div>
+    }
 </Remote>
 
 @code {
+    private const int PageSize = 20;
+
     private static readonly (string Key, string Label)[] Filters =
         [("all", "Toutes"), ("online", "PC en ligne"), ("phones", "Avec téléphone"), ("nophone", "Sans téléphone"), ("used", "Actives 30 j")];
 
     private static readonly (string Key, string Label)[] Columns =
         [("name", "Pharmacie"), ("pc", "PC"), ("phones", "Téléphones"), ("lastuse", "Dernière utilisation"), ("days", "Jours actifs (30 j)"), ("minutes", "Temps (30 j)"), ("license", "Licence")];
 
-    // Set by the Remote: the title counts the rows too.
+    // Set by the Remote: the title and the chips count the rows too.
     private List<PharmacyUsage>? _rows;
     private string _search = "";
     private string _filter = "all";
     private string _sort = "lastuse";
     private bool _descending = true;
+    private int _page;
 
-    private IEnumerable<PharmacyUsage> Shown
+    private IEnumerable<PharmacyUsage> Searched => _search.Length == 0
+        ? _rows ?? []
+        : (_rows ?? []).Where(p => p.Name.Contains(_search, StringComparison.OrdinalIgnoreCase));
+
+    private static bool Matches(PharmacyUsage p, string filter) => filter switch
+    {
+        "online" => p.Online,
+        "phones" => p.LinkedPhones > 0,
+        "nophone" => p.LinkedPhones == 0,
+        "used" => p.ActiveDays30 > 0,
+        _ => true
+    };
+
+    private List<PharmacyUsage> Filtered
     {
         get
         {
-            var rows = (_rows ?? []).Where(p => _filter switch
-            {
-                "online" => p.Online,
-                "phones" => p.LinkedPhones > 0,
-                "nophone" => p.LinkedPhones == 0,
-                "used" => p.ActiveDays30 > 0,
-                _ => true
-            });
-            if (_search.Length > 0)
-                rows = rows.Where(p => p.Name.Contains(_search, StringComparison.OrdinalIgnoreCase));
-
+            var rows = Searched.Where(p => Matches(p, _filter));
             Func<PharmacyUsage, object?> key = _sort switch
             {
                 "pc" => p => p.Online ? DateTime.MaxValue : p.LastSeenAt,
@@ -101,14 +115,17 @@
                 "license" => p => p.LicenseExpiresAt,
                 _ => p => p.Name
             };
-            return _descending ? rows.OrderByDescending(key) : rows.OrderBy(key);
+            return [.. _descending ? rows.OrderByDescending(key) : rows.OrderBy(key)];
         }
     }
+
+    private int PageCount => (Filtered.Count + PageSize - 1) / PageSize;
 
     private void SortBy(string key)
     {
         _descending = _sort == key ? !_descending : key != "name";
         _sort = key;
+        _page = 0;
     }
 
     private static string License(PharmacyUsage p) => p switch
