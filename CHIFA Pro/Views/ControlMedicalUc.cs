@@ -28,6 +28,8 @@ public partial class ControlMedicalUc : XtraUserControl,INavigable
             await gridView1.LoadDataAsync(ChifaService.Instance.LoadControlsMedicalAsync);
             if (gridView1.Columns[nameof(ControleMedicalDto.StatutText)] is { } statut)
                 statut.Summary.Add(DevExpress.Data.SummaryItemType.Count, nameof(ControleMedicalDto.StatutText), "{0:N0} ordonnances");
+            // Both signed states ("Signée — accordée", "Signée — rejet partiel") share the prefix.
+            gridView1.ActiveFilterString = $"Not StartsWith([{nameof(ControleMedicalDto.StatutText)}], 'Signée')";
         };
     }
 
