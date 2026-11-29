@@ -9,7 +9,6 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution 
 	ProjectSection(SolutionItems) = preProject
 		.editorconfig = .editorconfig
 		AGENTS.md = AGENTS.md
-		AUDIT_PLAN_ERRORS_PERFORMANCE_TRYCATCH.md = AUDIT_PLAN_ERRORS_PERFORMANCE_TRYCATCH.md
 		azure-pipelines-2.yml = azure-pipelines-2.yml
 		CHIFA.Pro.Velopack.yml = CHIFA.Pro.Velopack.yml
 		Directory.Build.props = Directory.Build.props
@@ -17,8 +16,6 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution 
 		publish-local.bat = publish-local.bat
 		publish.bat = publish.bat
 		README.md = README.md
-		results.txt = results.txt
-		Review_Report.md = Review_Report.md
 	EndProjectSection
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CHIFA.Tests", "CHIFA.Tests\CHIFA.Tests.csproj", "{29B6DD70-573E-4A72-837E-40007C46D6E8}"
