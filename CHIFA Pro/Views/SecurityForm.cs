@@ -15,8 +15,6 @@ public sealed partial class SecurityForm : XtraForm
         {
             [ProtectedItem.Statistics] = chkStatistics,
             [ProtectedItem.Bordereaux] = chkBordereaux,
-            [ProtectedItem.Mobile] = chkMobile,
-            [ProtectedItem.License] = chkLicense,
             [ProtectedItem.HomeFactures] = chkHomeFactures,
             [ProtectedItem.HomeMontant] = chkHomeMontant,
             [ProtectedItem.HomeMarge] = chkHomeMarge

@@ -79,15 +79,15 @@ public partial class FrmMain : XtraForm
 
     private void accLicence_Click(object sender, EventArgs e)
     {
-        if (!AccessGuard.EnsureAccess(ProtectedItem.License, this)) return;
+        if (!AccessGuard.IsAdmin) return;
         LicenseGate.ShowDialog(this);
         ChangeTitle();
     }
 
-    /// <summary>« Application mobile »: link phones, and answer them while SmartCHIFA is open.</summary>
+    /// <summary>« Application mobile »: link phones, and answer them while SmartCHIFA is open. Administrator only.</summary>
     private void accMobile_Click(object sender, EventArgs e)
     {
-        if (!AccessGuard.EnsureAccess(ProtectedItem.Mobile, this)) return;
+        if (!AccessGuard.IsAdmin) return;
         using var form = new Mobile.MobileLinkForm();
         form.ShowDialog(this);
     }
@@ -103,8 +103,8 @@ public partial class FrmMain : XtraForm
 
         accStatistics.Visible = !AccessGuard.IsHidden(ProtectedItem.Statistics);
         accBordereaux.Visible = !AccessGuard.IsHidden(ProtectedItem.Bordereaux);
-        accMobile.Visible = !AccessGuard.IsHidden(ProtectedItem.Mobile);
-        accLicence.Visible = LicenseGate.IsEnabled && !AccessGuard.IsHidden(ProtectedItem.License);
+        accMobile.Visible = admin;
+        accLicence.Visible = LicenseGate.IsEnabled && admin;
 
         CloseHiddenTabs();
     }

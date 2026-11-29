@@ -6,8 +6,6 @@ namespace CHIFA.Pro.Helpers;
 public enum ProtectedItem
 {
     Statistics,
-    Mobile,
-    License,
     Bordereaux,
     HomeFactures,
     HomeMontant,
