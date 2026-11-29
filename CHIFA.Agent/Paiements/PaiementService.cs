@@ -7,9 +7,6 @@ using CHIFA.Services.Dtos;
 
 namespace CHIFA.Agent.Paiements;
 
-/// <summary>A cancel / restore the agent refuses, with a message for the user.</summary>
-public class PaiementRejectedException(string message) : Exception(message);
-
 /// <summary>
 /// The payment follow-up of docs/PAYMENT_TRACKING_SPEC.md: CHIFA's bordereaux and factures (read only), the CNAS
 /// answers saved in smartchifa.db, and the pharmacist's cancelled factures. Used by the agent for the phones and
@@ -161,13 +158,13 @@ public class PaiementService(PaiementStore store, CnasSuiviClient cnas, ILogger 
     public async Task<SuiviDetail> SaveAnnulationAsync(AnnulationRequest request, string par, CancellationToken ct = default)
     {
         if (request.Motif?.Length > AnnulationRequest.MaxMotif)
-            throw new PaiementRejectedException($"Motif trop long ({AnnulationRequest.MaxMotif} caractères au plus).");
+            throw new RejectedException($"Motif trop long ({AnnulationRequest.MaxMotif} caractères au plus).");
         if (request.Annulee && string.IsNullOrWhiteSpace(request.Motif))
-            throw new PaiementRejectedException("Indiquez le motif de l'annulation.");
+            throw new RejectedException("Indiquez le motif de l'annulation.");
 
         var factures = await ChifaService.Instance.GetFacturesMontantsAsync([request.NumBord], ct);
         var facture = factures.FirstOrDefault(f => PaiementCalculator.Normalize(f.NumFact) == PaiementCalculator.Normalize(request.NumFact))
-            ?? throw new PaiementRejectedException("Cette facture n'appartient pas au bordereau.");
+            ?? throw new RejectedException("Cette facture n'appartient pas au bordereau.");
 
         await store.SetAnnulationAsync(facture.NumFact, request.NumBord, request.Annulee, request.Motif, par, _now());
         return (await GetDetailAsync(new PaiementQuery(request.NumBord), ct))!;

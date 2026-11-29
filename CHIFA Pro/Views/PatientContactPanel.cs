@@ -76,7 +76,7 @@ public class PatientContactPanel : GroupControl
             Display(await Store.GetAsync(new PatientKey(numAssure, rang)));
             Enabled = true;
         }
-        catch (ContactRejectedException ex)
+        catch (RejectedException ex)
         {
             ShowStatus(ex.Message, error: true);
         }
@@ -132,7 +132,7 @@ public class PatientContactPanel : GroupControl
                 Display(saved);
             ShowStatus($"Enregistré à {DateTime.Now:HH:mm}.");
         }
-        catch (ContactRejectedException ex)
+        catch (RejectedException ex)
         {
             ShowStatus(ex.Message, error: true);
         }

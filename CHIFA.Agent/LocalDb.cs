@@ -1,4 +1,5 @@
 using System.Collections.Concurrent;
+using System.Text.Json;
 using CHIFA.Agent.Data;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
@@ -36,6 +37,34 @@ public class LocalDb(ILogger logger, string? path = null)
         }
 
         return new AgentDbContext(AgentDbContext.Options(ConnectionString));
+    }
+
+    /// <summary>A <see cref="Setting"/> holding JSON; null when absent or unreadable.</summary>
+    public async Task<T?> LoadSettingAsync<T>(string key) where T : class
+    {
+        await using var context = await CreateDbContextAsync();
+        if (await context.Settings.FindAsync(key) is not { } setting)
+            return null;
+        try
+        {
+            return JsonSerializer.Deserialize<T>(setting.Value);
+        }
+        catch (JsonException ex)
+        {
+            logger.LogWarning(ex, "Unreadable {Key} in {Path}, starting over", key, Path);
+            return null;
+        }
+    }
+
+    public async Task SaveSettingAsync<T>(string key, T value)
+    {
+        var json = JsonSerializer.Serialize(value);
+        await using var context = await CreateDbContextAsync();
+        if (await context.Settings.FindAsync(key) is { } setting)
+            setting.Value = json;
+        else
+            context.Settings.Add(new Setting { Key = key, Value = json });
+        await context.SaveChangesAsync();
     }
 
     private async Task PrepareAsync()

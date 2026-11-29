@@ -89,8 +89,8 @@ public sealed class ContactStoreTests : IDisposable
 
         var save = () => store.SaveAsync(new PatientContact("1", "00", Telephone1: phone1, Telephone2: phone2));
 
-        (await save.Should().ThrowAsync<ContactRejectedException>()).Which.Message.Should().Contain("invalide");
-        File.Exists(store.Db.Path).Should().BeFalse();
+        (await save.Should().ThrowAsync<RejectedException>()).Which.Message.Should().Contain("invalide");
+        File.Exists(Db.Path).Should().BeFalse();
     }
 
     [Fact]
@@ -98,7 +98,7 @@ public sealed class ContactStoreTests : IDisposable
     {
         var save = () => NewStore().SaveAsync(new PatientContact("1", "00", Note: new string('x', PatientContact.MaxNoteLength + 1)));
 
-        await save.Should().ThrowAsync<ContactRejectedException>();
+        await save.Should().ThrowAsync<RejectedException>();
     }
 
     [Fact]
@@ -116,9 +116,9 @@ public sealed class ContactStoreTests : IDisposable
     [Fact]
     public async Task Watch_rules_are_saved_normalised_and_read_back()
     {
-        await new WatchlistStore(NullLogger.Instance, Db).SaveAsync(new Watchlist(BoitesMin: 0, Patients: [new(" 123 ", "01", " A "), new("123", "01", "dup")]));
+        await new WatchlistStore(Db).SaveAsync(new Watchlist(BoitesMin: 0, Patients: [new(" 123 ", "01", " A "), new("123", "01", "dup")]));
 
-        var read = await new WatchlistStore(NullLogger.Instance, Db).LoadAsync();
+        var read = await new WatchlistStore(Db).LoadAsync();
 
         read.BoitesMin.Should().BeNull();
         read.Patients.Should().ContainSingle().Which.Should().Be(new WatchedPatient("123", "01", "A"));

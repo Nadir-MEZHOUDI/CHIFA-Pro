@@ -1,3 +1,4 @@
+using CHIFA.Agent;
 using CHIFA.Agent.Paiements;
 using CHIFA.Contract;
 using DevExpress.XtraEditors.Controls;
@@ -192,7 +193,7 @@ public sealed class PaiementForm : XtraForm
         {
             Show(await _service.SaveAnnulationAsync(new AnnulationRequest(ligne.Facture, _numBord, annuler, motif), DesktopPaiements.Par));
         }
-        catch (PaiementRejectedException ex)
+        catch (RejectedException ex)
         {
             XtraMessageBox.Show(this, ex.Message, Text, MessageBoxButtons.OK, MessageBoxIcon.Information);
         }

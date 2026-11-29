@@ -1,4 +1,3 @@
-using System.Text.Json;
 using CHIFA.Agent.Data;
 using CHIFA.Contract;
 
@@ -8,38 +7,16 @@ namespace CHIFA.Agent;
 /// The watch rules, one JSON <see cref="Setting"/> in <see cref="LocalDb"/>: the rules change shape with the phone
 /// app, and a JSON value follows without a migration.
 /// </summary>
-public class WatchlistStore(ILogger logger, LocalDb db)
+public class WatchlistStore(LocalDb db)
 {
     private const string SettingKey = "watchlist";
 
-    public LocalDb Db { get; } = db;
-
-    public async Task<Watchlist> LoadAsync()
-    {
-        await using var context = await Db.CreateDbContextAsync();
-        if (await context.Settings.FindAsync(SettingKey) is not { } setting)
-            return new Watchlist();
-        try
-        {
-            return JsonSerializer.Deserialize<Watchlist>(setting.Value) ?? new Watchlist();
-        }
-        catch (JsonException ex)
-        {
-            logger.LogWarning(ex, "Unreadable watch rules in {Path}, none applied", Db.Path);
-            return new Watchlist();
-        }
-    }
+    public async Task<Watchlist> LoadAsync() => await db.LoadSettingAsync<Watchlist>(SettingKey) ?? new Watchlist();
 
     public async Task<Watchlist> SaveAsync(Watchlist watchlist)
     {
         var clean = Normalize(watchlist);
-        var json = JsonSerializer.Serialize(clean);
-        await using var context = await Db.CreateDbContextAsync();
-        if (await context.Settings.FindAsync(SettingKey) is { } setting)
-            setting.Value = json;
-        else
-            context.Settings.Add(new Setting { Key = SettingKey, Value = json });
-        await context.SaveChangesAsync();
+        await db.SaveSettingAsync(SettingKey, clean);
         return clean;
     }
 

@@ -12,7 +12,7 @@ public class AgentOptions
     /// <c>Agent</c> section, so the Windows service uses the same key as the desktop app.
     /// </summary>
     public static string SharedSettingsPath =>
-        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData), "SmartCHIFA", "mobile.json");
+        Path.Combine(SharedFile.Folder, "mobile.json");
 
     /// <summary>Base address of the gateway, e.g. <c>https://chifa.example.com</c>.</summary>
     [Required, Url]

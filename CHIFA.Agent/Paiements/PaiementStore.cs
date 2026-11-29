@@ -146,21 +146,6 @@ public class PaiementStore(LocalDb db)
         await ctx.JournalFetchLogs.Where(l => l.FetchedAt < entry.FetchedAt - LogRetention).ExecuteDeleteAsync();
     }
 
-    /// <summary>The cancelled factures of a bordereau, by normalised number.</summary>
-    public async Task<HashSet<string>> GetAnnuleesAsync(string numBord)
-    {
-        await using var ctx = await db.CreateDbContextAsync();
-        var nums = await ctx.AnnulationsFactures.AsNoTracking()
-            .Where(a => a.NumBord == numBord && a.Annulee).Select(a => a.NumFact).ToListAsync();
-        return nums.Select(PaiementCalculator.Normalize).ToHashSet();
-    }
-
-    public async Task<AnnulationFacture?> GetAnnulationAsync(string numFact)
-    {
-        await using var ctx = await db.CreateDbContextAsync();
-        return await ctx.AnnulationsFactures.AsNoTracking().FirstOrDefaultAsync(a => a.NumFact == numFact);
-    }
-
     /// <summary>Cancels or restores a facture and keeps the change in the history.</summary>
     public async Task<AnnulationFacture> SetAnnulationAsync(string numFact, string numBord, bool annulee, string? motif, string par, DateTime now)
     {
@@ -187,13 +172,6 @@ public class PaiementStore(LocalDb db)
         await ctx.SaveChangesAsync();
         await tx.CommitAsync();
         return row;
-    }
-
-    public async Task<List<AnnulationHistorique>> GetHistoriqueAsync(string numFact)
-    {
-        await using var ctx = await db.CreateDbContextAsync();
-        return await ctx.AnnulationsHistorique.AsNoTracking()
-            .Where(a => a.NumFact == numFact.Trim()).OrderBy(a => a.Id).ToListAsync();
     }
 
     /// <summary>The saved journal, as <see cref="PaiementCalculator.Reconcile"/> wants it; null when none was read.</summary>

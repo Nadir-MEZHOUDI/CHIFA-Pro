@@ -4,20 +4,15 @@ using Microsoft.EntityFrameworkCore;
 
 namespace CHIFA.Agent;
 
-/// <summary>A contact the agent refuses to save; the message is in French and safe to show on the phone.</summary>
-public class ContactRejectedException(string message) : Exception(message);
-
 /// <summary>
 /// The pharmacist's patient phone book, in <see cref="LocalDb"/> on the pharmacy's main computer, shared by the
 /// Windows service and SmartCHIFA, never written to the CHIFA database.
 /// </summary>
 public class ContactStore(LocalDb db)
 {
-    public LocalDb Db { get; } = db;
-
     public async Task<List<PatientContact>> LoadAllAsync()
     {
-        await using var context = await Db.CreateDbContextAsync();
+        await using var context = await db.CreateDbContextAsync();
         var all = await context.Contacts.AsNoTracking().ToListAsync();
         return all.Select(ToContract)
             .OrderBy(c => c.Nom, StringComparer.OrdinalIgnoreCase).ThenBy(c => c.NumAssure).ThenBy(c => c.Rang)
@@ -29,7 +24,7 @@ public class ContactStore(LocalDb db)
     {
         var numAssure = key.NumAssure.Trim();
         var rang = key.Rang.Trim();
-        await using var context = await Db.CreateDbContextAsync();
+        await using var context = await db.CreateDbContextAsync();
         var row = await context.Contacts.AsNoTracking().FirstOrDefaultAsync(c => c.NumAssure == numAssure && c.Rang == rang);
         return row is null ? new PatientContact(numAssure, rang) : ToContract(row);
     }
@@ -38,10 +33,10 @@ public class ContactStore(LocalDb db)
     public async Task<PatientContact> SaveAsync(PatientContact contact)
     {
         if (contact.Problem() is { } problem)
-            throw new ContactRejectedException(problem);
+            throw new RejectedException(problem);
 
         var clean = Normalize(contact);
-        await using var context = await Db.CreateDbContextAsync();
+        await using var context = await db.CreateDbContextAsync();
         // Takes the write lock first, so the count and the save see the same book in both processes.
         await using var transaction = await context.Database.BeginTransactionAsync();
         var row = await context.Contacts.FindAsync(clean.NumAssure, clean.Rang);
@@ -54,7 +49,7 @@ public class ContactStore(LocalDb db)
         else if (row is null)
         {
             if (await context.Contacts.CountAsync() >= PatientContact.MaxContacts)
-                throw new ContactRejectedException($"Carnet plein : au plus {PatientContact.MaxContacts} patients.");
+                throw new RejectedException($"Carnet plein : au plus {PatientContact.MaxContacts} patients.");
             context.Contacts.Add(ToEntity(clean));
         }
         else

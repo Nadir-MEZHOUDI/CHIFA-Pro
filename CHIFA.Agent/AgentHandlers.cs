@@ -10,6 +10,9 @@ using Npgsql;
 
 namespace CHIFA.Agent;
 
+/// <summary>A request the agent refuses; the message is in French and safe to show on the phone or the desktop.</summary>
+public class RejectedException(string message) : Exception(message);
+
 /// <summary>
 /// Answers the gateway with the same services CHIFA.Pro uses. Only the methods registered here can be called.
 /// </summary>
@@ -26,9 +29,9 @@ public class AgentHandlers
     {
         this.logger = logger;
         var db = new LocalDb(logger);
-        _watchlist = new WatchlistStore(logger, db);
+        _watchlist = new WatchlistStore(db);
         Paiements = PaiementService.Create(logger, db);
-        _alerts = new AlertTracker(logger, _watchlist, Paiements);
+        _alerts = new AlertTracker(logger, db, _watchlist, Paiements);
         _contacts = new ContactStore(db);
     }
 
@@ -96,18 +99,7 @@ public class AgentHandlers
         connection.On(AgentMethods.GetWatchlist, () => RunAsync(AgentMethods.GetWatchlist, _watchlist.LoadAsync));
 
         connection.On<Watchlist, Watchlist>(AgentMethods.SaveWatchlist, w =>
-            RunAsync(AgentMethods.SaveWatchlist, async () =>
-            {
-                try
-                {
-                    return await _watchlist.SaveAsync(w);
-                }
-                catch (Exception ex) when (ex is SqliteException or IOException or UnauthorizedAccessException)
-                {
-                    logger.LogError(ex, "Could not save the watch rules in {Path}", _watchlist.Db.Path);
-                    throw new HubException("Impossible d'enregistrer la surveillance sur l'ordinateur de la pharmacie.");
-                }
-            }));
+            RunAsync(AgentMethods.SaveWatchlist, () => _watchlist.SaveAsync(w)));
 
         connection.On<PatientKey, PatientContact>(AgentMethods.GetContact, key =>
             RunAsync(AgentMethods.GetContact, () => _contacts.GetAsync(key)));
@@ -124,18 +116,7 @@ public class AgentHandlers
             RunAsync(AgentMethods.SaveAnnulation, () => Paiements.SaveAnnulationAsync(r, string.IsNullOrWhiteSpace(r.Par) ? "Téléphone" : r.Par.Trim())));
 
         connection.On<PatientContact, PatientContact>(AgentMethods.SaveContact, c =>
-            RunAsync(AgentMethods.SaveContact, async () =>
-            {
-                try
-                {
-                    return await _contacts.SaveAsync(c);
-                }
-                catch (Exception ex) when (ex is SqliteException or IOException or UnauthorizedAccessException)
-                {
-                    logger.LogError(ex, "Could not save the contact in {Path}", _contacts.Db.Path);
-                    throw new HubException("Impossible d'enregistrer le contact sur l'ordinateur de la pharmacie.");
-                }
-            }));
+            RunAsync(AgentMethods.SaveContact, () => _contacts.SaveAsync(c)));
     }
 
     private static async Task<AgentInfo> GetInfoAsync()
@@ -145,8 +126,6 @@ public class AgentHandlers
     }
 
     public static Period ToPeriod(PeriodQuery query) => ToPeriod(query.From, query.To);
-
-    public static Period ToPeriod(PageQuery query) => ToPeriod(query.From, query.To);
 
     private static Period ToPeriod(DateTime? from, DateTime? to)
     {
@@ -172,11 +151,7 @@ public class AgentHandlers
         {
             throw;
         }
-        catch (ContactRejectedException ex)
-        {
-            throw new HubException(ex.Message);
-        }
-        catch (PaiementRejectedException ex)
+        catch (RejectedException ex)
         {
             throw new HubException(ex.Message);
         }

@@ -72,15 +72,16 @@ public sealed class PaiementStoreTests : IDisposable
     {
         var store = NewStore();
         await store.SetAnnulationAsync(" 0060175126 ", "023926", true, " Doublon ", "Poste PHARMA-01", Now);
-        (await store.GetAnnuleesAsync("023926")).Should().BeEquivalentTo("60175126");
+        (await store.GetAnnulationsAsync("023926")).Select(a => a.NumFact).Should().Equal("0060175126");
 
         await store.SetAnnulationAsync("0060175126", "023926", false, null, "Téléphone", Now.AddHours(1));
 
-        (await store.GetAnnuleesAsync("023926")).Should().BeEmpty();
-        var current = await store.GetAnnulationAsync("0060175126");
-        current!.Annulee.Should().BeFalse();
+        (await store.GetAnnulationsAsync("023926")).Should().BeEmpty();
+        await using var ctx = await store.Db.CreateDbContextAsync();
+        var current = ctx.AnnulationsFactures.Single();
+        current.Annulee.Should().BeFalse();
         current.Par.Should().Be("Téléphone");
-        var history = await store.GetHistoriqueAsync("0060175126");
+        var history = ctx.AnnulationsHistorique.OrderBy(h => h.Id).ToList();
         history.Select(h => (h.Annulee, h.Motif, h.Par)).Should().Equal((true, "Doublon", "Poste PHARMA-01"), (false, (string?)null, "Téléphone"));
     }
 

@@ -1,5 +1,4 @@
 using System.Globalization;
-using System.Text.Json;
 using CHIFA.Agent.Paiements;
 using CHIFA.Contract;
 using CHIFA.Services.DataServices;
@@ -10,10 +9,10 @@ namespace CHIFA.Agent;
 /// <summary>
 /// Finds what is new since the gateway last asked: bordereaux paid by the CNAS (with their rejected amount),
 /// once a day the chronic patients to remind, and the new factures that match the watch rules. What was
-/// already reported is kept in a file shared by the Windows service and SmartCHIFA, so a restart or a
+/// already reported is kept in smartchifa.db, shared by the Windows service and SmartCHIFA, so a restart or a
 /// switch between them never repeats an alert.
 /// </summary>
-public class AlertTracker(ILogger logger, WatchlistStore watchlist, PaiementService? paiements = null)
+public class AlertTracker(ILogger logger, LocalDb db, WatchlistStore watchlist, PaiementService? paiements = null)
 {
     /// <summary>Above this, the paid bordereaux are reported as one summary.</summary>
     public const int MaxDetailedPayments = 4;
@@ -32,19 +31,17 @@ public class AlertTracker(ILogger logger, WatchlistStore watchlist, PaiementServ
 
     private static readonly CultureInfo French = CultureInfo.GetCultureInfo("fr-FR");
     private readonly SemaphoreSlim _lock = new(1, 1);
-    private AlertState? _state;
-
-    public static string StatePath =>
-        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData), "SmartCHIFA", "alerts.json");
+    private const string StateKey = "alerts";
 
     public async Task<List<AgentAlert>> GetNewAlertsAsync()
     {
         await _lock.WaitAsync();
         try
         {
-            // The helpers below mark things as reported as they go: work on a copy, kept only once every
-            // query has succeeded, so a failure halfway does not swallow the alerts of the next poll.
-            var state = (_state ??= await LoadAsync()).Clone();
+            // The helpers below mark things as reported as they go: the state is saved only once every query has
+            // succeeded, so a failure halfway does not swallow the alerts of the next poll. Read on every poll: the
+            // service and SmartCHIFA take turns answering the phones.
+            var state = await db.LoadSettingAsync<AlertState>(StateKey) ?? new AlertState();
             var rejets = await ScopeService.Instance.GetRejetsAsync(new Period { From = DateTime.Today.AddMonths(-6) });
             var suivi = await SuiviAsync();
             if (suivi is not null)
@@ -67,8 +64,7 @@ public class AlertTracker(ILogger logger, WatchlistStore watchlist, PaiementServ
             if (fresh.Count > 0 && !rules.IsEmpty)
                 alerts.AddRange(ComputeWatch(rules, await ScopeService.Instance.GetWatchedFacturesAsync(fresh)));
 
-            _state = state;
-            await SaveAsync(state);
+            await db.SaveSettingAsync(StateKey, state);
             return alerts;
         }
         finally
@@ -343,44 +339,6 @@ public class AlertTracker(ILogger logger, WatchlistStore watchlist, PaiementServ
     }
 
     private static string Money(decimal value) => $"{value.ToString("N0", French)} DA";
-
-    private async Task<AlertState> LoadAsync()
-    {
-        try
-        {
-            await using var stream = File.OpenRead(StatePath);
-            return await JsonSerializer.DeserializeAsync<AlertState>(stream) ?? new AlertState();
-        }
-        catch (FileNotFoundException)
-        {
-            return new AlertState();
-        }
-        catch (DirectoryNotFoundException)
-        {
-            return new AlertState();
-        }
-        catch (JsonException ex)
-        {
-            logger.LogWarning(ex, "Unreadable {Path}, starting over", StatePath);
-            return new AlertState();
-        }
-    }
-
-    /// <summary>Best effort: the state stays in memory, the file only matters across restarts.</summary>
-    private async Task SaveAsync(AlertState state)
-    {
-        try
-        {
-            Directory.CreateDirectory(Path.GetDirectoryName(StatePath)!);
-            var temp = StatePath + ".tmp";
-            await File.WriteAllTextAsync(temp, JsonSerializer.Serialize(state));
-            File.Move(temp, StatePath, overwrite: true);
-        }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
-        {
-            logger.LogWarning(ex, "Could not save {Path}", StatePath);
-        }
-    }
 }
 
 public class AlertState
@@ -403,7 +361,4 @@ public class AlertState
 
     /// <summary>Factures already looked at, with their date, within <see cref="AlertTracker.FactureOverlap"/>.</summary>
     public Dictionary<string, DateTime> SeenFactures { get; set; } = [];
-
-    // Through JSON, like the saved file: a property added later is copied without touching this.
-    public AlertState Clone() => JsonSerializer.Deserialize<AlertState>(JsonSerializer.Serialize(this))!;
 }

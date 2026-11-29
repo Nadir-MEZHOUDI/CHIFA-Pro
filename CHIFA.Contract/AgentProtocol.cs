@@ -58,6 +58,7 @@ public record PeriodQuery(DateTime? From, DateTime? To);
 
 /// <param name="Text">Search text, for the lists that have one (patients, medicines).</param>
 public record PageQuery(DateTime? From, DateTime? To, int Skip = 0, int Take = PageQuery.DefaultTake, string? Text = null)
+    : PeriodQuery(From, To)
 {
     public const int DefaultTake = 50;
     public const int MaxTake = 200;
