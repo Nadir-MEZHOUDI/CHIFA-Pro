@@ -28,7 +28,10 @@ public class ScopeServiceTests : IDisposable
         using var w = StartWatch();
         var psychotropes = (await _svc.GetPsychotropesAsync()).ToList();
 
-        psychotropes.Should().NotBeNull();
+        psychotropes.Should().NotBeEmpty();
+        psychotropes.Should().OnlyContain(p => p.CodeEnr != null && p.Rang != null);
+        psychotropes.Should().Contain(p => p.CodeDci != null);
+        _output.WriteLine($"{psychotropes.Count} lignes, médecin {psychotropes.Count(p => !string.IsNullOrWhiteSpace(p.Medecin))}, spécialité {psychotropes.Count(p => !string.IsNullOrWhiteSpace(p.SpecialiteMedecin))}, tableau [{string.Join("|", psychotropes.Select(p => p.Tableau ?? "null").Distinct())}]");
     }
 
     [Fact]

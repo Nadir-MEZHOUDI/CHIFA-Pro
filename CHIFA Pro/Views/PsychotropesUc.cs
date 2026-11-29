@@ -69,8 +69,12 @@ public partial class PsychotropesUc : XtraUserControl, INavigable
             gridPsychotropes.DataSource = data;
             viewPsychotropes.FitColumns();
 
-            ConfigureColumns();
+            // Before the best fit, so the footer totals get room too.
             ConfigureSummary();
+            ConfigureColumns();
+            // Many CHIFA installations fill neither the prescriber nor the tableau: an always-empty column only takes room.
+            HideIfEmpty("Medecin", data.Select(p => p.Medecin));
+            HideIfEmpty("Tableau", data.Select(p => p.Tableau));
         }
         catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
         {
@@ -122,6 +126,12 @@ public partial class PsychotropesUc : XtraUserControl, INavigable
             col.Caption = caption;
             col.VisibleIndex = visibleIndex;
         }
+    }
+
+    private void HideIfEmpty(string fieldName, IEnumerable<string?> values)
+    {
+        if (viewPsychotropes.Columns[fieldName] is { } col)
+            col.Visible = !values.All(string.IsNullOrWhiteSpace);
     }
 
     private void ConfigureSummary()
