@@ -7,6 +7,7 @@ using System.Runtime.CompilerServices;
 using DevExpress.XtraBars;
 using DevExpress.XtraBars.Alerter;
 using DevExpress.XtraGrid.Views.Grid;
+using DevExpress.XtraGrid.Views.Grid.ViewInfo;
 
 using Npgsql;
 
@@ -183,14 +184,33 @@ public static class XtraHelper
         };
     }
 
-    private const int ManyColumns = 12;
+    /// <summary>Width the columns need at their best fit, kept per grid to decide again when it is resized.</summary>
+    private static readonly ConditionalWeakTable<GridView, StrongBox<int>> BestFitWidths = new();
 
-    /// <summary>Widens each column to its content; a grid with many columns then scrolls instead of squeezing them all onto the screen.</summary>
+    /// <summary>
+    /// Widens each column to its content. When they all fit, they stretch to fill the grid;
+    /// when they don't, the grid scrolls instead of squeezing them.
+    /// </summary>
     public static void FitColumns(this GridView view)
     {
-        if (view.VisibleColumns.Count >= ManyColumns)
-            view.OptionsView.ColumnAutoWidth = false;
+        view.OptionsView.ColumnAutoWidth = false;
         view.BestFitColumns();
+
+        if (!BestFitWidths.TryGetValue(view, out var needed))
+        {
+            needed = new StrongBox<int>();
+            BestFitWidths.Add(view, needed);
+            if (view.GridControl is { } grid)
+                grid.SizeChanged += (_, _) => view.OptionsView.ColumnAutoWidth = needed.Value <= AvailableWidth(view);
+        }
+        needed.Value = view.VisibleColumns.Sum(c => c.Width);
+        view.OptionsView.ColumnAutoWidth = needed.Value <= AvailableWidth(view);
+    }
+
+    private static int AvailableWidth(GridView view)
+    {
+        var columnPanel = (view.GetViewInfo() as GridViewInfo)?.ViewRects.ColumnPanel.Width ?? 0;
+        return columnPanel > 0 ? columnPanel : view.GridControl?.ClientSize.Width ?? 0;
     }
 
     public static void SetOptions(this GridView? grid)
