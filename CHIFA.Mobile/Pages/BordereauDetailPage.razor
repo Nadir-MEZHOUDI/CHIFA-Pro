@@ -48,10 +48,10 @@ else
             <div><dt>FAE</dt><dd>@Fmt.Money(fae)</dd></div>
             <div><dt>Part assurés</dt><dd>@Fmt.Money(b.MontAss)</dd></div>
             <div><dt>Factures</dt><dd>@Fmt.Date(b.FirstFacture) → @Fmt.Date(b.LastFacture)</dd></div>
-            <div><dt>Ouvert le</dt><dd>@Fmt.Date(Real(b.DateOuverture))</dd></div>
+            <div><dt>Ouvert le</dt><dd>@Fmt.Date(Real(b.DateOuverture) ?? b.FirstFacture)</dd></div>
             @if (!b.EstOuvert)
             {
-                <div><dt>Clôturé le</dt><dd>@Fmt.Date(Real(b.DateCloture))</dd></div>
+                <div><dt>Clôturé le</dt><dd>@Fmt.Date(Real(b.DateCloture) ?? b.LastFacture)</dd></div>
             }
             <div><dt>Déposé le</dt><dd>@Fmt.Date(b.Depot)</dd></div>
         </dl>
@@ -73,6 +73,6 @@ else
 
     protected override Task<BordereauDetail?> FetchAsync() => Api.BordereauAsync(NumBord);
 
-    /// <summary>CHIFA writes 01/01/1900 for a date it never set.</summary>
+    /// <summary>CHIFA writes 01/01/1900 for a date it never set (always, for opening and closing).</summary>
     private static DateTime? Real(DateTime? date) => date is { Year: > 2000 } d ? d : null;
 }
