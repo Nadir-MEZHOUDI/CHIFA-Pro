@@ -144,14 +144,25 @@ internal static partial class Program
     }
 
     /// <summary>
-    /// WXI by default; the skin and palette picked in Paramètres or the title bar are kept for the next start.
+    /// DevExpress Style by default; the skin and palette picked in Paramètres or the title bar are kept for the next start.
     /// No form may hold a DefaultLookAndFeel component: it replaces UserLookAndFeel.Default with a fresh "Basic" one.
     /// </summary>
     private static void SetLookAndFeel()
     {
         WindowsFormsSettings.DefaultFont = new Font("Segoe UI", 10F);
         var settings = Helpers.Settings.AppSettings.Default;
-        var skin = string.IsNullOrWhiteSpace(settings.Skin) ? SkinStyle.WXI.ToString() : settings.Skin;
+        if (!settings.SkinMigrated)
+        {
+            if (settings.Skin == "WXI")
+            {
+                settings.Skin = Helpers.Settings.AppSettings.DefaultSkin;
+                settings.SkinPalette = "";
+            }
+            settings.SkinMigrated = true;
+            settings.Save();
+        }
+
+        var skin = string.IsNullOrWhiteSpace(settings.Skin) ? Helpers.Settings.AppSettings.DefaultSkin : settings.Skin;
         try
         {
             if (settings.SkinPalette.Length > 0)
@@ -162,7 +173,7 @@ internal static partial class Program
         catch (Exception ex)
         {
             ex.Log();
-            UserLookAndFeel.Default.SetSkinStyle(SkinStyle.WXI);
+            UserLookAndFeel.Default.SetSkinStyle(SkinStyle.DevExpress);
         }
 
         UserLookAndFeel.Default.StyleChanged += (_, _) =>

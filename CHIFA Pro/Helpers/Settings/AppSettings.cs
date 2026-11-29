@@ -30,8 +30,12 @@ public class AppSettings : SettingsToRegistry<AppSettings>
 
     #endregion
 
-    public string Skin { get; set; } = "WXI";
+    // The skin name, not SkinStyle.DevExpress.ToString() ("DevExpress").
+    public const string DefaultSkin = "DevExpress Style";
+    public string Skin { get; set; } = DefaultSkin;
     public string SkinPalette { get; set; } = "";
+    // Set once WXI (the default before DevExpress Style) has been replaced, so a WXI picked afterwards is kept.
+    public bool SkinMigrated { get; set; }
 
     #region CHIFA_PASS
 
