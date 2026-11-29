@@ -29,6 +29,9 @@ public partial class FrmMain : XtraForm
         // The WinForms status bar is not skinned: with a dark palette its text turns light on its light background.
         statusStrip1.BackColor = Color.FromArgb(243, 243, 243);
         statusStrip1.ForeColor = Color.Black;
+
+        foreach (var item in new ToolStripItem[] { toolStripStatusLabel7, txtIP, toolStripStatusLabel2, txtDatabase })
+            item.Visible = false;
     }
 
     /// <summary>
@@ -376,8 +379,6 @@ public partial class FrmMain : XtraForm
         try
         {
             txtServer.Text = ChifaDb.Server;
-            txtDatabase.Text = @"CHIFA_OFFICINE";
-            txtIP.Text = XtraHelper.GetThis_PC_IP_Address();
 
             var officine = await ChifaService.Instance.GetFirstOfficineAsync();
             txtCodePs.Text = officine?.CodePs ?? "";
