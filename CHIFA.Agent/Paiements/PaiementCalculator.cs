@@ -1,17 +1,19 @@
 using CHIFA.Contract;
-using CHIFA.Services.Dtos;
 
 namespace CHIFA.Agent.Paiements;
 
 /// <param name="MontFae">CHIFA's <c>facture.mont_maj_fae</c>, the 5 DA FAE.</param>
-public record FactureDue(string NumFact, decimal MontOff, decimal MontMaj, decimal MontFae)
+/// <param name="MontAss">The insured's part: not owed by the caisse, shown beside it.</param>
+public record FactureDue(string NumFact, decimal MontOff, decimal MontMaj, decimal MontFae, decimal MontAss = 0m)
 {
     public decimal MontantDu => MontOff + MontMaj + MontFae;
 }
 
 /// <param name="MontantPaye">Null when there is nothing to compare with (journal missing or not issued).</param>
-public record FactureStatut(string NumFact, decimal MontantDu, decimal? MontantPaye, StatutFacture Statut)
+public record FactureStatut(FactureDue Due, decimal? MontantPaye, StatutFacture Statut)
 {
+    public string NumFact => Due.NumFact;
+    public decimal MontantDu => Due.MontantDu;
     public decimal? Difference => MontantPaye is { } paye ? MontantDu - paye : null;
 }
 
@@ -24,6 +26,11 @@ public record Reconciliation(
     private IEnumerable<FactureStatut> Comptees => Factures.Where(f => f.Statut != StatutFacture.Annulee);
 
     public decimal MontantDu => Comptees.Sum(f => f.MontantDu);
+
+    /// <summary>What <see cref="MontantDu"/> is made of, over the same factures.</summary>
+    public MontantsDus Montants => new(
+        Comptees.Sum(f => f.Due.MontOff), Comptees.Sum(f => f.Due.MontMaj), Comptees.Sum(f => f.Due.MontFae), Comptees.Sum(f => f.Due.MontAss));
+
     public int NbRejetees => Factures.Count(f => f.Statut == StatutFacture.Rejetee);
     public int NbPartielles => Factures.Count(f => f.Statut == StatutFacture.PayeePartiellement);
 
@@ -47,7 +54,11 @@ public static class PaiementCalculator
     /// <summary>The CNAS pays the 5 DA FAE for every facture it pays something on.</summary>
     public const decimal Fae = 5m;
 
-    public static decimal Tolerance => RejetDto.ToleranceArrondi;
+    /// <summary>Differences below this amount (DA) are rounding, not rejections.</summary>
+    public const decimal Tolerance = 1m;
+
+    /// <summary>CHIFA writes 01/01/1900 instead of leaving a date empty: anything before 2000 is "no date".</summary>
+    public static DateTime? DateValide(DateTime? date) => date?.Year >= 2000 ? date : null;
 
     /// <summary>Facture numbers compared without spaces or leading zeros: <c>023926</c> = <c>23926</c>.</summary>
     public static string Normalize(string? num)
@@ -62,7 +73,7 @@ public static class PaiementCalculator
         return paye > 0 ? paye + Fae : paye;
     }
 
-    public static EtapeBordereau Etape(bool ouvert, DateTime? cloture, DateTime? depot, decimal montVir,
+    public static EtapeBordereau Etape(bool ouvert, DateTime? depot, decimal montVir,
         CnasEtatBord? etat, CnasJournal? journal)
     {
         if (ouvert)
@@ -73,7 +84,7 @@ public static class PaiementCalculator
             return EtapeBordereau.EnPaiement;
         if (etat?.DateChargement is not null || etat?.DateReception is not null || journal is not null)
             return EtapeBordereau.RecuCnas;
-        if (RejetDto.DateReelle(null, depot) is not null)
+        if (DateValide(depot) is not null)
             return EtapeBordereau.Depose;
         return EtapeBordereau.Cloture;
     }
@@ -107,7 +118,7 @@ public static class PaiementCalculator
                 _ => StatutFacture.Payee
             };
 
-            statuts.Add(new FactureStatut(f.NumFact, f.MontantDu, detail ? paye ?? 0m : null, statut));
+            statuts.Add(new FactureStatut(f, detail ? paye ?? 0m : null, statut));
         }
 
         var autres = lignes.Where(kv => !vues.Contains(kv.Key)).SelectMany(kv => kv.Value).ToList();

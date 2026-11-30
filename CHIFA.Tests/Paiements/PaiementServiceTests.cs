@@ -95,7 +95,7 @@ public class PaiementServiceTests
     public void Solde_splits_what_is_awaited_from_what_was_rejected()
     {
         SuiviBordereau S(EtapeBordereau etape, decimal du, decimal rejete, bool suivi = true) =>
-            new("1", "CNAS", suivi, etape, null, null, null, null, null, 1, du, 0m, 0, 0, rejete, 0m, true, null);
+            new("1", "CNAS", suivi, etape, null, null, null, null, null, 1, du, 0m, 0, 0, rejete, 0m, true, null, MontantsDus.Zero, null, null);
 
         var solde = PaiementService.Solde(
         [

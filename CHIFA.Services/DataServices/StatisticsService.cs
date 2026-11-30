@@ -182,8 +182,7 @@ public class StatisticsService
             {
                 Label = $"Bordereau N° {b.Num}", Short = b.Num, Date = b.DateFin,
                 Detail = $"{b.Center} · {D(b.DateDebut, "dd/MM")} → {D(b.DateFin, "dd/MM/yyyy")}",
-                Factures = b.Factures, Montant = b.MontantFact ?? 0, Caisse = b.MontantOff ?? 0, Maj = b.MontantMaj ?? 0, Marge = b.Marge ?? 0,
-                Virement = b.Virement, Ecart = b.Ecart, PaiementSuivi = BordereauDto.EstPaiementSuivi(b.Center)
+                Factures = b.Factures, Montant = b.MontantFact ?? 0, Caisse = b.MontantOff ?? 0, Maj = b.MontantMaj ?? 0, Marge = b.Marge ?? 0
             }).OrderBy(r => r.Date),
             "produits" => (await ProductsAsync(period: period).ConfigureAwait(false)).Select(p => new StatRowDto
             {
@@ -208,9 +207,7 @@ public class StatisticsService
             Montant = all.Sum(r => r.Montant),
             Caisse = all.Sum(r => r.Caisse),
             Maj = all.Sum(r => r.Maj),
-            Marge = all.Sum(r => r.Marge),
-            Virement = kind == "bordereaux" ? all.Sum(r => r.Virement ?? 0) : null,
-            Ecart = kind == "bordereaux" ? all.Sum(r => r.Ecart ?? 0) : null
+            Marge = all.Sum(r => r.Marge)
         };
 
         if (MaxRows.TryGetValue(kind, out var max) && all.Count > max)
@@ -245,8 +242,7 @@ public class StatisticsService
                     DateDebut = t.FirstFacture,
                     DateFin = t.LastFacture,
                     Center = x.Center!.Nom,
-                    Num = x.NumBord,
-                    Virement = x.MontVir
+                    Num = x.NumBord
                 })
             .OrderBy(x => x.DateFin)
             .ToListAsync(cancellationToken)

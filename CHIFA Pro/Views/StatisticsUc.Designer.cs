@@ -990,6 +990,7 @@ namespace CHIFA.Pro.Views
             // 
             // colVirement
             // 
+            colVirement.Caption = "Viré";
             colVirement.DisplayFormat.FormatString = "N2";
             colVirement.DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric;
             colVirement.FieldName = "Virement";
@@ -1036,13 +1037,13 @@ namespace CHIFA.Pro.Views
             // 
             // colEcart
             // 
-            colEcart.Caption = "Rejet";
+            colEcart.Caption = "Non payé";
             colEcart.DisplayFormat.FormatString = "N2";
             colEcart.DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric;
-            colEcart.FieldName = "Ecart";
+            colEcart.FieldName = "NonPaye";
             colEcart.Name = "colEcart";
             colEcart.OptionsColumn.ReadOnly = true;
-            colEcart.Summary.AddRange(new DevExpress.XtraGrid.GridSummaryItem[] { new DevExpress.XtraGrid.GridColumnSummaryItem(DevExpress.Data.SummaryItemType.Average, DevExpress.Data.SummaryMode.Mixed, "Ecart", "{0:n2}") });
+            colEcart.Summary.AddRange(new DevExpress.XtraGrid.GridSummaryItem[] { new DevExpress.XtraGrid.GridColumnSummaryItem(DevExpress.Data.SummaryItemType.Sum, "NonPaye", "{0:n2}") });
             colEcart.Visible = true;
             colEcart.VisibleIndex = 17;
             colEcart.Width = 60;
@@ -2087,9 +2088,9 @@ namespace CHIFA.Pro.Views
             sideBySideBarSeriesView9.PaneName = "Pane 3";
             series10.View = sideBySideBarSeriesView9;
             series11.ArgumentDataMember = "Date";
-            series11.Name = "Ecart";
+            series11.Name = "Non payé";
             series11.SeriesID = 8;
-            series11.ValueDataMembersSerializable = "Ecart";
+            series11.ValueDataMembersSerializable = "NonPaye";
             sideBySideBarSeriesView10.AxisYName = "Secondary AxisY 3";
             sideBySideBarSeriesView10.PaneName = "Pane 3";
             series11.View = sideBySideBarSeriesView10;

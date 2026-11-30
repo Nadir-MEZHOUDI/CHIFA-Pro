@@ -12,7 +12,12 @@ public class BordStatDto
     public decimal? MontantAss { get; init; }
     public decimal? MontantOff { get; init; }
     public decimal? MontantFE { get; init; }
-    public decimal? Virement { get; init; }
+    /// <summary>Filled by the screen from the payment follow-up (CHIFA.Agent PaiementService), like the Bordereaux grid.</summary>
+    public decimal? Virement { get; set; }
+
+    /// <summary>What the CNAS did not pay (SuiviBordereau.MontantRejete), from the same follow-up.</summary>
+    public decimal? NonPaye { get; set; }
+
     public int Assuries { get; init; }
     public int Beneficiaires { get; init; }
     public DateOnly? Date => DateFin.HasValue ? DateOnly.FromDateTime(DateFin.Value) : null;
@@ -24,7 +29,5 @@ public class BordStatDto
 
     public decimal? Marge => (MontantOff / 6).ToDecimal();
     public decimal? Brut => (Marge + MontantMaj).ToDecimal();
-    public decimal? Net => (Brut - Ecart).ToDecimal();
-    public decimal? Ecart => (Virement > 0 ? MontantGlobal - Virement : 0).ToDecimal();
-
+    public decimal? Net => (Brut - (NonPaye ?? 0)).ToDecimal();
 }

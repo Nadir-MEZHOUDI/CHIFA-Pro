@@ -35,24 +35,6 @@ public class ScopeServiceTests : IDisposable
     }
 
     [Fact]
-    public async Task GetRejetsPageAsync_MatchesTheFullListPagedInMemory()
-    {
-        using var w = StartWatch();
-        var period = new Period { From = new DateTime(2000, 1, 1) };
-        var expected = (await _svc.GetRejetsAsync(period))
-            .OrderByDescending(r => r.DateBord)
-            .ThenByDescending(r => r.MontantRejete)
-            .ThenByDescending(r => r.NumBord, StringComparer.Ordinal)
-            .ToList();
-
-        var pages = await Pages.ReadAllAsync((skip, take) => _svc.GetRejetsPageAsync(period, skip, take), expected.Count, take: 7);
-
-        expected.Should().NotBeEmpty();
-        pages.Should().BeEquivalentTo(expected, o => o.WithStrictOrdering());
-        _output.WriteLine($"{expected.Count} rejets, first {string.Join(", ", expected.Take(5).Select(r => r.NumBord))}");
-    }
-
-    [Fact]
     public async Task GetPsychotropesPageAsync_MatchesTheFullListPagedInMemory()
     {
         using var w = StartWatch();
@@ -70,18 +52,6 @@ public class ScopeServiceTests : IDisposable
         pages.Select(p => (p.DateDelivrance, p.NumFact)).Should().Equal(expected.Select(p => (p.DateDelivrance, p.NumFact)));
         pages.Should().BeEquivalentTo(expected);
         _output.WriteLine($"{expected.Count} psychotropes from {period.Start:d} to {period.To:d}");
-    }
-
-    [Fact]
-    public async Task GetBordereauxByNumAsync_ReadsOpenBordereauxWithoutDates()
-    {
-        using var w = StartWatch();
-        var open = await _svc.GetOpenBordereauxAsync();
-        var bordereaux = await _svc.GetBordereauxByNumAsync(open);
-
-        bordereaux.Select(b => b.NumBord).Should().BeEquivalentTo(open);
-        bordereaux.Should().OnlyContain(b => b.EstOuvert);
-        _output.WriteLine(string.Join("\n", bordereaux.Select(b => $"{b.NumBord} {b.Centre} {b.NombreFactures} factures {b.MontantFacture} DA")));
     }
 
     [Fact]

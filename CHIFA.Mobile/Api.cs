@@ -87,18 +87,14 @@ public sealed class Api(HttpClient http, Session session, NavigationManager nav)
     public Task<List<Facture>> RecentFacturesAsync(string? search = null, int take = 50) =>
         GetAsync<List<Facture>>($"api/officine/factures/recent?take={take}&q={Uri.EscapeDataString(search ?? "")}");
 
-    public Task<Page<Rejet>> RejetsAsync(Period period, int skip) => PageAsync<Rejet>("rejets", period, skip);
-
-    public Task<Page<Bordereau>> BordereauxAsync(Period period, int skip) => PageAsync<Bordereau>("bordereaux", period, skip);
-
-    /// <summary>Bordereaux with their CNAS payment stage, and the Solde. An agent older than this feature fails.</summary>
-    public Task<SuiviPage> SuiviAsync(Period period, EtapeBordereau? etape, bool rejets, bool attente, int skip) =>
-        GetAsync<SuiviPage>($"api/officine/suivi?{period.Query}&skip={skip}&take={PageSize}&rejets={(rejets ? "true" : "false")}"
+    /// <summary>The bordereaux with their CNAS payment stage, and the Solde.</summary>
+    public Task<SuiviPage> BordereauxAsync(Period period, EtapeBordereau? etape, bool rejets, bool attente, int skip) =>
+        GetAsync<SuiviPage>($"api/officine/bordereaux?{period.Query}&skip={skip}&take={PageSize}&rejets={(rejets ? "true" : "false")}"
             + (attente ? "&attente=true" : "") + (etape is { } e ? $"&etape={e}" : ""));
 
     /// <param name="refresh">Ask the CNAS now; slower.</param>
-    public Task<SuiviDetail?> PaiementAsync(string numBord, bool refresh = false) =>
-        GetAsync<SuiviDetail?>($"api/officine/bordereaux/{Uri.EscapeDataString(numBord)}/paiement?refresh={(refresh ? "true" : "false")}");
+    public Task<SuiviDetail?> BordereauAsync(string numBord, bool refresh = false) =>
+        GetAsync<SuiviDetail?>($"api/officine/bordereaux/{Uri.EscapeDataString(numBord)}?refresh={(refresh ? "true" : "false")}");
 
     /// <returns>The bordereau again, with its totals without (or with) this facture.</returns>
     public async Task<SuiviDetail> AnnulerFactureAsync(string numBord, string numFact, bool annulee, string? motif)
@@ -107,9 +103,6 @@ public sealed class Api(HttpClient http, Session session, NavigationManager nav)
             new AnnulationRequest(numFact, numBord, annulee, motif));
         return (await response.Content.ReadFromJsonAsync<SuiviDetail>(JsonSerializerOptions.Web))!;
     }
-
-    public Task<BordereauDetail?> BordereauAsync(string numBord) =>
-        GetAsync<BordereauDetail?>($"api/officine/bordereaux/{Uri.EscapeDataString(numBord)}");
 
     public Task<Page<Psychotrope>> PsychotropesAsync(Period period, int skip) => PageAsync<Psychotrope>("psychotropes", period, skip);
 

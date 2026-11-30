@@ -59,17 +59,12 @@ public static class OfficineEndpoints
         owner.MapGet("/dashboard", (DateTime? from, DateTime? to, ClaimsPrincipal user, AgentInvoker agent, CancellationToken ct) =>
             agent.InvokeAsync(user.GetPharmacyId(), AgentMethods.GetDashboard, new PeriodQuery(from, to), ct));
 
-        MapPaged(owner, "/rejets", AgentMethods.GetRejets);
-        MapPaged(owner, "/bordereaux", AgentMethods.GetBordereaux);
-        owner.MapGet("/bordereaux/{numBord}", (string numBord, ClaimsPrincipal user, AgentInvoker agent, CancellationToken ct) =>
-            agent.InvokeAsync(user.GetPharmacyId(), AgentMethods.GetBordereau, numBord, ct));
-
-        // CNAS payment follow-up: stage of each bordereau, and each facture paid, partly paid or rejected.
-        owner.MapGet("/suivi", (DateTime? from, DateTime? to, EtapeBordereau? etape, bool? rejets, bool? attente, int? skip, int? take,
+        // The bordereaux and their CNAS payment: stage of each one, and each facture paid, partly paid or rejected.
+        owner.MapGet("/bordereaux", (DateTime? from, DateTime? to, EtapeBordereau? etape, bool? rejets, bool? attente, int? skip, int? take,
                 ClaimsPrincipal user, AgentInvoker agent, CancellationToken ct) =>
             agent.InvokeAsync(user.GetPharmacyId(), AgentMethods.GetSuiviBordereaux,
                 new SuiviQuery(from, to, etape, rejets ?? false, skip ?? 0, take ?? PageQuery.DefaultTake, attente ?? false), ct));
-        owner.MapGet("/bordereaux/{numBord}/paiement", (string numBord, bool? refresh, ClaimsPrincipal user, AgentInvoker agent, CancellationToken ct) =>
+        owner.MapGet("/bordereaux/{numBord}", (string numBord, bool? refresh, ClaimsPrincipal user, AgentInvoker agent, CancellationToken ct) =>
             agent.InvokeAsync(user.GetPharmacyId(), AgentMethods.GetPaiementBordereau, new PaiementQuery(numBord, refresh ?? false), ct));
         owner.MapPost("/bordereaux/{numBord}/annulations", (string numBord, AnnulationRequest request, ClaimsPrincipal user, AgentInvoker agent, CancellationToken ct) =>
             request.Motif?.Length > AnnulationRequest.MaxMotif

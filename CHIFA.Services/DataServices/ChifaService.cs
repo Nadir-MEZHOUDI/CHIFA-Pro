@@ -32,21 +32,6 @@ public class ChifaService
             .ToList();
     }
 
-    /// <summary>Same rows as <see cref="GetAllBordereauxAsync"/>, latest opened first, one page read from the database.</summary>
-    public async ValueTask<(int Total, List<BordereauDto> Items)> GetBordereauxPageAsync(Period? period, int skip, int take,
-        CancellationToken cancellationToken = default)
-    {
-        await using var db = new ChifaDb();
-        return await BordereauxInPeriod(db, db.Bordereaus, period ?? Period)
-            .OrderBy(x => x.DateOuverture == null)
-            .ThenByDescending(x => x.DateOuverture)
-            .ThenBy(x => x.FirstFacture == null)
-            .ThenByDescending(x => x.FirstFacture)
-            .ThenByDescending(x => x.Num)
-            .ToPageAsync(skip, take, cancellationToken)
-            .ConfigureAwait(false);
-    }
-
     private static IQueryable<BordereauDto> BordereauxInPeriod(ChifaDb db, IQueryable<Bordereau> bordereaux, Period period)
     {
         var start = period.Start;
@@ -157,7 +142,7 @@ public class ChifaService
         await using var db = new ChifaDb();
         return await db.Factures
             .Where(f => numBords.Contains(f.NumBord!))
-            .Select(f => new FactureMontantsDto(f.NumBord!, f.NumFact!, f.MontOff ?? 0, f.MontMaj ?? 0, f.MontMajFae))
+            .Select(f => new FactureMontantsDto(f.NumBord!, f.NumFact!, f.MontOff ?? 0, f.MontMaj ?? 0, f.MontMajFae, f.MontAs ?? 0))
             .ToListAsync(cancellationToken)
             .ConfigureAwait(false);
     }

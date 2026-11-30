@@ -106,11 +106,4 @@ public class BordereauDtoTests
     {
         BordereauDto.EstPaiementSuivi(centre).Should().Be(suivi);
     }
-
-    [Fact]
-    public void Unpaid_casnos_bordereau_is_untracked_not_unpaid()
-    {
-        new BordereauDto { Center = "CASNOS", Virment = 0 }.StatutRejet.Should().Be(BordereauDto.PaiementNonSuivi);
-        new BordereauDto { Center = "CNAS", Virment = 0 }.StatutRejet.Should().Be("Non Payé");
-    }
 }

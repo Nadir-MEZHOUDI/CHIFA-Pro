@@ -1,4 +1,5 @@
 using CHIFA.Agent;
+using CHIFA.Contract;
 using CHIFA.Gateway.Features.Push;
 using CHIFA.Services.Dtos;
 
@@ -8,23 +9,22 @@ public class AlertTests
 {
     private static readonly DateTime Morning = new(2026, 11, 24, 9, 0, 0);
 
-    private static RejetDto Paid(string num, decimal virement, decimal rejete = 0) => new()
-    {
-        NumBord = num,
-        Centre = "ANNABA",
-        DateBord = new DateTime(2026, 11, 1),
-        MontantPartCaisse = virement + rejete,
-        MontantVirement = virement
-    };
+    private static SuiviBordereau S(string num, EtapeBordereau etape, decimal du = 3000m, decimal vire = 0m, decimal rejete = 0m,
+        int factures = 10, string centre = "ANNABA") =>
+        new(num, centre, true, etape, null, null, null, null, null, factures, du, vire, 0, 0, rejete, 0m, false, null,
+            MontantsDus.Zero, null, null);
 
-    private static RejetDto Unpaid(string num) => new() { NumBord = num, MontantPartCaisse = 3000 };
+    private static SuiviBordereau Paid(string num, decimal virement, decimal rejete = 0) =>
+        S(num, EtapeBordereau.Paye, virement + rejete, virement, rejete);
+
+    private static SuiviBordereau Unpaid(string num) => S(num, EtapeBordereau.Depose);
 
     [Fact]
     public void First_run_only_remembers_what_is_already_paid()
     {
         var state = new AlertState();
 
-        var alerts = AlertTracker.Compute(state, [Paid("100", 5000), Paid("101", 3000)], null, Morning);
+        var alerts = AlertTracker.ComputePayments(state, [Paid("100", 5000), Paid("101", 3000)]);
 
         alerts.Should().BeEmpty();
         state.Initialized.Should().BeTrue();
@@ -35,24 +35,24 @@ public class AlertTests
     public void A_newly_paid_bordereau_is_reported_once()
     {
         var state = new AlertState();
-        AlertTracker.Compute(state, [Paid("100", 5000), Unpaid("101")], null, Morning);
+        AlertTracker.ComputePayments(state, [Paid("100", 5000), Unpaid("101")]);
 
-        var alerts = AlertTracker.Compute(state, [Paid("100", 5000), Paid("101", 3000)], null, Morning);
-        var again = AlertTracker.Compute(state, [Paid("100", 5000), Paid("101", 3000)], null, Morning);
+        var alerts = AlertTracker.ComputePayments(state, [Paid("100", 5000), Paid("101", 3000)]);
+        var again = AlertTracker.ComputePayments(state, [Paid("100", 5000), Paid("101", 3000)]);
 
-        alerts.Should().ContainSingle().Which.Should().BeEquivalentTo(new { Key = "paid:101", Title = "Bordereau N° 101 payé", Url = "rejets" });
+        alerts.Should().ContainSingle().Which.Should().BeEquivalentTo(new { Key = "paid:101", Title = "Bordereau N° 101 payé", Url = "bordereaux/101" });
         again.Should().BeEmpty();
     }
 
     [Fact]
-    public void A_rejected_amount_changes_the_alert()
+    public void The_payment_alert_gives_what_the_transfer_left_unpaid()
     {
         var state = new AlertState { Initialized = true };
 
-        var alert = AlertTracker.Compute(state, [Paid("102", 9000, rejete: 1000)], null, Morning).Single();
+        var alert = AlertTracker.ComputePayments(state, [Paid("102", 9000, rejete: 1000)]).Single();
 
-        alert.Title.Should().Be("Rejet sur le bordereau N° 102");
-        alert.Body.Should().Contain("rejetés").And.Contain("10,0 %");
+        alert.Title.Should().Be("Bordereau N° 102 payé");
+        alert.Body.Should().Contain("non payés");
     }
 
     [Fact]
@@ -61,9 +61,9 @@ public class AlertTests
         var state = new AlertState { Initialized = true };
         var paid = Enumerable.Range(1, AlertTracker.MaxDetailedPayments + 1).Select(i => Paid($"2{i:00}", 1000)).ToList();
 
-        var alerts = AlertTracker.Compute(state, paid, null, Morning);
+        var alerts = AlertTracker.ComputePayments(state, paid);
 
-        alerts.Should().ContainSingle().Which.Title.Should().Be($"{paid.Count} bordereaux payés");
+        alerts.Should().ContainSingle().Which.Should().BeEquivalentTo(new { Title = $"{paid.Count} bordereaux payés", Url = "bordereaux?filtre=payes" });
     }
 
     [Fact]
@@ -81,7 +81,7 @@ public class AlertTests
             ]
         };
 
-        var alert = AlertTracker.Compute(state, [], forecast, Morning).Single();
+        var alert = AlertTracker.ComputeChronic(state, forecast, Morning).Single();
 
         alert.Key.Should().Be("chronic:2026-11-24");
         alert.Body.Should().Be("1 en retard · 1 attendu aujourd'hui · 4 cette semaine");
@@ -129,18 +129,18 @@ public class AlertTests
     [Fact]
     public void Closure_alert_gives_the_factures_and_the_amount_due()
     {
-        var bordereau = new RejetDto { NumBord = "200", Centre = "CASNOS", NombreFactures = 17, MontantPartCaisse = 12000, MontantMajorations = 500, MontantFae = 85 };
+        var bordereau = S("200", EtapeBordereau.Cloture, du: 12585m, factures: 17, centre: "CASNOS");
 
         var alert = AlertTracker.ComputeClosures([bordereau]).Single();
 
-        alert.Should().BeEquivalentTo(new { Key = "closed:200", Title = "Bordereau N° 200 clôturé", Url = "bordereaux" });
+        alert.Should().BeEquivalentTo(new { Key = "closed:200", Title = "Bordereau N° 200 clôturé", Url = "bordereaux/200" });
         alert.Body.Should().Contain("17 factures").And.Contain(12585m.ToString("N0", System.Globalization.CultureInfo.GetCultureInfo("fr-FR")) + " DA").And.Contain("CASNOS");
     }
 
     [Fact]
     public void A_bordereau_still_open_or_deleted_gives_no_closure_alert()
     {
-        AlertTracker.ComputeClosures([new RejetDto { NumBord = "200", EstOuvert = true }]).Should().BeEmpty();
+        AlertTracker.ComputeClosures([S("200", EtapeBordereau.Ouvert)]).Should().BeEmpty();
         AlertTracker.ComputeClosures([]).Should().BeEmpty();
     }
 
@@ -148,7 +148,7 @@ public class AlertTests
     public void Many_closures_at_once_become_one_summary()
     {
         var closed = Enumerable.Range(1, AlertTracker.MaxDetailedPayments + 1)
-            .Select(i => new RejetDto { NumBord = $"{i}", NombreFactures = 10, MontantPartCaisse = 1000 });
+            .Select(i => S($"{i}", EtapeBordereau.Cloture, du: 1000m));
 
         var alert = AlertTracker.ComputeClosures(closed).Single();
 

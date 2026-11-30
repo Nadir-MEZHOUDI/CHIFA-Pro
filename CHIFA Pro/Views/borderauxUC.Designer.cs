@@ -50,9 +50,6 @@ namespace CHIFA.Pro.Views
             colMFAE = new DevExpress.XtraGrid.Columns.GridColumn();
             colMontGlobal = new DevExpress.XtraGrid.Columns.GridColumn();
             gridColumn1 = new DevExpress.XtraGrid.Columns.GridColumn();
-            colTauxRejet = new DevExpress.XtraGrid.Columns.GridColumn();
-            colMontantRejete = new DevExpress.XtraGrid.Columns.GridColumn();
-            colStatutRejet = new DevExpress.XtraGrid.Columns.GridColumn();
             gridColumn3 = new DevExpress.XtraGrid.Columns.GridColumn();
             colMontAss = new DevExpress.XtraGrid.Columns.GridColumn();
             ((System.ComponentModel.ISupportInitialize)gridBordereaux).BeginInit();
@@ -88,7 +85,7 @@ namespace CHIFA.Pro.Views
             // 
             // gridView1
             // 
-            gridView1.Columns.AddRange(new DevExpress.XtraGrid.Columns.GridColumn[] { colNum, colCenter, colDateGen, colDateExtraction, colNmbr, colEtat, colMontOff, colMaj, colMFAE, colMontGlobal, gridColumn1, colTauxRejet, colMontantRejete, colStatutRejet, gridColumn3, colMontAss });
+            gridView1.Columns.AddRange(new DevExpress.XtraGrid.Columns.GridColumn[] { colNum, colCenter, colDateGen, colDateExtraction, colNmbr, colEtat, colMontOff, colMaj, colMFAE, colMontGlobal, gridColumn1, gridColumn3, colMontAss });
             gridView1.DetailHeight = 371;
             gridFormatRule1.Column = colEtat;
             gridFormatRule1.Name = "Format0";
@@ -236,41 +233,6 @@ namespace CHIFA.Pro.Views
             gridColumn1.VisibleIndex = 11;
             gridColumn1.Width = 69;
             // 
-            // colTauxRejet
-            // 
-            colTauxRejet.Caption = "Taux %";
-            colTauxRejet.DisplayFormat.FormatString = "P2";
-            colTauxRejet.DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric;
-            colTauxRejet.FieldName = "TauxRejet";
-            colTauxRejet.MinWidth = 19;
-            colTauxRejet.Name = "colTauxRejet";
-            colTauxRejet.Visible = true;
-            colTauxRejet.VisibleIndex = 13;
-            colTauxRejet.Width = 60;
-            // 
-            // colMontantRejete
-            // 
-            colMontantRejete.Caption = "Montant Rejeté";
-            colMontantRejete.DisplayFormat.FormatString = "n2";
-            colMontantRejete.DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric;
-            colMontantRejete.FieldName = "MontantRejete";
-            colMontantRejete.MinWidth = 19;
-            colMontantRejete.Name = "colMontantRejete";
-            colMontantRejete.Summary.AddRange(new DevExpress.XtraGrid.GridSummaryItem[] { new DevExpress.XtraGrid.GridColumnSummaryItem(DevExpress.Data.SummaryItemType.Sum, "MontantRejete", "{0:N2}") });
-            colMontantRejete.Visible = true;
-            colMontantRejete.VisibleIndex = 12;
-            colMontantRejete.Width = 89;
-            // 
-            // colStatutRejet
-            // 
-            colStatutRejet.Caption = "Statut";
-            colStatutRejet.FieldName = "StatutRejet";
-            colStatutRejet.MinWidth = 19;
-            colStatutRejet.Name = "colStatutRejet";
-            colStatutRejet.Visible = true;
-            colStatutRejet.VisibleIndex = 14;
-            colStatutRejet.Width = 109;
-            // 
             // gridColumn3
             // 
             gridColumn3.FieldName = "DepotFtp";
@@ -318,9 +280,6 @@ namespace CHIFA.Pro.Views
         private BindingSource bordereauDtoBindingSource;
         private DevExpress.XtraGrid.Columns.GridColumn gridColumn1;
         private DevExpress.XtraGrid.Columns.GridColumn gridColumn3;
-        private DevExpress.XtraGrid.Columns.GridColumn colMontantRejete;
-        private DevExpress.XtraGrid.Columns.GridColumn colTauxRejet;
-        private DevExpress.XtraGrid.Columns.GridColumn colStatutRejet;
         private DevExpress.XtraGrid.Columns.GridColumn colMontAss;
     }
 }

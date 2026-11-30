@@ -21,25 +21,17 @@ public class BordereauDto
     /// <summary>The numeric centre code (<c>11405</c>), which the CNAS services want instead of the name.</summary>
     [DataMember(Order = 15)] public string? CodeCentre { get; set; }
     public string DepotFtp => DateDepotFtp is { Year: > 2000 } ? DateDepotFtp.Value.ToString("MM-dd-yyyy HH:mm", CultureInfo.InvariantCulture) : string.Empty;
-    public decimal? MontantRejete => Virment <= 0 ? 0 : MontGlobal - Virment;
     public decimal? MFAE => Nmbr * 5;
     public int Etat => State == 'C' ? 2 : State == 'O' ? 1 : 0;
     public decimal? MontGlobal => MontOff + Maj + MFAE;
-    public decimal? TauxRejet => MontGlobal > 0 ? (MontantRejete )/ MontGlobal : 0;
-    public string StatutRejet => !PaiementSuivi && !(Virment > 0) ? PaiementNonSuivi
-        : Virment == 0 ? "Non Payé" : MontantRejete == 0 ? "Sans Rejet" : "Rejet Partiel";
 
     /// <summary>False for CASNOS (and HORS CASNOS): CHIFA never receives their virements, so "not paid" means nothing.</summary>
-    public bool PaiementSuivi => EstPaiementSuivi(Center);
-
-    public const string PaiementNonSuivi = "Paiement non suivi";
-
     public static bool EstPaiementSuivi(string? centre) =>
         centre is null || !centre.Contains("CASNOS", StringComparison.OrdinalIgnoreCase);
 }
 
-/// <summary>One facture's amounts owed by the caisse: part caisse, majoration, FAE (null when CHIFA left it empty).</summary>
-public record FactureMontantsDto(string NumBord, string NumFact, decimal MontOff, decimal MontMaj, decimal? MontFae);
+/// <summary>One facture's amounts owed by the caisse: part caisse, majoration, FAE (null when CHIFA left it empty); and the insured's part.</summary>
+public record FactureMontantsDto(string NumBord, string NumFact, decimal MontOff, decimal MontMaj, decimal? MontFae, decimal MontAss);
 
 public class BordereauDetailDto
 {

@@ -7,9 +7,6 @@ public static class AgentMethods
 {
     public const string GetInfo = nameof(GetInfo);
     public const string GetDashboard = nameof(GetDashboard);
-    public const string GetRejets = nameof(GetRejets);
-    public const string GetBordereaux = nameof(GetBordereaux);
-    public const string GetBordereau = nameof(GetBordereau);
     public const string GetPsychotropes = nameof(GetPsychotropes);
     public const string GetRecentFactures = nameof(GetRecentFactures);
     public const string GetFacture = nameof(GetFacture);
@@ -82,7 +79,7 @@ public record StatsQuery(string Kind, DateTime? From, DateTime? To)
 }
 
 /// <param name="Key">Stable identity of the event: the agent never returns the same key twice.</param>
-/// <param name="Url">Page of the phone app to open, relative to its root (e.g. <c>rejets</c>).</param>
+/// <param name="Url">Page of the phone app to open, relative to its root (e.g. <c>bordereaux</c>).</param>
 public record AgentAlert(string Key, string Title, string Body, string Url);
 
 /// <summary>

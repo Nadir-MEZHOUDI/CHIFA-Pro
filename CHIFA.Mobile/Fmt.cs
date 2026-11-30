@@ -39,6 +39,16 @@ public static class Fmt
 
     public static string Stamp(DateTime? value) => value?.ToString("dd/MM/yyyy HH:mm", CultureInfo.InvariantCulture) ?? "—";
 
+    /// <summary>The tag class of a status colour (app.css: .tag.ok, .warn, .accent, .bad).</summary>
+    public static string Css(CHIFA.Contract.Ton ton) => ton switch
+    {
+        CHIFA.Contract.Ton.Succes => "ok",
+        CHIFA.Contract.Ton.Attente => "warn",
+        CHIFA.Contract.Ton.Info => "accent",
+        CHIFA.Contract.Ton.Danger => "bad",
+        _ => ""
+    };
+
     /// <summary>"45 min", "3 h 05".</summary>
     public static string Minutes(int minutes) =>
         minutes < 60 ? $"{minutes} min" : $"{minutes / 60} h {minutes % 60:00}";

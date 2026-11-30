@@ -36,11 +36,6 @@
             <div class="card kpi"><span class="label">Marge estimée</span><span class="value">@Fmt.Money(t.Marge)</span></div>
             <div class="card kpi"><span class="label">Majorations</span><span class="value">@Fmt.Money(t.Maj)</span></div>
             <div class="card kpi"><span class="label">Marge + Maj</span><span class="value">@Fmt.Money(t.Brut)</span></div>
-            @if (_kind == "bordereaux")
-            {
-                <div class="card kpi"><span class="label">Virements reçus</span><span class="value">@Fmt.Money(t.Virement)</span></div>
-                <div class="card kpi"><span class="label">Écart</span><span class="value @(t.Ecart > 0 ? "bad-text" : "")">@Fmt.Money(t.Ecart)</span></div>
-            }
         </section>
 
         @if (IsTime)
@@ -81,20 +76,6 @@
                         <span>@Fmt.Number(r.Factures) factures · marge @Fmt.Money(r.Marge)</span>
                         <span>maj @Fmt.Money(r.Maj)</span>
                     </div>
-                    @if (_kind == "bordereaux")
-                    {
-                        <div class="item-sub">
-                            @if (r.Virement is > 0)
-                            {
-                                <span>Virement @Fmt.Money(r.Virement)</span>
-                                <span class="@(r.Ecart > 0 ? "bad-text" : "ok-text")">écart @Fmt.Money(r.Ecart)</span>
-                            }
-                            else
-                            {
-                                <span class="muted">@(r.PaiementSuivi ? "Non payé" : "Paiement non suivi")</span>
-                            }
-                        </div>
-                    }
                 </div>
             }
         }

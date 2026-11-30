@@ -1,26 +1,151 @@
 @page "/bordereaux"
-@inherits PagedPage<Bordereau>
+@using CHIFA.Contract
+@inject Api Api
 
 <div class="page-head"><h1>Bordereaux</h1></div>
-<PeriodChips Selected="Period" SelectedChanged="ChangePeriodAsync" />
 
-@foreach (var b in Items)
+@if (_solde is { } s)
 {
-    <a class="card item link" href="@Bordereau.UrlOf(b.Num ?? "")">
+    <section class="card hero">
+        <span class="label">Reste à recevoir de la CNAS</span>
+        <span class="amount">@Fmt.Money(s.Total)</span>
+        <span class="muted">
+            En attente @Fmt.Money(s.EnAttente) (@s.NbEnAttente bord.) · Rejeté @Fmt.Money(s.Rejete) (@s.NbAvecRejets bord.)
+        </span>
+        <span class="muted small">CNAS consultée le @Fmt.Stamp(s.DerniereSync)</span>
+    </section>
+}
+
+<PeriodChips Selected="_period" SelectedChanged="ChangePeriodAsync" Options="Periodes" />
+<div class="chips small">
+    @foreach (var (label, filtre, _) in Filtres)
+    {
+        <button class="chip @(filtre == _filtre ? "active" : "")" @onclick="() => ChangeFiltreAsync(filtre)">@label</button>
+    }
+</div>
+
+@foreach (var b in _items)
+{
+    <a class="card item link" href="@UrlOf(b.NumBord)">
         <div class="item-head">
-            <strong>N° @b.Num</strong>
-            <strong>@Fmt.Money(b.MontGlobal)</strong>
+            <strong>N° @b.NumBord</strong>
+            <strong>@Fmt.Money(b.MontantDu)</strong>
         </div>
         <div class="item-sub">
-            <span>@b.Center · @Fmt.Number(b.Nmbr) factures</span>
-            <span>@Fmt.Date(b.FirstFacture) → @Fmt.Date(b.LastFacture)</span>
+            <span>@b.Centre · @Fmt.Number(b.NbFactures) factures</span>
+            <span>@Fmt.Date(b.DateVirement ?? b.DatePaiement ?? b.DateDepot ?? b.DerniereFacture)</span>
         </div>
-        <BordereauTags B="b" />
+        @if (b.MontantVire > 0 || b.MontantRejete > 0)
+        {
+            <dl class="figures">
+                @if (b.MontantVire > 0)
+                {
+                    <div><dt>Viré</dt><dd>@Fmt.Money(b.MontantVire)</dd></div>
+                }
+                @if (b.MontantRejete > 0)
+                {
+                    <div class="bad"><dt>Non payé</dt><dd>@Fmt.Money(b.MontantRejete)</dd></div>
+                }
+            </dl>
+        }
+        <BordereauStatut B="b" />
     </a>
 }
 
-<ListFooter Count="Items.Count" Total="Total" Loading="Loading" Error="Error" More="LoadMoreAsync" />
+<ListFooter Count="_items.Count" Total="_total" Loading="_loading" Error="_error" More="LoadMoreAsync" />
 
 @code {
-    protected override Task<Page<Bordereau>> FetchAsync(Period period, int skip) => Api.BordereauxAsync(period, skip);
+    public static string UrlOf(string numBord) => $"bordereaux/{Uri.EscapeDataString(numBord)}";
+
+    [SupplyParameterFromQuery(Name = "filtre")] public string? FiltreQuery { get; set; }
+
+    private enum Filtre { Tous, AvecRejets, EnPaiement, Payes, EnAttente }
+
+    // The query values are the links of the notifications (CHIFA.Agent AlertTracker).
+    private static readonly (string Label, Filtre Filtre, string Query)[] Filtres =
+    [
+        ("Tous", Filtre.Tous, ""), ("Avec rejets", Filtre.AvecRejets, "rejets"), ("En paiement", Filtre.EnPaiement, "paiement"),
+        ("Payés", Filtre.Payes, "payes"), ("En attente", Filtre.EnAttente, "attente")
+    ];
+
+    // Bordereaux are paid two or three months after they are sent: the short periods would show nothing.
+    private static readonly IReadOnlyList<Period> Periodes =
+    [
+        new("3 mois", DateTime.Today.AddMonths(-3)),
+        new("6 mois", DateTime.Today.AddMonths(-6)),
+        new("12 mois", DateTime.Today.AddMonths(-12)),
+        new("2 ans", DateTime.Today.AddYears(-2))
+    ];
+
+    private Period _period = Periodes[1];
+    private Filtre _filtre = Filtre.Tous;
+    private readonly List<SuiviBordereau> _items = [];
+    private SoldePaiements? _solde;
+    private int _total;
+    private bool _loading;
+    private ApiException? _error;
+    private int _generation;
+
+    protected override Task OnParametersSetAsync()
+    {
+        _filtre = Filtres.FirstOrDefault(f => f.Query == FiltreQuery).Filtre;
+        return ReloadAsync();
+    }
+
+    private async Task ChangePeriodAsync(Period period)
+    {
+        _period = period;
+        await ReloadAsync();
+    }
+
+    private async Task ChangeFiltreAsync(Filtre filtre)
+    {
+        _filtre = filtre;
+        await ReloadAsync();
+    }
+
+    private async Task ReloadAsync()
+    {
+        _generation++;
+        _items.Clear();
+        _total = 0;
+        await LoadMoreAsync();
+    }
+
+    private async Task LoadMoreAsync()
+    {
+        var generation = _generation;
+        _loading = true;
+        _error = null;
+        try
+        {
+            var (etape, rejets) = _filtre switch
+            {
+                Filtre.AvecRejets => ((EtapeBordereau?)null, true),
+                Filtre.EnPaiement => (EtapeBordereau.EnPaiement, false),
+                Filtre.Payes => (EtapeBordereau.Paye, false),
+                _ => (null, false)
+            };
+            // "En attente" is every sent bordereau not paid yet, the same ones the Solde counts.
+            var page = await Api.BordereauxAsync(_period, etape, rejets, _filtre == Filtre.EnAttente, _items.Count);
+            if (generation != _generation)
+                return;
+            _total = page.Total;
+            _solde = page.Solde;
+            _items.AddRange(page.Items);
+        }
+        catch (ApiException ex) when (generation == _generation)
+        {
+            // 424 included: the gateway's message asks to update SmartCHIFA on the pharmacy's computer.
+            _error = ex;
+        }
+        catch (ApiException)
+        {
+        }
+        finally
+        {
+            if (generation == _generation)
+                _loading = false;
+        }
+    }
 }

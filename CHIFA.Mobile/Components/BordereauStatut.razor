@@ -1,0 +1,17 @@
+@using CHIFA.Contract
+@* A bordereau's status everywhere on the phone: its stage, then what the CNAS paid (Libelles in CHIFA.Contract). *@
+<div class="tags">
+    <span class="tag @Fmt.Css(Libelles.TonOf(B.Etape))">@Libelles.Of(B.Etape)</span>
+    @if (B.Resultat is { } resultat)
+    {
+        <span class="tag @Fmt.Css(Libelles.TonOf(resultat))">@Libelles.Resultat(B)</span>
+    }
+    @if (!B.Suivi)
+    {
+        <span class="tag">@Libelles.NonSuivi</span>
+    }
+</div>
+
+@code {
+    [Parameter, EditorRequired] public SuiviBordereau B { get; set; } = default!;
+}

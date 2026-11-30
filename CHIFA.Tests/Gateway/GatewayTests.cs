@@ -26,7 +26,7 @@ public class GatewayTests(GatewayFixture gateway)
         var pharmacy = await gateway.CreatePharmacyAsync();
         PageQuery? received = null;
         await using var agent = gateway.CreateAgentConnection(pharmacy.AgentKey);
-        agent.On<PageQuery, Page<Row>>(AgentMethods.GetRejets, q =>
+        agent.On<PageQuery, Page<Row>>(AgentMethods.GetPsychotropes, q =>
         {
             received = q;
             return Task.FromResult(new Page<Row>(1, [new Row("B-001", 1250.50m)]));
@@ -34,7 +34,7 @@ public class GatewayTests(GatewayFixture gateway)
         await agent.StartAsync();
         using var phone = await gateway.LoginAsync(pharmacy);
 
-        var response = await phone.GetAsync("/api/officine/rejets?from=2026-11-01&to=2026-11-22&skip=0&take=10");
+        var response = await phone.GetAsync("/api/officine/psychotropes?from=2026-11-01&to=2026-11-22&skip=0&take=10");
 
         response.StatusCode.Should().Be(HttpStatusCode.OK);
         var page = await response.Content.ReadFromJsonAsync<Page<Row>>(JsonSerializerOptions.Web);
@@ -320,7 +320,7 @@ public class GatewayTests(GatewayFixture gateway)
 
     [Theory]
     [InlineData("/")]
-    [InlineData("/rejets")]
+    [InlineData("/bordereaux")]
     [InlineData("/console/pharmacies")]
     public async Task Phone_app_is_served_on_its_routes(string path)
     {

@@ -9,49 +9,6 @@ public class ScopeService
 
     public readonly Period Period = new();
 
-    public async ValueTask<IEnumerable<RejetDto>> GetRejetsAsync(Period? period = null)
-    {
-        await using var db = new ChifaDb();
-        var rows = await BordereauRows(db, BordereauxInPeriod(db, period ?? Period))
-            .ToListAsync()
-            .ConfigureAwait(false);
-
-        return rows
-            .Select(ToRejet)
-            .OrderByDescending(r => r.MontantRejete)
-            .ThenByDescending(r => r.DateBord)
-            .ToList();
-    }
-
-    /// <summary>Same rows as <see cref="GetRejetsAsync"/>, latest first, one page read from the database.</summary>
-    public async ValueTask<(int Total, List<RejetDto> Items)> GetRejetsPageAsync(Period? period, int skip, int take)
-    {
-        await using var db = new ChifaDb();
-        var (total, rows) = await BordereauRows(db, BordereauxInPeriod(db, period ?? Period))
-            .OrderBy(b => b.DateBord == null)
-            .ThenByDescending(b => b.DateBord)
-            .ThenByDescending(b => b.MontantRejete)
-            .ThenByDescending(b => b.NumBord)
-            .ToPageAsync(skip, take)
-            .ConfigureAwait(false);
-
-        return (total, rows.Select(ToRejet).ToList());
-    }
-
-    /// <summary>
-    /// A bordereau belongs to the period by its closing date, or its FTP deposit date when CHIFA left
-    /// the closing date at the 1900 placeholder (it does so for every bordereau).
-    /// </summary>
-    private static IQueryable<Bordereau> BordereauxInPeriod(ChifaDb db, Period period)
-    {
-        var start = period.Start;
-        var end = period.EndExclusive;
-        var minDate = RejetDto.DateMinimaleValide;
-        return db.Bordereaus.Where(b =>
-            (start == null || (b.DateCloture >= minDate ? b.DateCloture : b.DateDepotFtp) >= start) &&
-            (end == null || (b.DateCloture >= minDate ? b.DateCloture : b.DateDepotFtp) < end));
-    }
-
     /// <summary>Numbers of the bordereaux still open in CHIFA: cheap, polled every few minutes.</summary>
     public async ValueTask<List<string>> GetOpenBordereauxAsync()
     {
@@ -61,86 +18,6 @@ public class ScopeService
             .Select(b => b.NumBord)
             .ToListAsync()
             .ConfigureAwait(false);
-    }
-
-    /// <summary>
-    /// The given bordereaux with their totals, whatever their dates: CHIFA never fills the closing date, and
-    /// leaves the FTP date empty for bordereaux that are not sent by FTP (CASNOS).
-    /// </summary>
-    public async ValueTask<List<RejetDto>> GetBordereauxByNumAsync(IReadOnlyCollection<string> numBords)
-    {
-        if (numBords.Count == 0)
-            return [];
-
-        await using var db = new ChifaDb();
-        var rows = await BordereauRows(db, db.Bordereaus.Where(b => numBords.Contains(b.NumBord)))
-            .ToListAsync()
-            .ConfigureAwait(false);
-
-        return rows.Select(ToRejet).ToList();
-    }
-
-    /// <summary>The bordereaux with their totals, the GROUP BY over facture limited to these bordereaux.</summary>
-    private static IQueryable<BordereauRow> BordereauRows(ChifaDb db, IQueryable<Bordereau> bordereaux)
-    {
-        var minDate = RejetDto.DateMinimaleValide;
-        var tolerance = RejetDto.ToleranceArrondi;
-        return from b in bordereaux
-            from t in ChifaService.FactureTotals(db, bordereaux.Select(x => x.NumBord)).LeftJoin(t => t.NumBord == b.NumBord)
-            let partCaisse = t.MontOff ?? 0m
-            let majorations = t.Maj ?? 0m
-            let fae = t.Fae ?? 0m
-            let virement = b.MontVir ?? 0m
-            let ecart = partCaisse + majorations + fae - virement
-            select new BordereauRow
-            {
-                NumBord = b.NumBord,
-                Center = b.Center!.Nom,
-                DateCloture = b.DateCloture,
-                DateDepotFtp = b.DateDepotFtp,
-                MontVir = b.MontVir,
-                Etat = b.Etat.ToString(),
-                EstOuvert = b.Etat == 'O',
-                NombreFactures = (int?)t.Nmbr ?? 0,
-                PartCaisse = partCaisse,
-                Majorations = majorations,
-                Fae = fae,
-                // RejetDto.DateReelle and RejetDto.MontantRejete in SQL, for the ORDER BY of a page.
-                DateBord = b.DateCloture >= minDate ? b.DateCloture : b.DateDepotFtp >= minDate ? b.DateDepotFtp : null,
-                MontantRejete = b.Etat == 'O' ? 0m : virement > 0 && ecart >= tolerance ? ecart : 0m
-            };
-    }
-
-    private static RejetDto ToRejet(BordereauRow b) => new()
-    {
-        NumBord = b.NumBord,
-        Centre = b.Center ?? "Inconnu",
-        DateBord = RejetDto.DateReelle(b.DateCloture, b.DateDepotFtp),
-        DateDepotFtp = b.DateDepotFtp,
-        NombreFactures = b.NombreFactures,
-        MontantPartCaisse = b.PartCaisse,
-        MontantMajorations = b.Majorations,
-        MontantFae = b.Fae,
-        MontantVirement = b.MontVir ?? 0m,
-        EstOuvert = b.EstOuvert,
-        EtatBordereau = b.Etat ?? ""
-    };
-
-    private sealed class BordereauRow
-    {
-        public string NumBord { get; init; } = "";
-        public string? Center { get; init; }
-        public DateTime? DateCloture { get; init; }
-        public DateTime? DateDepotFtp { get; init; }
-        public decimal? MontVir { get; init; }
-        public string? Etat { get; init; }
-        public bool EstOuvert { get; init; }
-        public int NombreFactures { get; init; }
-        public decimal PartCaisse { get; init; }
-        public decimal Majorations { get; init; }
-        public decimal Fae { get; init; }
-        public DateTime? DateBord { get; init; }
-        public decimal MontantRejete { get; init; }
     }
 
     public async ValueTask<IEnumerable<PsychotropeDto>> GetPsychotropesAsync(Period? period = null, Expression<Func<DetailFact, bool>>? predicate = null, CancellationToken cancellationToken = default)

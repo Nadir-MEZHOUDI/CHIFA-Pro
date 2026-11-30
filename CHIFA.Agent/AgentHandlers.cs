@@ -44,17 +44,6 @@ public class AgentHandlers
         connection.On<PeriodQuery, ScopeDashboardDto>(AgentMethods.GetDashboard, q =>
             RunAsync(AgentMethods.GetDashboard, async () => await StatisticsService.Instance.GetScopeDashboardAsync(ToPeriod(q))));
 
-        connection.On<PageQuery, Page<RejetDto>>(AgentMethods.GetRejets, q =>
-            RunAsync(AgentMethods.GetRejets, async () =>
-                ToPage(await ScopeService.Instance.GetRejetsPageAsync(ToPeriod(q), q.SafeSkip, q.SafeTake))));
-
-        connection.On<PageQuery, Page<BordereauDto>>(AgentMethods.GetBordereaux, q =>
-            RunAsync(AgentMethods.GetBordereaux, async () =>
-                ToPage(await ChifaService.Instance.GetBordereauxPageAsync(ToPeriod(q), q.SafeSkip, q.SafeTake))));
-
-        connection.On<string, BordereauDetailDto?>(AgentMethods.GetBordereau, numBord =>
-            RunAsync(AgentMethods.GetBordereau, async () => await ChifaService.Instance.GetBordereauAsync(numBord)));
-
         connection.On<PageQuery, Page<PsychotropeDto>>(AgentMethods.GetPsychotropes, q =>
             RunAsync(AgentMethods.GetPsychotropes, async () =>
                 ToPage(await ScopeService.Instance.GetPsychotropesPageAsync(ToPeriod(q), q.SafeSkip, q.SafeTake))));

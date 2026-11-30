@@ -12,7 +12,7 @@ namespace CHIFA.Agent;
 /// already reported is kept in smartchifa.db, shared by the Windows service and SmartCHIFA, so a restart or a
 /// switch between them never repeats an alert.
 /// </summary>
-public class AlertTracker(ILogger logger, LocalDb db, WatchlistStore watchlist, PaiementService? paiements = null)
+public class AlertTracker(ILogger logger, LocalDb db, WatchlistStore watchlist, PaiementService paiements)
 {
     /// <summary>Above this, the paid bordereaux are reported as one summary.</summary>
     public const int MaxDetailedPayments = 4;
@@ -42,21 +42,21 @@ public class AlertTracker(ILogger logger, LocalDb db, WatchlistStore watchlist, 
             // succeeded, so a failure halfway does not swallow the alerts of the next poll. Read on every poll: the
             // service and SmartCHIFA take turns answering the phones.
             var state = await db.LoadSettingAsync<AlertState>(StateKey) ?? new AlertState();
-            var rejets = await ScopeService.Instance.GetRejetsAsync(new Period { From = DateTime.Today.AddMonths(-6) });
-            var suivi = await SuiviAsync();
-            if (suivi is not null)
-                WithCnasVirements(rejets, suivi);
             var forecast = DateTime.Now.Hour >= ChronicReminderHour && state.LastChronicDay != DateTime.Today
                 ? await ScopeService.Instance.GetChronicForecastsAsync()
                 : null;
 
             var now = DateTime.Now;
-            var alerts = Compute(state, rejets, forecast, now);
-            alerts.AddRange(ComputeRejets(state, suivi));
+            var alerts = ComputeChronic(state, forecast, now);
 
-            var closed = TrackClosures(state, await ScopeService.Instance.GetOpenBordereauxAsync());
-            if (closed.Count > 0)
-                alerts.AddRange(ComputeClosures(await ScopeService.Instance.GetBordereauxByNumAsync(closed)));
+            // The bordereau alerts all read the payment follow-up: when it cannot be read they wait for the next poll.
+            if (await SuiviAsync() is { } suivi)
+            {
+                alerts.AddRange(ComputePayments(state, suivi));
+                alerts.AddRange(ComputeRejets(state, suivi));
+                var closed = TrackClosures(state, await ScopeService.Instance.GetOpenBordereauxAsync()).ToHashSet();
+                alerts.AddRange(ComputeClosures(suivi.Where(s => closed.Contains(s.NumBord))));
+            }
 
             var stamps = await ScopeService.Instance.GetFactureStampsSinceAsync(FacturesSince(state, now));
             var fresh = TrackFactures(state, stamps, now);
@@ -73,66 +73,71 @@ public class AlertTracker(ILogger logger, LocalDb db, WatchlistStore watchlist, 
         }
     }
 
-    /// <summary>
-    /// Pure part: updates <paramref name="state"/> and returns the alerts. On the first run it only records
-    /// what is already paid, so installing the agent does not report months of old payments.
-    /// </summary>
-    public static List<AgentAlert> Compute(AlertState state, IEnumerable<RejetDto> rejets, ForecastSummaryDto? forecast, DateTime now)
+    /// <summary>The daily reminder of the chronic patients late or expected today.</summary>
+    public static List<AgentAlert> ComputeChronic(AlertState state, ForecastSummaryDto? forecast, DateTime now)
     {
-        var alerts = new List<AgentAlert>();
-        var paid = rejets.Where(r => r is { EstOuvert: false, EstPaye: true } && !string.IsNullOrEmpty(r.NumBord)).ToList();
-        var newlyPaid = paid.Where(r => !state.PaidBordereaux.Contains(r.NumBord!)).OrderBy(r => r.DateBord).ToList();
+        if (forecast is null)
+            return [];
 
-        if (state.Initialized && newlyPaid.Count > MaxDetailedPayments)
-        {
-            var rejete = newlyPaid.Sum(r => r.MontantRejete);
-            alerts.Add(new AgentAlert(
-                $"paid:{string.Join(',', newlyPaid.Select(r => r.NumBord))}",
-                $"{newlyPaid.Count} bordereaux payés",
-                $"Virements : {Money(newlyPaid.Sum(r => r.MontantVirement))}" + (rejete > 0 ? $" · rejeté : {Money(rejete)}" : ""),
-                "rejets"));
-        }
-        else if (state.Initialized)
-        {
-            alerts.AddRange(newlyPaid.Select(r => new AgentAlert(
-                $"paid:{r.NumBord}",
-                r.MontantRejete > 0 ? $"Rejet sur le bordereau N° {r.NumBord}" : $"Bordereau N° {r.NumBord} payé",
-                r.MontantRejete > 0
-                    ? $"{Money(r.MontantRejete)} rejetés ({r.TauxRejet.ToString("N1", French)} %) · viré {Money(r.MontantVirement)} · {r.Centre}"
-                    : $"Virement de {Money(r.MontantVirement)} · {r.Centre}",
-                "rejets")));
-        }
+        state.LastChronicDay = now.Date;
+        var late = forecast.Details.Count(f => f.JoursRestants < 0);
+        var today = forecast.Details.Count(f => f.JoursRestants == 0);
+        if (late + today == 0)
+            return [];
 
-        // Only the last six months are checked: keeping older numbers would only grow the file.
-        state.PaidBordereaux = paid.Select(r => r.NumBord!).ToHashSet();
-        state.Initialized = true;
-
-        if (forecast is not null)
-        {
-            state.LastChronicDay = now.Date;
-            var late = forecast.Details.Count(f => f.JoursRestants < 0);
-            var today = forecast.Details.Count(f => f.JoursRestants == 0);
-            if (late + today > 0)
-            {
-                var parts = new List<string>();
-                if (late > 0) parts.Add($"{late} en retard");
-                if (today > 0) parts.Add($"{today} attendu{(today > 1 ? "s" : "")} aujourd'hui");
-                alerts.Add(new AgentAlert(
-                    $"chronic:{now:yyyy-MM-dd}",
-                    "Malades chroniques à relancer",
-                    string.Join(" · ", parts) + $" · {forecast.PatientsCetteSemaine} cette semaine",
-                    "patients?relance=1"));
-            }
-        }
-
-        return alerts;
+        var parts = new List<string>();
+        if (late > 0) parts.Add($"{late} en retard");
+        if (today > 0) parts.Add($"{today} attendu{(today > 1 ? "s" : "")} aujourd'hui");
+        return
+        [
+            new AgentAlert(
+                $"chronic:{now:yyyy-MM-dd}",
+                "Malades chroniques à relancer",
+                string.Join(" · ", parts) + $" · {forecast.PatientsCetteSemaine} cette semaine",
+                "patients?relance=1")
+        ];
     }
 
-    /// <summary>The CNAS follow-up of the last six months; null when it cannot be read (the other alerts still go).</summary>
+    /// <summary>
+    /// The bordereaux newly at <see cref="EtapeBordereau.Paye"/>, with what the transfer left unpaid. The first run
+    /// only records what is already paid, so installing the agent does not report months of old payments.
+    /// </summary>
+    public static List<AgentAlert> ComputePayments(AlertState state, IReadOnlyCollection<SuiviBordereau> suivi)
+    {
+        var paid = suivi.Where(s => s.Etape == EtapeBordereau.Paye).ToList();
+        var nouveaux = paid.Where(s => !state.PaidBordereaux.Contains(s.NumBord))
+            .OrderBy(s => s.NumBord, StringComparer.Ordinal).ToList();
+        var premier = !state.Initialized;
+        // Only the period of the follow-up is kept: older numbers would only grow the file.
+        state.PaidBordereaux = paid.Select(s => s.NumBord).ToHashSet();
+        state.Initialized = true;
+
+        if (premier || nouveaux.Count == 0)
+            return [];
+
+        if (nouveaux.Count > MaxDetailedPayments)
+        {
+            var nonPaye = nouveaux.Sum(s => s.MontantRejete);
+            return
+            [
+                new AgentAlert(
+                    $"paid:{string.Join(',', nouveaux.Select(s => s.NumBord))}",
+                    $"{nouveaux.Count} bordereaux payés",
+                    $"Virements : {Money(nouveaux.Sum(s => s.MontantVire))}" + (nonPaye > 0 ? $" · {Money(nonPaye)} non payés" : ""),
+                    "bordereaux?filtre=payes")
+            ];
+        }
+
+        return nouveaux.Select(s => new AgentAlert(
+            $"paid:{s.NumBord}",
+            $"Bordereau N° {s.NumBord} payé",
+            $"Virement de {Money(s.MontantVire)}" + (s.MontantRejete > 0 ? $" · {Money(s.MontantRejete)} non payés" : "") + $" · {s.Centre}",
+            $"bordereaux/{Uri.EscapeDataString(s.NumBord)}")).ToList();
+    }
+
+    /// <summary>The payment follow-up of the last six months; null when it cannot be read (the other alerts still go).</summary>
     private async Task<List<SuiviBordereau>?> SuiviAsync()
     {
-        if (paiements is null)
-            return null;
         try
         {
             return (await paiements.GetSuiviAllAsync(DateTime.Today.AddMonths(-6), null)).Items;
@@ -142,18 +147,6 @@ public class AlertTracker(ILogger logger, LocalDb db, WatchlistStore watchlist, 
             logger.LogWarning(ex, "Alerts: payment follow-up unavailable");
             return null;
         }
-    }
-
-    /// <summary>
-    /// CHIFA only writes the virement when the pharmacist clicks "Suivi" in it: a bordereau the CNAS paid (as the
-    /// agent read it) counts as paid for the payment alert even before that.
-    /// </summary>
-    public static void WithCnasVirements(IEnumerable<RejetDto> rejets, IEnumerable<SuiviBordereau> suivi)
-    {
-        var vire = suivi.Where(s => s.MontantVire > 0).ToDictionary(s => s.NumBord, s => s.MontantVire);
-        foreach (var r in rejets)
-            if (!r.EstOuvert && r.MontantVirement <= 0 && r.NumBord is not null && vire.TryGetValue(r.NumBord, out var montant))
-                r.MontantVirement = montant;
     }
 
     /// <summary>
@@ -181,14 +174,14 @@ public class AlertTracker(ILogger logger, LocalDb db, WatchlistStore watchlist, 
                     $"rejets:{string.Join(',', nouveaux.Select(s => s.NumBord))}",
                     $"{nouveaux.Count} bordereaux avec des factures rejetées",
                     $"{Factures(nouveaux.Sum(s => s.NbRejetees), nouveaux.Sum(s => s.NbPartielles))} · {Money(nouveaux.Sum(s => s.MontantRejete))} non payés",
-                    "rejets")
+                    "bordereaux?filtre=rejets")
             ];
 
         return nouveaux.Select(s => new AgentAlert(
             $"rejets:{s.NumBord}",
             $"Factures rejetées, bordereau N° {s.NumBord}",
             $"{Factures(s.NbRejetees, s.NbPartielles)} · {Money(s.MontantRejete)} non payés par la CNAS",
-            $"rejets/{Uri.EscapeDataString(s.NumBord)}")).ToList();
+            $"bordereaux/{Uri.EscapeDataString(s.NumBord)}")).ToList();
     }
 
     private static string Factures(int rejetees, int partielles)
@@ -212,24 +205,24 @@ public class AlertTracker(ILogger logger, LocalDb db, WatchlistStore watchlist, 
     }
 
     /// <param name="bordereaux">The bordereaux returned by <see cref="TrackClosures"/>; one deleted meanwhile is simply absent.</param>
-    public static List<AgentAlert> ComputeClosures(IEnumerable<RejetDto> bordereaux)
+    public static List<AgentAlert> ComputeClosures(IEnumerable<SuiviBordereau> bordereaux)
     {
-        var closed = bordereaux.Where(b => !b.EstOuvert && !string.IsNullOrEmpty(b.NumBord)).OrderBy(b => b.NumBord).ToList();
+        var closed = bordereaux.Where(b => b.Etape != EtapeBordereau.Ouvert).OrderBy(b => b.NumBord, StringComparer.Ordinal).ToList();
         if (closed.Count > MaxDetailedPayments)
             return
             [
                 new AgentAlert(
                     $"closed:{string.Join(',', closed.Select(b => b.NumBord))}",
                     $"{closed.Count} bordereaux clôturés",
-                    $"{closed.Sum(b => b.NombreFactures)} factures · {Money(closed.Sum(b => b.MontantFacture))} dus par les caisses",
+                    $"{closed.Sum(b => b.NbFactures)} factures · {Money(closed.Sum(b => b.MontantDu))} dus par les caisses",
                     "bordereaux")
             ];
 
         return closed.Select(b => new AgentAlert(
             $"closed:{b.NumBord}",
             $"Bordereau N° {b.NumBord} clôturé",
-            $"{b.NombreFactures} facture{(b.NombreFactures > 1 ? "s" : "")} · {Money(b.MontantFacture)} dus · {b.Centre}",
-            "bordereaux")).ToList();
+            $"{b.NbFactures} facture{(b.NbFactures > 1 ? "s" : "")} · {Money(b.MontantDu)} dus · {b.Centre}",
+            $"bordereaux/{Uri.EscapeDataString(b.NumBord)}")).ToList();
     }
 
     public static DateTime FacturesSince(AlertState state, DateTime now) => (state.LastFactureDate ?? now) - FactureOverlap;

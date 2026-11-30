@@ -71,56 +71,6 @@ public class Facture
     public bool LongDuree { get; init; }
 }
 
-public class Bordereau
-{
-    public string? Num { get; init; }
-    public string? Center { get; init; }
-    public DateTime? FirstFacture { get; init; }
-    public DateTime? LastFacture { get; init; }
-    public int? Nmbr { get; init; }
-    public decimal? Virment { get; init; }
-    public char? State { get; init; }
-    public decimal? MontOff { get; init; }
-    public decimal? Maj { get; init; }
-    public decimal? MontGlobal { get; init; }
-    public decimal? MontAss { get; init; }
-    public DateTime? DateDepotFtp { get; init; }
-    public DateTime? DateOuverture { get; init; }
-    public DateTime? DateCloture { get; init; }
-
-    /// <summary>False for CASNOS: CHIFA never receives its virements. An agent older than the flag sends nothing: true.</summary>
-    public bool PaiementSuivi { get; init; } = true;
-
-    public bool EstOuvert => State == 'O';
-
-    /// <summary>CHIFA writes 01/01/1900 when the bordereau was never deposited.</summary>
-    public DateTime? Depot => DateDepotFtp is { Year: > 2000 } d ? d : null;
-
-    public static string UrlOf(string num) => $"bordereaux/{Uri.EscapeDataString(num)}";
-}
-
-public class BordereauDetail
-{
-    public Bordereau Bordereau { get; init; } = new();
-    public List<Facture> Factures { get; init; } = [];
-}
-
-public class Rejet
-{
-    public string? NumBord { get; init; }
-    public string? Centre { get; init; }
-    public DateTime? DateBord { get; init; }
-    public int NombreFactures { get; init; }
-    public decimal MontantFacture { get; init; }
-    public decimal MontantVirement { get; init; }
-    public decimal MontantRejete { get; init; }
-    public decimal MontantEnAttente { get; init; }
-    public decimal TauxRejet { get; init; }
-    public bool EstOuvert { get; init; }
-    public bool EstPaye { get; init; }
-    public string? StatutRejet { get; init; }
-}
-
 public class Psychotrope
 {
     public string? NumFact { get; init; }
@@ -339,9 +289,6 @@ public class StatRow
     public decimal Maj { get; init; }
     public decimal Marge { get; init; }
     public decimal Brut { get; init; }
-    public decimal? Virement { get; init; }
-    public decimal? Ecart { get; init; }
-    public bool PaiementSuivi { get; init; } = true;
 }
 
 public record Stats(string Kind, int Count, List<StatRow> Rows, StatRow Totals);

@@ -1,5 +1,6 @@
 @page "/bordereaux/{NumBord}"
-@inherits Detail<BordereauDetail>
+@using CHIFA.Contract
+@inherits Detail<SuiviDetail>
 
 <div class="page-head">
     <BackButton Fallback="bordereaux" />
@@ -10,7 +11,7 @@
 {
     <ErrorBox Error="Error" Retry="LoadAsync" />
 }
-else if (Loading)
+else if (Loading && Data is null)
 {
     <Loading />
 }
@@ -21,58 +22,230 @@ else if (NotFound || Data is null)
 else
 {
     var b = Data.Bordereau;
-    var fae = (b.Nmbr ?? 0) * 5m;
-    var rejete = b.Virment > 0 ? b.MontGlobal - b.Virment : null;
-    <section class="card hero">
-        <span class="label">Montant dû</span>
-        <span class="amount">@Fmt.Money(b.MontGlobal)</span>
-        <span class="muted">@b.Center · @Fmt.Number(b.Nmbr) factures</span>
-    </section>
-
-    <BordereauTags B="b" />
-
-    @if (!b.EstOuvert && b.PaiementSuivi)
+    var m = b.Montants;
+    var (label, montant) = b switch
     {
-        <a class="button secondary wide" href="@Rejets.UrlOf(NumBord)">Paiement facture par facture (CNAS)</a>
+        { MontantRejete: > 0 } => ("Non payé par la CNAS", b.MontantRejete),
+        { MontantVire: > 0 } => ("Viré par la CNAS", b.MontantVire),
+        _ => ("Montant dû", b.MontantDu)
+    };
+    <section class="card hero">
+        <span class="label">@label</span>
+        <span class="amount">@Fmt.Money(montant)</span>
+        <span class="muted">@b.Centre · @Fmt.Number(b.NbFactures) factures</span>
+    </section>
+    <BordereauStatut B="b" />
+
+    @if (Data.Avertissement is { } avertissement)
+    {
+        <p class="card muted small">@avertissement</p>
     }
 
-    <section class="kpis">
-        <div class="card kpi"><span class="label">Viré</span><span class="value">@Fmt.Money(b.Virment)</span></div>
-        <div class="card kpi"><span class="label">Rejeté</span><span class="value @(rejete > 0 ? "bad-text" : "")">@(rejete is { } r ? Fmt.Money(r) : "—")</span></div>
-    </section>
+    @if (b.Etape >= EtapeBordereau.EnPaiement)
+    {
+        <section class="kpis">
+            <div class="card kpi"><span class="label">Dû</span><span class="value">@Fmt.Money(b.MontantDu)</span></div>
+            <div class="card kpi"><span class="label">Viré</span><span class="value">@(b.MontantVire > 0 ? Fmt.Money(b.MontantVire) : "—")</span></div>
+            <div class="card kpi"><span class="label">Rejetées</span><span class="value @(b.NbRejetees > 0 ? "bad-text" : "")">@b.NbRejetees</span></div>
+            <div class="card kpi"><span class="label">Payées en partie</span><span class="value">@b.NbPartielles</span></div>
+        </section>
+    }
 
     <section class="card">
         <dl class="facts">
-            <div><dt>Part caisse</dt><dd>@Fmt.Money(b.MontOff)</dd></div>
-            <div><dt>Majorations</dt><dd>@Fmt.Money(b.Maj)</dd></div>
-            <div><dt>FAE</dt><dd>@Fmt.Money(fae)</dd></div>
-            <div><dt>Part assurés</dt><dd>@Fmt.Money(b.MontAss)</dd></div>
-            <div><dt>Factures</dt><dd>@Fmt.Date(b.FirstFacture) → @Fmt.Date(b.LastFacture)</dd></div>
-            <div><dt>Ouvert le</dt><dd>@Fmt.Date(Real(b.DateOuverture) ?? b.FirstFacture)</dd></div>
-            @if (!b.EstOuvert)
-            {
-                <div><dt>Clôturé le</dt><dd>@Fmt.Date(Real(b.DateCloture) ?? b.LastFacture)</dd></div>
-            }
-            <div><dt>Déposé le</dt><dd>@Fmt.Date(b.Depot)</dd></div>
+            <div><dt>Part caisse</dt><dd>@Fmt.Money(m.PartCaisse)</dd></div>
+            <div><dt>Majorations</dt><dd>@Fmt.Money(m.Majorations)</dd></div>
+            <div><dt>FAE</dt><dd>@Fmt.Money(m.Fae)</dd></div>
+            <div><dt><strong>Dû par la caisse</strong></dt><dd><strong>@Fmt.Money(b.MontantDu)</strong></dd></div>
+            <div><dt>Part assurés</dt><dd>@Fmt.Money(m.PartAssures)</dd></div>
+            <div><dt>Factures</dt><dd>@Fmt.Date(b.PremiereFacture) → @Fmt.Date(b.DerniereFacture)</dd></div>
         </dl>
     </section>
 
-    <h2 class="section-title">Factures (@Data.Factures.Count)</h2>
-    @if (Data.Factures.Count == 0)
+    @if (b.Etape != EtapeBordereau.Ouvert)
     {
-        <div class="empty">Aucune facture.</div>
+        <section class="card">
+            <dl class="facts">
+                @foreach (var j in Libelles.Chronologie(b))
+                {
+                    <div><dt>@j.Libelle</dt><dd>@(j.Date is { } d ? Fmt.Date(d) : j.Atteint ? "✓" : "—")</dd></div>
+                }
+                @if (b.EcartNonDetaille > 0)
+                {
+                    <div><dt>Écart non détaillé</dt><dd>@Fmt.Money(b.EcartNonDetaille)</dd></div>
+                }
+                @if (b.Suivi)
+                {
+                    <div><dt>CNAS consultée</dt><dd>@Fmt.Stamp(b.FetchedAt)</dd></div>
+                }
+            </dl>
+        </section>
     }
-    @foreach (var f in Data.Factures)
+
+    @if (b.Suivi && b.Etape != EtapeBordereau.Ouvert)
     {
-        <FactureCard F="f" ShowNumAssure="true" />
+        <button class="button secondary wide" disabled="@Loading" @onclick="RefreshAsync">
+            @(Loading ? "Interrogation de la CNAS…" : "Interroger la CNAS maintenant")
+        </button>
+    }
+
+    <h2 class="section-title">Factures (@Data.Factures.Count)</h2>
+    <div class="chips small">
+        @foreach (var (nom, filtre) in Filtres)
+        {
+            <button class="chip @(filtre == _filtre ? "active" : "")" @onclick="() => Choisir(filtre)">@nom (@Data.Factures.Count(f => Garde(f, filtre)))</button>
+        }
+    </div>
+
+    var factures = Data.Factures.Where(f => Garde(f, _filtre))
+        .OrderByDescending(f => f.Difference ?? 0m).ThenBy(f => f.NumFact, StringComparer.Ordinal).ToList();
+    @if (factures.Count == 0)
+    {
+        <div class="empty">@(_filtre == Filtre.Rejets && b.DetailDisponible ? "Aucune facture rejetée." : "Aucune facture.")</div>
+    }
+    @foreach (var f in factures)
+    {
+        <div class="card item">
+            <div class="item-head">
+                <strong><a href="factures/@Uri.EscapeDataString(f.NumFact)">@(f.Malade ?? $"N° {f.NumFact}")</a></strong>
+                <span class="tag @Fmt.Css(Libelles.TonOf(f.Statut))">@Libelles.Of(f.Statut)</span>
+            </div>
+            <div class="item-sub">
+                <span>Facture N° @f.NumFact · @Fmt.Date(f.DateFact)<br />Assuré @f.NumAssure-@f.Rang</span>
+            </div>
+            <dl class="figures">
+                <div><dt>Dû</dt><dd>@Fmt.Money(f.MontantDu)</dd></div>
+                @if (f.MontantPaye is { } paye)
+                {
+                    <div><dt>Payé</dt><dd>@Fmt.Money(paye)</dd></div>
+                }
+                @if (f.Difference is > 0 and var diff && f.Statut != StatutFacture.Annulee)
+                {
+                    <div class="bad"><dt>Manque</dt><dd>@Fmt.Money(diff)</dd></div>
+                }
+            </dl>
+            @if (f.Statut == StatutFacture.Annulee)
+            {
+                <p class="muted small">Annulée par @f.AnnuleePar le @Fmt.Stamp(f.AnnuleeLe) : @f.Motif</p>
+            }
+
+            @if (_edition == f.NumFact)
+            {
+                <div class="form">
+                    @if (f.Statut != StatutFacture.Annulee)
+                    {
+                        <textarea rows="2" maxlength="@AnnulationRequest.MaxMotif" placeholder="Motif (doublon, refaite, déposée en complément…)" @bind="_motif"></textarea>
+                    }
+                    @if (_erreur is { } erreur)
+                    {
+                        <p class="bad-text small">@erreur</p>
+                    }
+                    <div class="tags">
+                        <button class="button small @(f.Statut == StatutFacture.Annulee ? "" : "danger")" disabled="@_envoi"
+                                @onclick="() => AnnulerAsync(f, f.Statut != StatutFacture.Annulee)">
+                            @(f.Statut == StatutFacture.Annulee ? "Restaurer" : "Annuler la facture")
+                        </button>
+                        <button class="button small secondary" @onclick="() => _edition = null">Fermer</button>
+                    </div>
+                </div>
+            }
+            else if (f.Statut is not StatutFacture.EnCours)
+            {
+                <button class="button small secondary" @onclick="() => Editer(f)">
+                    @(f.Statut == StatutFacture.Annulee ? "Restaurer…" : "Annuler…")
+                </button>
+            }
+        </div>
+    }
+
+    @if (Data.AutresFactures.Count > 0)
+    {
+        <h2 class="section-title">Autres factures payées (@Data.AutresFactures.Count)</h2>
+        <p class="muted small">Payées par la CNAS sur ce bordereau, mais absentes de ce bordereau dans CHIFA. Elles ne comptent pas dans les montants.</p>
+        @foreach (var a in Data.AutresFactures)
+        {
+            <div class="card item">
+                <div class="item-head">
+                    <strong>Facture N° @a.NumFact</strong>
+                    <strong>@Fmt.Money(a.MontantPaye)</strong>
+                </div>
+                <div class="item-sub"><span>Assuré @a.NumAssure · @Fmt.Date(a.DateFact)</span></div>
+            </div>
+        }
     }
 }
 
 @code {
     [Parameter] public string NumBord { get; set; } = "";
 
-    protected override Task<BordereauDetail?> FetchAsync() => Api.BordereauAsync(NumBord);
+    private enum Filtre { Rejets, Payees, Annulees, Toutes }
 
-    /// <summary>CHIFA writes 01/01/1900 for a date it never set (always, for opening and closing).</summary>
-    private static DateTime? Real(DateTime? date) => date is { Year: > 2000 } d ? d : null;
+    private static readonly (string Label, Filtre Filtre)[] Filtres =
+        [("Rejets", Filtre.Rejets), ("Payées", Filtre.Payees), ("Annulées", Filtre.Annulees), ("Toutes", Filtre.Toutes)];
+
+    private Filtre _filtre = Filtre.Toutes;
+    private bool _filtreChoisi;
+    private bool _refresh;
+    private string? _edition;
+    private string? _motif;
+    private string? _erreur;
+    private bool _envoi;
+
+    protected override async Task<SuiviDetail?> FetchAsync()
+    {
+        var refresh = _refresh;
+        _refresh = false;
+        var detail = await Api.BordereauAsync(NumBord, refresh);
+        // The rejects first when there are some; before the journal there are none, so every facture.
+        if (detail is not null && !_filtreChoisi)
+            _filtre = detail.Bordereau is { DetailDisponible: true, NbRejets: > 0 } ? Filtre.Rejets : Filtre.Toutes;
+        return detail;
+    }
+
+    private void Choisir(Filtre filtre)
+    {
+        _filtre = filtre;
+        _filtreChoisi = true;
+    }
+
+    private Task RefreshAsync()
+    {
+        _refresh = true;
+        return LoadAsync();
+    }
+
+    private static bool Garde(FacturePaiement f, Filtre filtre) => filtre switch
+    {
+        Filtre.Rejets => f.Statut is StatutFacture.Rejetee or StatutFacture.PayeePartiellement,
+        Filtre.Payees => f.Statut == StatutFacture.Payee,
+        Filtre.Annulees => f.Statut == StatutFacture.Annulee,
+        _ => true
+    };
+
+    private void Editer(FacturePaiement f)
+    {
+        _edition = f.NumFact;
+        _motif = null;
+        _erreur = null;
+    }
+
+    private async Task AnnulerAsync(FacturePaiement f, bool annulee)
+    {
+        _envoi = true;
+        _erreur = null;
+        try
+        {
+            await Api.AnnulerFactureAsync(NumBord, f.NumFact, annulee, _motif);
+            _edition = null;
+            await LoadAsync();
+        }
+        catch (ApiException ex)
+        {
+            _erreur = ex.Detail ?? ex.Title;
+        }
+        finally
+        {
+            _envoi = false;
+        }
+    }
 }

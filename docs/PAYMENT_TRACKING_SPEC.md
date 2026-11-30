@@ -32,7 +32,7 @@
 | D7 | الواجهات | سطح المكتب + الهاتف. |
 | D8 | شاشة الـbordereaux | Solde في الأعلى + مراحل الـbordereau بتواريخها + فلتر حسب المرحلة. بدون تصدير Excel الآن. |
 | D9 | فواتير الكشف غير الموجودة في الـbordereau | قسم منفصل «Autres factures»، خارج المجاميع. |
-| D10 | هامش التقريب | 1 دج (`RejetDto.ToleranceArrondi`). |
+| D10 | هامش التقريب | 1 دج (`PaiementCalculator.Tolerance`). |
 | D11 | الإشعارات | «Bordereau payé» و«Rejets détectés». لا إشعار «غير مدفوع منذ مدة». |
 
 ---
@@ -243,7 +243,7 @@ public class AnnulationHistorique
 
 | المرحلة | المصدر |
 |---|---|
-| Ouvert / Clôturé / Déposé | CHIFA: `etat`, `date_cloture`, `date_depot_ftp` (التواريخ قبل 2000 = لا تاريخ، `RejetDto.DateMinimaleValide`) |
+| Ouvert / Clôturé / Déposé | CHIFA: `etat`, `date_cloture`, `date_depot_ftp` (التواريخ قبل 2000 = لا تاريخ، `PaiementCalculator.DateValide`) |
 | Reçu CNAS | `etatBordPS[0..1]` (تحميل/استلام)، الكشف `etat = L` |
 | En paiement | كشف الدفع صادر: `etat = P` أو `etatBordPS[2]` (date_paiement)، ولا تحويل بعد |
 | Payé | `etatBordPS[3]` (تاريخ التحويل) **أو** `[4] > 0` |
@@ -253,13 +253,19 @@ public class AnnulationHistorique
 
 ### 5.5 نتيجة الـbordereau (`ResultatPaiement`)
 
-فقط عندما المرحلة = «Payé»:
+حالة الـbordereau محوران فقط، في كل الشاشات (الهاتف، سطح المكتب، الإشعارات): **المرحلة** (§5.4) و**النتيجة**. النتيجة خاصية محسوبة `SuiviBordereau.Resultat` في `CHIFA.Contract`، والتسميات والألوان (`Ton`) كلها في `Libelles`؛ لا شاشة تحسب حالة بنفسها.
 
-| الشرط | النتيجة |
-|---|---|
-| لا كشف | **Payé** (بدون تفصيل) — تُعرض «Détail non disponible» |
-| كل الفواتير Payée أو Annulée | **Payé sans rejet** |
-| يوجد Rejetée أو Payée partiellement | **Payé avec rejets** + عدد + مبلغ |
+النتيجة `null` قبل «En paiement»، ثم:
+
+| الشرط | النتيجة | ما يُعرض |
+|---|---|---|
+| فاتورة Rejetée أو Payée partiellement، أو تحويل أقل من المستحق | `AvecRejets` | «2 rejetées · 1 payée en partie»، أو «Écart de paiement» إن لم تُعرف الفواتير |
+| الكشف معروف بلا رفض، أو تحويل يغطي المستحق | `SansRejet` | «Sans rejet» |
+| مرحلة الدفع بلا كشف مقروء | `NonDetaille` | «Détail indisponible» |
+
+- CASNOS: `Suivi = false` → شارة «Paiement non suivi» بدل النتيجة.
+- `Libelles.Chronologie`: مرحلة تمّت دون تاريخ (إغلاق CHIFA دائماً 1900، أو `date_paiement` الغائبة عند CNAS) تُعرض «✓»، والتي لم تحدث «—».
+- «Dû» واحد في كل مكان: `MontantDu` فاتورةً فاتورة دون الملغاة، ومعه تفصيله `MontantsDus` (part caisse، majorations، FAE، part assurés) من نفس الصفوف.
 
 - لكل فاتورة: `max(0, مستحق − مدفوع)`؛ دفعة زائدة لفاتورة لا تُخفي رفض أخرى.
 - للـbordereau المدفوع: الرقم المعروض هو المال الحقيقي `مستحق − mont_vir`، والفرق بينه وبين مجموع فروق الفواتير يُعرض «Écart non détaillé». (تحقق 2026-11-28: الرقمان متساويان في `023526` و`022626`؛ في `023926` الفرق 5 دج = FAE لم تُدفع على إحدى الفاتورتين الجزئيتين.)
@@ -305,6 +311,8 @@ Solde = Σ (مستحق الـbordereaux المغلقة التي لم تُدفع 
 ### 6.3 عند الطلب
 
 `RefreshPaiement(numBord)` يجلب الاثنين فوراً بغض النظر عن `Definitif`. حد: مرة كل دقيقة لكل bordereau.
+
+ترتيب المصادر عند فتح التفاصيل (`PaiementService.DoitInterroger`): CHIFA أولاً، ثم ردود CNAS المحفوظة في smartchifa.db، وإن لم تُسأل CNAS عن هذا الـbordereau أبداً (مغلق، غير CASNOS) نسألها فوراً بنفس `RefreshPaiement`. القائمة لا تسأل CNAS أبداً: المهمة اليومية تملؤها.
 
 ### 6.4 الأخطاء
 
@@ -362,8 +370,9 @@ public record AnnulationRequest(string NumFact, string NumBord, bool Annulee, st
 في `OfficineEndpoints.cs`، كلها `RequireOwner()` (هاتف الموظف لا يرى المدفوعات):
 
 ```
-GET  /suivi-bordereaux?from&to&etape&skip&take
-GET  /bordereaux/{num}/paiement?refresh=true|false
+GET  /bordereaux?from&to&etape&rejets&attente&skip&take
+GET  /bordereaux/{num}?refresh=true|false
+POST /bordereaux/{num}/annulations|false
 POST /factures/{num}/annulation
 ```
 
@@ -373,8 +382,9 @@ POST /factures/{num}/annulation
 
 | المفتاح | متى | النص |
 |---|---|---|
-| `paid:{num}` (موجود اليوم، يعتمد `mont_vir` فقط) | أول مرة يصير فيها «Payé» — يُضاف مصدر CNAS `etatBordPS` حتى لا ننتظر ضغط الصيدلي «Suivi» في CHIFA | «Bordereau N° 023926 payé : 818 391,54 DA» |
-| `rejets:{num}` (جديد) | أول كشف فيه Rejetée/Payée partiellement | «023926 : 2 factures rejetées, 16 944,16 DA» → يفتح `bordereaux/{num}` |
+| `paid:{num}` | أول مرة تصير مرحلته «Payé» (تحويل CNAS أو `mont_vir`)، من `SuiviBordereau` | «Bordereau N° 023926 payé» : «Virement de 818 391 DA · 16 944 DA non payés · CNAS» → يفتح `bordereaux/{num}` |
+| `rejets:{num}` | أول كشف فيه Rejetée/Payée partiellement | «023926 : 2 factures rejetées, 16 944,16 DA» → يفتح `bordereaux/{num}` |
+| `closed:{num}` | خروجه من قائمة المفتوحة في CHIFA | عدد الفواتير و`MontantDu` → يفتح `bordereaux/{num}` |
 
 نفس منطق اليوم: أول تشغيل لا يُرسل إشعارات عن القديم، وأكثر من 4 في دورة واحدة → إشعار ملخّص واحد.
 
@@ -386,26 +396,18 @@ POST /factures/{num}/annulation
 
 **شاشة BORDEREAUX** (`BorderauxUC`):
 
-- شريط علوي: `Solde : 1 234 567,00 DA` ← «En attente 1 200 000,00 · Rejeté 34 567,00» + «Dernière mise à jour : aujourd'hui 09:12» + زر «Actualiser».
-- أزرار فلتر المراحل: `Tous · Ouverts · Clôturés · Déposés · Liquidés · Validés · Payés · Payés avec rejets`.
-- أعمدة جديدة: «Étape» (ملوّنة)، «Liquidé le»، «Validé le»، «Payé le»، «Nbr rejets».
-- نقر مزدوج → نافذة تفاصيل الـbordereau.
+- شريط علوي: Solde (reste à recevoir، en attente، non payé) + «CNAS consultée». على جهاز ثانوي: رسالة أن ردود CNAS على الجهاز الرئيسي.
+- أعمدة: «Étape»، «Résultat»، «Viré»، «Payé le»، «Non payé» (ألوان `Ton` عبر `RowColors.Apply`). عمودا CHIFA `State` و`Virment` مخفيان لأن «Étape» و«Viré» يحلّان محلهما.
+- الجهاز الثانوي يحسب نفس المراحل والنتيجة بـ`PaiementService.GetSuiviSansCnasAsync` (CHIFA وحده، دون فتح smartchifa.db).
+- نقر مزدوج أو Entrée (الجهاز الرئيسي فقط) → `PaiementForm`.
 
-**نافذة تفاصيل الـbordereau** (جديدة):
-
-- رأس: الأرقام (Dû / Viré / Rejeté / Différence) + خط زمني للمراحل بتواريخها.
-- جدول الفواتير: N° facture · Malade · Date · Dû · Payé · Différence · Statut (ملوّن). فلتر حسب الحالة.
-- قائمة سياقية: «Annuler la facture…» (يطلب السبب) / «Restaurer» + «Historique».
-- تبويب «Autres factures» إذا وُجدت.
-- على جهاز ثانوي (B4): جدول بدون عمود الحالة + الرسالة.
+**`PaiementForm`**: رأس بالمرحلة والنتيجة والمبالغ والخط الزمني (`Libelles.Chronologie`)، جدول الفواتير ملوّن بحالتها، «Annuler la facture…» / «Restaurer»، وتبويب «Autres factures payées».
 
 ### 8.2 الهاتف (CHIFA.Mobile)
 
-- صفحة **`/rejets`** (Rejets et paiements): بطاقة Solde في الأعلى + فترات (3/6/12 شهراً، سنتان) + فلاتر (Tous / Avec rejets / En paiement / Payés / Reçus CNAS) + بطاقة لكل bordereau بمرحلته وعدد المرفوضة والجزئية. كل بطاقة تفتح `/rejets/{num}`. إذا كان الـagent قديماً تُعرض القائمة القديمة (`RejetsLegacy`).
-- صفحة **`/rejets/{num}` (RejetDetails)**: المبلغ غير المدفوع، التواريخ، زر «Interroger la CNAS maintenant»، الفواتير المرفوضة والجزئية أولاً (فلاتر Rejets / Payées / Annulées / Toutes)، إلغاء/استرجاع مع السبب، وقسم «Autres factures payées» (دفعتها CNAS وليست في هذا الـbordereau).
-- صفحة **`/bordereaux/{num}`**: زر «Paiement facture par facture (CNAS)» يفتح الصفحة السابقة.
-- بطاقة الفاتورة: ضغط مطوّل أو زر «⋯» → Annuler / Restaurer مع السبب.
-- إن كان الـagent قديماً (method غير معروفة) → نرجع للعرض الحالي بدون أخطاء.
+- صفحة **`/bordereaux`** (Bordereaux et paiements، في شريط التبويب): بطاقة Solde + فترات (3/6/12 شهراً، سنتان) + فلاتر (Tous / Avec rejets / En paiement / Payés / En attente؛ `?filtre=rejets|paiement|payes|attente` لروابط الإشعارات) + بطاقة لكل bordereau بالمستحق والمحوّل وغير المدفوع وشارات `BordereauStatut`. كل بطاقة تفتح `/bordereaux/{num}`.
+- صفحة **`/bordereaux/{num}`**: غير المدفوع أو المحوّل أو المستحق، شارات الحالة، تفصيل `MontantsDus`، الخط الزمني بـ«✓» للمراحل بلا تاريخ، زر «Interroger la CNAS maintenant»، الفواتير المرفوضة والجزئية أولاً (فلاتر Rejets / Payées / Annulées / Toutes) وكل اسم يفتح الفاتورة، إلغاء/استرجاع مع السبب، و«Autres factures payées».
+- لا عرض احتياطي: إذا كان SmartCHIFA على حاسوب الصيدلية أقدم من هذه الصفحات، يرد الـgateway بـ424 وتعرض الصفحة رسالته «Mettez à jour SmartCHIFA…».
 
 ### 8.3 الإعدادات (سطح المكتب، الجهاز الرئيسي)
 

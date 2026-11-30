@@ -133,12 +133,12 @@ public class PaiementCalculatorTests
         var recu = new CnasEtatBord(depot, null, null, null, 0m);
         var journalL = new CnasJournal("L", depot, null, null, []);
 
-        PaiementCalculator.Etape(true, null, null, 0m, null, null).Should().Be(EtapeBordereau.Ouvert);
-        PaiementCalculator.Etape(false, new DateTime(1900, 1, 1), new DateTime(1900, 1, 1), 0m, null, null).Should().Be(EtapeBordereau.Cloture);
-        PaiementCalculator.Etape(false, null, depot, 0m, null, null).Should().Be(EtapeBordereau.Depose);
-        PaiementCalculator.Etape(false, null, depot, 0m, recu, journalL).Should().Be(EtapeBordereau.RecuCnas);
-        PaiementCalculator.Etape(false, null, depot, 0m, recu, Paye()).Should().Be(EtapeBordereau.EnPaiement);
-        PaiementCalculator.Etape(false, null, depot, 0m, recu with { DateVirement = depot.AddDays(50) }, Paye()).Should().Be(EtapeBordereau.Paye);
-        PaiementCalculator.Etape(false, null, depot, 1_000m, null, null).Should().Be(EtapeBordereau.Paye);
+        PaiementCalculator.Etape(true, null, 0m, null, null).Should().Be(EtapeBordereau.Ouvert);
+        PaiementCalculator.Etape(false, new DateTime(1900, 1, 1), 0m, null, null).Should().Be(EtapeBordereau.Cloture);
+        PaiementCalculator.Etape(false, depot, 0m, null, null).Should().Be(EtapeBordereau.Depose);
+        PaiementCalculator.Etape(false, depot, 0m, recu, journalL).Should().Be(EtapeBordereau.RecuCnas);
+        PaiementCalculator.Etape(false, depot, 0m, recu, Paye()).Should().Be(EtapeBordereau.EnPaiement);
+        PaiementCalculator.Etape(false, depot, 0m, recu with { DateVirement = depot.AddDays(50) }, Paye()).Should().Be(EtapeBordereau.Paye);
+        PaiementCalculator.Etape(false, depot, 1_000m, null, null).Should().Be(EtapeBordereau.Paye);
     }
 }

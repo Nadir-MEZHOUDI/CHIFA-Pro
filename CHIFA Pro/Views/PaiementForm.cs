@@ -127,14 +127,15 @@ public sealed class PaiementForm : XtraForm
     {
         var b = detail.Bordereau;
         static string M(decimal value) => value.ToString("N2") + " DA";
-        static string D(DateTime? date) => date?.ToString("dd/MM/yyyy") ?? "—";
+        static string J(Jalon j) => $"{j.Libelle} {j.Date?.ToString("dd/MM/yyyy") ?? (j.Atteint ? "✓" : "—")}";
+        var resultat = Libelles.Resultat(b) is { } r ? $" · <b>{r}</b>" : "";
 
         _resume.Text =
-            $"<b>{Libelles.Of(b.Etape)}</b> · {b.Centre} · {b.NbFactures} factures · dû <b>{M(b.MontantDu)}</b>" +
+            $"<b>{Libelles.Of(b.Etape)}</b>{resultat} · {b.Centre} · {b.NbFactures} factures · dû <b>{M(b.MontantDu)}</b>" +
             (b.MontantVire > 0 ? $" · viré <b>{M(b.MontantVire)}</b>" : "") +
-            (b.MontantRejete > 0 ? $" · <color=crimson>non payé <b>{M(b.MontantRejete)}</b> ({b.NbRejetees} rejetée(s), {b.NbPartielles} en partie)</color>" : "") +
+            (b.MontantRejete > 0 ? $" · <color=crimson>non payé <b>{M(b.MontantRejete)}</b></color>" : "") +
             (b.EcartNonDetaille > 0 ? $" · écart non détaillé {M(b.EcartNonDetaille)}" : "") +
-            $"<br>Déposé {D(b.DateDepot)} · reçu CNAS {D(b.DateReception)} · journal {D(b.DatePaiement)} · virement {D(b.DateVirement)}" +
+            $"<br>{string.Join(" · ", Libelles.Chronologie(b).Select(J))}" +
             $" · CNAS consultée {b.FetchedAt?.ToString("dd/MM/yyyy HH:mm") ?? "jamais"}" +
             (detail.Avertissement is { } a ? $"<br><color=darkorange>{a}</color>" : "");
 
@@ -210,20 +211,15 @@ public sealed class PaiementForm : XtraForm
             return;
         switch (ligne.F.Statut)
         {
-            case StatutFacture.Rejetee:
-                e.Appearance.BackColor = Color.FromArgb(255, 235, 235);
-                e.Appearance.ForeColor = Color.Crimson;
-                break;
-            case StatutFacture.PayeePartiellement:
-                e.Appearance.BackColor = Color.FromArgb(255, 243, 224);
-                e.Appearance.ForeColor = Color.FromArgb(194, 65, 12);
-                break;
             case StatutFacture.Annulee:
                 e.Appearance.ForeColor = Color.Gray;
                 e.Appearance.FontStyleDelta = FontStyle.Strikeout;
                 break;
-            case StatutFacture.Payee when e.Column.FieldName == nameof(Ligne.Statut):
-                e.Appearance.ForeColor = Color.SeaGreen;
+            // A paid facture is coloured on its status only: whole green rows would hide the rejected ones.
+            case StatutFacture.Payee when e.Column.FieldName != nameof(Ligne.Statut):
+                break;
+            default:
+                RowColors.Apply(e.Appearance, Libelles.TonOf(ligne.F.Statut));
                 break;
         }
     }

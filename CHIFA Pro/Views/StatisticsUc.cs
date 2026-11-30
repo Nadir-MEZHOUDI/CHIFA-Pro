@@ -1,4 +1,6 @@
 using System.ComponentModel;
+using CHIFA.Agent.Paiements;
+using CHIFA.Services.Statistics;
 using DevExpress.XtraBars;
 using DevExpress.XtraCharts;
 using DevExpress.XtraGrid;
@@ -295,7 +297,8 @@ public partial class StatisticsUc : XtraUserControl, INavigable
             }
             if (tab.Name is nameof(tabBordereaux) or nameof(tabBordereauxTable))
             {
-                var data = await StatisticsService.Instance.BordereauxAsync(cancellationToken: cancellationToken);
+                var data = (await StatisticsService.Instance.BordereauxAsync(cancellationToken: cancellationToken)).ToList();
+                await AddPaiementsAsync(data, cancellationToken);
                 if (cancellationToken.IsCancellationRequested)
                     return;
 
@@ -697,6 +700,34 @@ public partial class StatisticsUc : XtraUserControl, INavigable
         _disposed = true;
 
         _reloads.Stop();
+    }
+
+    /// <summary>
+    /// "Viré" and "Non payé" from the payment follow-up, the same figures as the Bordereaux screen: with the CNAS
+    /// answers on the main computer, CHIFA alone elsewhere. Left empty when it cannot be read.
+    /// </summary>
+    private static async Task AddPaiementsAsync(List<BordStatDto> rows, CancellationToken ct)
+    {
+        if (rows.Count == 0)
+            return;
+        try
+        {
+            var from = rows.Min(r => r.DateFin)?.Date;
+            var suivi = DesktopPaiements.Service is { } service
+                ? (await service.GetSuiviAllAsync(from, null, ct)).Items
+                : await PaiementService.GetSuiviSansCnasAsync(from, null, ct);
+            var byNum = suivi.ToDictionary(s => s.NumBord);
+            foreach (var row in rows)
+                if (byNum.TryGetValue(row.Num, out var s))
+                {
+                    row.Virement = s.MontantVire > 0 ? s.MontantVire : null;
+                    row.NonPaye = s.MontantRejete > 0 ? s.MontantRejete : null;
+                }
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            ex.Log();
+        }
     }
 }
 
