@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>تابع فواتير الشفاء مع SmartCHIFA</title>
+  <meta name="description" content="تواصل الفوترة على الشفاء كالمعتاد، وتابع الفواتير والمستحقات والمرفوضات مع SmartCHIFA. شرح قصير على صور البرنامج.">
+  <meta name="robots" content="noindex, follow">
+  <meta name="theme-color" content="#0b3b2e">
+  <link rel="icon" href="../../assets/favicon-48.png">
+  <link rel="preload" href="../../assets/fonts/ibm-plex-sans-arabic-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/ibm-plex-sans-arabic-700-arabic.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    /* Existing brand, independent comparison page. Native HTML/CSS, no dependencies.
+       Design: practical illustrated guide. Variance 4 / motion 2 / density 4.
+       Radius: scenes 16px, annotations and controls 8px. Green is the sole accent.
+       Text overlays are intentional: the requested explanations belong on the images. */
+    @font-face{font-family:Plex;src:url(../../assets/fonts/ibm-plex-sans-arabic-400-arabic.woff2) format('woff2');font-weight:400;font-display:swap}
+    @font-face{font-family:Plex;src:url(../../assets/fonts/ibm-plex-sans-arabic-700-arabic.woff2) format('woff2');font-weight:700;font-display:swap}
+    :root{color-scheme:light;--bg:#f7f9f8;--surface:#fff;--ink:#132b23;--muted:#53655e;--green:#0b6547;--deep:#0b3b2e;--soft:#e6f1eb;--line:#d9e4dd;--note:#0b3b2e;--note-ink:#fff;--shadow:0 16px 50px -30px #0b3b2e55}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:94px}
+    body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 Plex,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+    button,a{-webkit-tap-highlight-color:transparent}
+    button{font:inherit;cursor:pointer}
+    a{color:inherit;text-underline-offset:5px}
+    a:hover{color:var(--green)}
+    a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--green);outline-offset:5px}
+    img{display:block;max-width:100%;height:auto}
+    h1,h2,h3,p,figure{margin:0}
+    h1,h2,h3{font-weight:700;line-height:1.5}
+    [hidden]{display:none!important}
+    .wrap{width:min(1160px,calc(100% - 64px));margin-inline:auto}
+    .skip{position:fixed;top:8px;right:16px;transform:translateY(-160%);z-index:20;background:var(--surface);padding:10px}
+    .skip:focus{transform:none}
+    header{background:var(--surface);border-bottom:1px solid var(--line)}
+    .nav{height:76px;display:flex;align-items:center;gap:32px}
+    .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 23px/1 Arial,sans-serif;direction:ltr}
+    .brand img{width:36px;height:36px}
+    .brand span{color:var(--green)}
+    .nav nav{display:flex;gap:27px;margin-inline-start:auto;font-size:16px}
+    .nav nav a{text-decoration:none}
+    .previous{border:1px solid var(--line);padding:6px 16px;border-radius:8px;font-size:15px;text-decoration:none;white-space:nowrap}
+    .intro{padding:54px 0 30px}
+    .intro h1{font-size:clamp(30px,3.8vw,48px);letter-spacing:-.5px}
+    .intro h1 span{color:var(--green)}
+    .intro p{max-width:620px;color:var(--muted);margin-top:18px;font-size:19px;line-height:1.9}
+    .desktop{padding-bottom:66px}
+    .scene-toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:15px}
+    .view-switch{display:flex;border-bottom:1px solid var(--line);gap:24px}
+    .tab{border:0;border-bottom:3px solid transparent;margin-bottom:-1px;padding:9px 0;background:none;color:var(--muted);font-size:16px}
+    .tab[aria-selected=true]{border-color:var(--green);color:var(--green);font-weight:700}
+    .enlarge{background:none;border:1px solid var(--line);border-radius:8px;color:var(--ink);padding:5px 12px;font-size:14px;white-space:nowrap}
+    .enlarge:hover{background:var(--soft)}
+    .image-scroller{overflow-x:auto;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);background:#eceef0;direction:ltr;scrollbar-width:thin;scrollbar-color:#78998b #e7eee9}
+    .visual{position:relative;direction:ltr;isolation:isolate}
+    .desktop .visual{min-width:780px}
+    .visual>img{width:100%}
+    .connectors{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+    .connectors path{fill:none;stroke:#0b6547;stroke-width:2.5;vector-effect:non-scaling-stroke;filter:drop-shadow(0 1px 0 #fff)}
+    .connectors circle{fill:white;stroke:#0b6547;stroke-width:3;vector-effect:non-scaling-stroke}
+    .annotation{position:absolute;left:var(--x);top:var(--y);width:var(--w,220px);padding:11px 15px;background:var(--note);color:var(--note-ink);border:1px solid #568e74;border-radius:8px;direction:rtl;text-align:right;font-size:15px;line-height:1.7;box-shadow:0 5px 14px #0b3b2e26}
+    .annotation strong{display:block;font-size:16px}
+    .annotation span{display:block;opacity:.88;font-size:14px}
+    .desktop .annotation{width:clamp(165px,19%,220px)}
+    .below-scene{display:flex;justify-content:space-between;gap:24px;margin-top:15px;color:var(--muted);font-size:14px}
+    .below-scene p:first-child{color:var(--ink)}
+    .pan-hint{display:none;font-size:14px;color:var(--muted);margin:10px 0 0}
+    .mobile-section{padding:56px 0 64px;border-top:1px solid var(--line)}
+    .section-head{margin-bottom:28px}
+    h2{font-size:clamp(26px,3vw,36px)}
+    .section-head p{color:var(--muted);margin-top:8px;max-width:650px}
+    .phone-pair{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+    .phone-guide{min-width:0}
+    .phone-guide figcaption{display:flex;align-items:center;gap:12px;margin-bottom:15px;font-size:20px;font-weight:700}
+    .phone-guide figcaption span{font-size:15px;font-weight:400;color:var(--muted)}
+    .phone-scene{position:relative;direction:ltr;aspect-ratio:1/1.23;background:var(--soft);border-radius:16px;border:1px solid var(--line);overflow:hidden}
+    .phone-screen{position:absolute;top:5%;left:5%;width:55%;border:6px solid #183e30;border-radius:26px;overflow:hidden;background:#fff;box-shadow:0 18px 30px -20px #0b3b2e99}
+    .phone-screen img{width:100%}
+    .phone-scene .annotation{--w:40%;padding:12px 14px}
+    .phone-scene .annotation strong{font-size:16px}
+    .phone-scene .annotation span{font-size:14px}
+    .connection-note{display:flex;align-items:baseline;gap:14px;border-inline-start:3px solid var(--green);padding:8px 18px;margin-top:26px;font-size:16px}
+    .connection-note strong{flex:none}
+    .connection-note p{color:var(--muted)}
+    .link-section{padding:50px 0 56px;border-top:1px solid var(--line)}
+    .link-layout{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+    .link-copy>p{color:var(--muted);margin:10px 0 22px}
+    .steps{padding:0;list-style:none;margin:0;counter-reset:step;display:grid;gap:18px}
+    .steps li{counter-increment:step;display:grid;grid-template-columns:32px 1fr;gap:12px;align-items:baseline}
+    .steps li::before{content:counter(step,arabic-indic);font-weight:700;color:var(--green);border-bottom:2px solid var(--green);text-align:center;font-size:21px}
+    .steps a{font-weight:700;color:var(--green)}
+    .steps bdi{font-family:Arial,sans-serif;font-size:16px}
+    .iphone-note{font-size:14px!important;margin:18px 0 0!important}
+    .pairing-scene{background:var(--soft);border-radius:16px;border:1px solid var(--line);padding:24px 24px 0;overflow:hidden}
+    .pairing-crop{max-height:350px;overflow:hidden;border-radius:8px 8px 0 0}
+    .pairing-scene .visual{overflow:hidden}
+    .pairing-scene img{width:100%}
+    .pairing-scene .annotation{--w:49%;padding:10px 12px}
+    .pairing-scene figcaption{font-size:15px;margin-bottom:16px;color:var(--ink)}
+    .closing{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-size:15px}
+    .closing .wrap{display:flex;justify-content:space-between;gap:25px;align-items:center}
+    .closing p{max-width:660px}
+    .closing a{white-space:nowrap;font-weight:700;color:var(--green)}
+    dialog{width:min(1500px,calc(100% - 24px));max-width:none;max-height:92dvh;padding:0;border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink)}
+    dialog::backdrop{background:#061e18c9}
+    .dialog-head{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:15px 20px}
+    .dialog-head h2{font-size:19px}
+    .dialog-head button{padding:5px 18px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px}
+    .dialog-body{overflow:auto;max-height:calc(92dvh - 80px);direction:ltr}
+    .dialog-body .visual{min-width:1050px}
+    @media(prefers-color-scheme:dark){
+      :root{color-scheme:dark;--bg:#10221c;--surface:#162d24;--ink:#edf6f0;--muted:#b8ccc0;--green:#82dbac;--deep:#c1edcf;--soft:#1b382b;--line:#345044;--note:#0b3b2e;--note-ink:#fff;--shadow:none}
+    }
+    @media(min-width:1500px){.wrap{width:min(1240px,calc(100% - 96px))}}
+    @media(max-width:1050px){
+      .wrap{width:calc(100% - 40px)}
+      .nav{gap:20px}.nav nav{gap:18px}
+      .phone-pair{gap:18px}
+      .phone-scene .annotation{padding:10px;--w:43%}
+      .phone-scene .annotation strong{font-size:15px}
+      .phone-scene .annotation span{font-size:14px}
+      .link-layout{gap:28px}
+    }
+    @media(max-width:760px){
+      .wrap{width:calc(100% - 32px)}
+      .nav{height:68px;gap:12px}.brand{font-size:21px}.brand img{width:32px;height:32px}
+      .nav nav{display:none}.previous{margin-inline-start:auto;padding:5px 10px;font-size:14px}
+      .intro{padding:32px 0 25px}.intro h1{font-size:clamp(29px,6.9vw,42px);letter-spacing:0}.intro p{font-size:17px;margin-top:15px}
+      .scene-toolbar{gap:10px}.view-switch{gap:18px}.tab{font-size:15px}.enlarge{font-size:14px;padding:5px 9px}
+      .desktop{padding-bottom:36px}.desktop .annotation{--w:180px;padding:8px 12px}.desktop .annotation strong{font-size:15px}.desktop .annotation span{font-size:14px}
+      .below-scene{display:block;font-size:14px}.below-scene p+p{margin-top:6px}.pan-hint{display:block}
+      .mobile-section{padding:32px 0 36px}.section-head{margin-bottom:22px}h2{font-size:27px}.section-head p{font-size:16px}
+      .phone-pair{grid-template-columns:1fr;gap:30px}.phone-guide{width:min(100%,500px);margin-inline:auto}.phone-guide figcaption{font-size:20px}
+      .phone-scene .annotation{--w:42%;padding:10px 12px}.phone-scene .annotation strong{font-size:16px}.phone-scene .annotation span{font-size:14px}
+      .connection-note{display:block;margin-top:24px}.connection-note p{margin-top:4px}
+      .link-section{padding:32px 0 36px}.link-layout{grid-template-columns:1fr;gap:24px}.link-copy>p{margin-bottom:18px}.pairing-scene{max-width:500px;width:100%;margin-inline:auto}.pairing-crop{max-height:330px}
+      .closing .wrap{display:block}.closing a{display:inline-block;margin-top:12px}
+    }
+    @media(max-width:370px){.view-switch{gap:12px}.tab{font-size:14px}.enlarge{padding:5px 7px}.phone-scene .annotation{padding:8px}.phone-scene .annotation strong{font-size:14px}.phone-scene .annotation span{font-size:14px}.brand{font-size:19px}.brand img{width:27px;height:27px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+    @media print{header,.view-switch,.enlarge,.pan-hint,dialog,.closing a{display:none!important}body{background:#fff;color:#132b23}.wrap{width:100%}.intro{padding-top:0}.desktop .visual{min-width:0}.phone-pair{grid-template-columns:1fr 1fr}section,figure{break-inside:avoid}.annotation{print-color-adjust:exact}}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">انتقل إلى الشرح</a>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="../" aria-label="SmartCHIFA، الصفحة الرئيسية"><img src="../../assets/logo-96.webp" width="36" height="36" alt=""><div>Smart<span>CHIFA</span></div></a>
+      <nav aria-label="أقسام الشرح"><a href="#desktop">الحاسوب</a><a href="#phone">الهاتف</a><a href="#link">ربط الهاتف</a></nav>
+      <a class="previous" href="../comment-ca-marche/">الدليل السابق</a>
+    </div>
+  </header>
+  <main id="main">
+    <div class="wrap intro">
+      <h1>تابع فواتير الشفاء مع <span><bdi>SmartCHIFA</bdi></span></h1>
+      <p>فواتيرك وجداول الإرسال والمرفوضات، على حاسوب الصيدلية أو هاتفك. من نفس البيانات، دون إعادة إدخال.</p>
+    </div>
+
+    <section class="wrap desktop" id="desktop" aria-label="SmartCHIFA على الحاسوب">
+      <div class="scene-toolbar">
+        <div class="view-switch" id="desktop-tabs" aria-label="اختر شاشة الحاسوب" hidden>
+          <button class="tab" type="button" id="tab-overview" data-panel="overview">نظرة على النشاط</button>
+          <button class="tab" type="button" id="tab-invoices" data-panel="invoices">تفاصيل الفواتير</button>
+        </div>
+        <button class="enlarge" type="button" id="enlarge" aria-haspopup="dialog" hidden>تكبير الصورة</button>
+      </div>
+      <div id="overview" class="desktop-panel" aria-label="شاشة الاستقبال">
+        <figure class="image-scroller" tabindex="0" aria-label="شاشة الاستقبال مع الشرح. يمكن تمرير الصورة أفقيًا على الهاتف.">
+          <div class="visual">
+            <img src="../../assets/guide/pc-accueil.webp" width="1600" height="826" alt="شاشة استقبال SmartCHIFA: القائمة على اليسار ورسوم المبالغ والفواتير والزيادات على اليمين" fetchpriority="high">
+            <svg class="connectors" viewBox="0 0 1600 826" aria-hidden="true"><path d="M1210 144 H1140 V184 H1110 M1210 407 H1160 V450 H1110 M225 643 H72 V485"/><circle cx="1110" cy="184" r="6"/><circle cx="1110" cy="450" r="6"/><circle cx="72" cy="485" r="6"/></svg>
+            <p class="annotation" style="--x:75%;--y:8%"><strong>كم فوترت؟</strong><span>مبالغ آخر ٨ أيام، يومًا بيوم.</span></p>
+            <p class="annotation" style="--x:75%;--y:43%"><strong>كم فاتورة؟</strong><span>عدد الفواتير لكل يوم.</span></p>
+            <p class="annotation" style="--x:14%;--y:74%"><strong>هاتفك يبدأ من هنا</strong><span>افتح <bdi>Application mobile</bdi> لربطه.</span></p>
+          </div>
+        </figure>
+      </div>
+      <div id="invoices" class="desktop-panel" aria-label="شاشة الفواتير">
+        <figure class="image-scroller" tabindex="0" aria-label="شاشة الفواتير مع الشرح. يمكن تمرير الصورة أفقيًا على الهاتف.">
+          <div class="visual">
+            <img src="../../assets/guide/pc-factures.webp" width="1450" height="902" alt="فواتير الشفاء مع اختيار الفترة أعلى الشاشة وأدوية الفاتورة المحددة في الأسفل. أسماء المرضى وأرقام التأمين مموّهة." loading="lazy">
+            <svg class="connectors" viewBox="0 0 1450 902" aria-hidden="true"><path d="M435 155 H315 V80 H240 M1015 393 H1000 V320 H970 M957 742 H730 V718 H660"/><circle cx="240" cy="80" r="6"/><circle cx="970" cy="320" r="6"/><circle cx="660" cy="718" r="6"/></svg>
+            <p class="annotation" style="--x:30%;--y:12%"><strong>اختر الفترة</strong><span>حدّد التاريخين، ثم <bdi>Actualiser.</bdi></span></p>
+            <p class="annotation" style="--x:70%;--y:39%"><strong>اختر فاتورة</strong><span>تظهر أدويتها في الأسفل.</span></p>
+            <p class="annotation" style="--x:66%;--y:78%"><strong>كل دواء بتفاصيله</strong><span>الكمية، المدة، السعر وحصة الصندوق.</span></p>
+          </div>
+        </figure>
+      </div>
+      <p class="pan-hint">اسحب الصورة أفقيًا لرؤية بقية الشاشة، أو اضغط «تكبير الصورة».</p>
+      <div class="below-scene"><p>تواصل الفوترة في برنامج الشفاء كالمعتاد.</p><p>لقطات من البرنامج. بيانات المرضى مموّهة.</p></div>
+    </section>
+
+    <section class="mobile-section" id="phone" aria-labelledby="phone-heading">
+      <div class="wrap">
+        <div class="section-head"><h2 id="phone-heading">بعيد عن الصيدلية؟ افتح هاتفك.</h2><p>تعرف نشاط اليوم، وتراجع ما دُفع وما بقي لدى <bdi>CNAS.</bdi></p></div>
+        <div class="phone-pair">
+          <figure class="phone-guide">
+            <figcaption>كيف كان اليوم؟ <span>شاشة الاستقبال</span></figcaption>
+            <div class="phone-scene">
+              <div class="phone-screen"><img src="../../assets/guide/m-home.webp" width="600" height="1298" alt="استقبال تطبيق الهاتف: وصفات اليوم، رقم الأعمال، الهامش التقديري والزيادات، ثم رسم آخر ثمانية أيام" loading="lazy"></div>
+              <svg class="connectors" viewBox="0 0 560 689" aria-hidden="true"><path d="M333 188 H300 V155 H248 M333 424 H297 V392 H75"/><circle cx="248" cy="155" r="5"/><circle cx="75" cy="392" r="5"/></svg>
+              <p class="annotation" style="--x:57%;--y:23%"><strong>ملخّص اليوم</strong><span>الوصفات، رقم الأعمال والهامش التقديري.</span></p>
+              <p class="annotation" style="--x:57%;--y:58%"><strong>قارن بالأيام الماضية</strong><span>المس يومًا في الرسم لترى أرقامه.</span></p>
+            </div>
+          </figure>
+          <figure class="phone-guide">
+            <figcaption>ما الذي لم يُدفع؟ <span>جدول الإرسال</span></figcaption>
+            <div class="phone-scene">
+              <div class="phone-screen"><img src="../../assets/guide/m-bordereau.webp" width="600" height="1298" alt="تفاصيل جدول إرسال: المبلغ غير المدفوع من CNAS وحالة الجدول وعدد الفواتير المرفوضة" loading="lazy"></div>
+              <svg class="connectors" viewBox="0 0 560 689" aria-hidden="true"><path d="M333 175 H300 V175 H250 M333 395 H300 V367 H68"/><circle cx="250" cy="175" r="5"/><circle cx="68" cy="367" r="5"/></svg>
+              <p class="annotation" style="--x:57%;--y:21%"><strong>المبلغ المتبقي</strong><span>ما لم تدفعه <bdi>CNAS</bdi> في هذا الجدول.</span></p>
+              <p class="annotation" style="--x:57%;--y:54%"><strong>وهنا المرفوضات</strong><span>تعرف عددها، ثم تراجع تفاصيلها في الجدول.</span></p>
+            </div>
+          </figure>
+        </div>
+        <aside class="connection-note"><strong>اترك حاسوب الصيدلية مشغّلًا.</strong><p>الهاتف يقرأ منه مباشرة، لذلك يحتاج الحاسوب والهاتف إلى اتصال بالإنترنت.</p></aside>
+      </div>
+    </section>
+
+    <section class="link-section" id="link" aria-labelledby="link-heading">
+      <div class="wrap link-layout">
+        <div class="link-copy">
+          <h2 id="link-heading">تربط هاتفك مرة واحدة.</h2>
+          <p>بعدها تفتح التطبيق وتطّلع على بيانات صيدليتك.</p>
+          <ol class="steps">
+            <li><span>على الحاسوب، افتح <bdi>Application mobile.</bdi></span></li>
+            <li><span>افتح <a href="https://chifa-gateway.smartappdz.org/" target="_blank" rel="noopener">تطبيق الهاتف</a>، واضغط <bdi>Scanner le QR code</bdi> ثم امسح الرمز.</span></li>
+            <li><span>تم الربط. يمكنك أيضًا كتابة الرمز يدويًا بدل مسحه.</span></li>
+          </ol>
+          <p class="iphone-note">على <bdi>iPhone</bdi>، أضف التطبيق إلى الشاشة الرئيسية أولًا، ثم افتحه من الأيقونة واربطه.</p>
+        </div>
+        <figure class="pairing-scene">
+          <figcaption>هذه نافذة الربط على الحاسوب.</figcaption>
+          <div class="pairing-crop"><div class="visual">
+            <img src="../../assets/guide/pc-lier.webp" width="802" height="843" alt="نافذة Application mobile على الحاسوب. رمز QR على اليسار ورمز الربط اليدوي على اليمين." loading="lazy">
+            <svg class="connectors" viewBox="0 0 802 843" aria-hidden="true"><path d="M425 430 H300 V345 H245"/><circle cx="245" cy="345" r="6"/></svg>
+            <p class="annotation" style="--x:48%;--y:46%"><strong>امسح هذا الرمز بهاتفك</strong><span>الرمز الظاهر مثال من لقطة الشاشة.</span></p>
+          </div></div>
+        </figure>
+      </div>
+    </section>
+  </main>
+  <footer class="closing"><div class="wrap"><p><b>بياناتك تبقى في الصيدلية.</b> SmartCHIFA يقرأ قاعدة الشفاء دون تعديلها. ويمكنك إلغاء وصول أي هاتف من نافذة الربط.</p><a href="../">العودة إلى الموقع</a></div></footer>
+  <dialog id="image-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-head"><h2 id="dialog-title">شاشة الحاسوب مع الشرح</h2><button type="button" id="close-dialog" autofocus>إغلاق</button></div>
+    <div class="dialog-body"></div>
+  </dialog>
+  <script>
+    (() => {
+      const tabs = [...document.querySelectorAll('.tab')];
+      const panels = [...document.querySelectorAll('.desktop-panel')];
+      const switcher = document.getElementById('desktop-tabs');
+      const enlarge = document.getElementById('enlarge');
+      const dialog = document.getElementById('image-dialog');
+      switcher.hidden = false;
+      switcher.setAttribute('role', 'tablist');
+      function selectTab(tab, moveFocus = false) {
+        tabs.forEach(item => {
+          const selected = item === tab;
+          item.setAttribute('aria-selected', String(selected));
+          item.tabIndex = selected ? 0 : -1;
+          document.getElementById(item.dataset.panel).hidden = !selected;
+        });
+        if (moveFocus) tab.focus();
+      }
+      tabs.forEach(tab => {
+        tab.setAttribute('role', 'tab');
+        tab.setAttribute('aria-controls', tab.dataset.panel);
+        const panel = document.getElementById(tab.dataset.panel);
+        panel.setAttribute('role', 'tabpanel');
+        panel.setAttribute('aria-labelledby', tab.id);
+        tab.addEventListener('click', () => selectTab(tab));
+        tab.addEventListener('keydown', event => {
+          const index = tabs.indexOf(tab);
+          let next;
+          // In RTL, the next tab is visually to the left.
+          if (event.key === 'ArrowLeft') next = (index + 1) % tabs.length;
+          if (event.key === 'ArrowRight') next = (index - 1 + tabs.length) % tabs.length;
+          if (event.key === 'Home') next = 0;
+          if (event.key === 'End') next = tabs.length - 1;
+          if (next !== undefined) { event.preventDefault(); selectTab(tabs[next], true); }
+        });
+      });
+      selectTab(tabs[0]);
+      if (typeof dialog.showModal === 'function') {
+        enlarge.hidden = false;
+        enlarge.addEventListener('click', () => {
+          const active = panels.find(panel => !panel.hidden);
+          const copy = active.querySelector('.visual').cloneNode(true);
+          copy.querySelector('img').loading = 'eager';
+          dialog.querySelector('.dialog-body').replaceChildren(copy);
+          document.getElementById('dialog-title').textContent = tabs.find(tab => tab.getAttribute('aria-selected') === 'true').textContent;
+          dialog.showModal();
+        });
+        document.getElementById('close-dialog').addEventListener('click', () => dialog.close());
+        dialog.addEventListener('click', event => { if (event.target === dialog && (event.clientY < dialog.getBoundingClientRect().top || event.clientY > dialog.getBoundingClientRect().bottom || event.clientX < dialog.getBoundingClientRect().left || event.clientX > dialog.getBoundingClientRect().right)) dialog.close(); });
+        dialog.addEventListener('close', () => { dialog.querySelector('.dialog-body').replaceChildren(); enlarge.focus(); });
+      }
+    })();
+  </script>
+</body>
+</html>
