@@ -14,4 +14,18 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://smartchifa.smartappdz.org/ar/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://smartchifa.smartappdz.org/"/>
   </url>
+  <url>
+    <loc>https://smartchifa.smartappdz.org/comment-ca-marche/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://smartchifa.smartappdz.org/comment-ca-marche/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://smartchifa.smartappdz.org/ar/comment-ca-marche/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://smartchifa.smartappdz.org/comment-ca-marche/"/>
+  </url>
+  <url>
+    <loc>https://smartchifa.smartappdz.org/ar/comment-ca-marche/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://smartchifa.smartappdz.org/comment-ca-marche/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://smartchifa.smartappdz.org/ar/comment-ca-marche/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://smartchifa.smartappdz.org/comment-ca-marche/"/>
+  </url>
 </urlset>
