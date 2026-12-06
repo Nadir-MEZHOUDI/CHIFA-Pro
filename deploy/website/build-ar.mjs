@@ -1,7 +1,8 @@
-// Builds the Arabic pages from the French ones and their translations:
-//   website/index.html                  + ar.json       -> website/ar/index.html
-//   website/comment-ca-marche/index.html + guide.ar.json -> website/ar/comment-ca-marche/index.html
-// Run after any change to one of them: node deploy/website/build-ar.mjs
+// Builds the Arabic homepage from the French homepage and its translations:
+//   website/index.html + ar.json -> website/ar/index.html
+// Run after changes to either source: node deploy/website/build-ar.mjs
+// The Arabic guide is authored directly in website/ar/comment-ca-marche/index.html.
+// Do not regenerate it from the French guide: it has its own concise layout and copy.
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -76,7 +77,7 @@ const meta = (once, url, title, desc) => {
 
 build("index.html", "ar/index.html", "ar.json", (page, once, AR) => {
   const TITLE = "SmartCHIFA — برنامج الشفاء للصيدليات في الجزائر";
-  const DESC = "SmartCHIFA برنامج الشفاء للصيدليات الجزائرية: جداول الإرسال CNAS و CASNOS، المرفوضات، المؤثرات العقلية والإحصائيات على الحاسوب والهاتف. تجربة مجانية 7 أيام.";
+  const DESC = "SmartCHIFA برنامج الشفاء للصيدليات الجزائرية: جداول الإرسال CNAS و CASNOS، المرفوضات، المؤثرات العقلية والإحصائيات على الحاسوب والهاتف. تجربة مجانية 15 يومًا.";
   meta(once, "/", TITLE, DESC);
   once(/<meta property="og:image:alt" content="[^"]*">/, `<meta property="og:image:alt" content="SmartCHIFA، برنامج الشفاء للصيدليات الجزائرية">`);
   once(/<meta name="twitter:title" content="[^"]*">/, `<meta name="twitter:title" content="${TITLE}">`);
@@ -93,11 +94,4 @@ build("index.html", "ar/index.html", "ar.json", (page, once, AR) => {
   once(`<a class="lang" id="lang" href="/ar/" hreflang="ar" lang="ar">عربي</a>`, `<a class="lang" id="lang" href="/" hreflang="fr" lang="fr">Français</a>`);
   once(`<a href="/comment-ca-marche/" data-i18n="nav.guide">`, `<a href="/ar/comment-ca-marche/" data-i18n="nav.guide">`);
   once(`<a href="/comment-ca-marche/" class="guide-link"`, `<a href="/ar/comment-ca-marche/" class="guide-link"`);
-});
-
-build("comment-ca-marche/index.html", "ar/comment-ca-marche/index.html", "guide.ar.json", (page, once) => {
-  meta(once, "/comment-ca-marche/", "كيف يعمل SmartCHIFA؟ دليل مصوّر — الحاسوب والهاتف",
-    "كيف يعمل SmartCHIFA: يقرأ قاعدة بيانات الشفاء في صيدليتك ويعرضها على الحاسوب والهاتف. دليل مصوّر: الاستقبال، الفواتير، جداول الإرسال، المرفوضات وربط الهاتف.");
-  once(`<a class="lang" id="lang" href="/ar/comment-ca-marche/" hreflang="ar" lang="ar">عربي</a>`, `<a class="lang" id="lang" href="/comment-ca-marche/" hreflang="fr" lang="fr">Français</a>`);
-  for (const id of ["home", "home2", "home3"]) once(`href="/" id="${id}"`, `href="/ar/" id="${id}"`);
 });
