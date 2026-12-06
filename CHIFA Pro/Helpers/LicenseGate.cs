@@ -14,7 +14,7 @@ internal static class LicenseGate
     public const string Product = "chifa-pro";
     public const int ExpiryWarningDays = 15;
 
-    /// <summary>The trial lasts 7 days and its end date is in the window title, so it only warns at the very end.</summary>
+    /// <summary>The trial's end date is in the window title, so it only warns at the very end.</summary>
     public const int TrialWarningDays = 2;
 
     private const string ProductionEndpoint = "https://license.smartappdz.org";
@@ -494,7 +494,7 @@ internal static class LicenseText
         return state.Status switch
         {
             LicenseStatus.Valid => end is null ? "Licence valide." : $"Licence valide jusqu'au {end}.",
-            LicenseStatus.NotActivated => "Ce poste n'est pas encore activé. Commencez l'essai gratuit de 7 jours, demandez une licence à SmartApp, ou saisissez le numéro de série fourni.",
+            LicenseStatus.NotActivated => "Ce poste n'est pas encore activé. Commencez l'essai gratuit, demandez une licence à SmartApp, ou saisissez le numéro de série fourni.",
             LicenseStatus.Expired => $"Votre abonnement a pris fin le {end}. Après renouvellement, cliquez sur « Vérifier en ligne ».",
             LicenseStatus.RefreshRequired => "La licence doit être vérifiée en ligne. Connectez ce poste à Internet puis cliquez sur « Vérifier en ligne ».",
             LicenseStatus.Revoked => "Ce numéro de série a été révoqué. Contactez SmartApp.",

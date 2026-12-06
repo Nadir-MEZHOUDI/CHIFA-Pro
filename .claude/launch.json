@@ -20,6 +20,12 @@
       "port": 10652
     },
     {
+      "name": "licensing-web",
+      "runtimeExecutable": "pwsh",
+      "runtimeArgs": ["-NoProfile", "-Command", "Set-Location 'D:\\Projects\\Best 2026\\SmartApp.Licensing'; $env:ASPNETCORE_ENVIRONMENT='Development'; $env:Bootstrap__AdminEmail='admin@test.local'; $env:Bootstrap__AdminPassword='Admin!2345'; dotnet run --project src/SmartApp.Licensing.Web --no-launch-profile --urls http://localhost:5010 -- --UseInMemoryDatabase=true"],
+      "port": 5010
+    },
+    {
       "name": "e2e",
       "runtimeExecutable": "pwsh",
       "runtimeArgs": ["-NoProfile", "-Command", "$env:ASPNETCORE_URLS='http://localhost:5080'; dotnet run --project artifacts/e2e"],

@@ -85,7 +85,7 @@ namespace CHIFA.Pro.Views
             _btnTrial.Name = "_btnTrial";
             _btnTrial.Size = new Size(665, 40);
             _btnTrial.TabIndex = 3;
-            _btnTrial.Text = "Commencer l'essai gratuit de 7 jours (sans paiement)";
+            _btnTrial.Text = "Commencer l'essai gratuit (sans paiement)";
             _btnTrial.Click += BtnTrial_Click;
             // 
             // _btnRequest

@@ -17,9 +17,9 @@ public sealed partial class LicenseRequestForm : XtraForm
         _trial = trial;
         if (trial)
         {
-            Text = lblTitle.Text = "Essai gratuit de 7 jours";
-            lblIntro.Text = "Vérifiez vos informations puis commencez l'essai : SmartCHIFA s'active tout de suite sur ce poste " +
-                            "pour 7 jours, sans paiement. Un seul essai par ordinateur.";
+            Text = lblTitle.Text = "Essai gratuit";
+            lblIntro.Text = "Vérifiez vos informations puis commencez l'essai : SmartCHIFA s'active tout de suite sur ce poste, " +
+                            "sans paiement. La date de fin s'affiche dans le titre de la fenêtre. Un seul essai par pharmacie.";
             lblPhone.Text = "Téléphone *";
             _btnSend.Text = "Commencer l'essai";
         }
