@@ -453,7 +453,15 @@ public partial class FrmMain : XtraForm
             if (e.CloseReason == CloseReason.UserClosing)
             {
                 e.Cancel = true;
-                await MinimizeApp();
+                switch (CloseAppForm.Ask(this))
+                {
+                    case CloseChoice.Minimize:
+                        await MinimizeApp();
+                        break;
+                    case CloseChoice.Exit:
+                        Application.Exit();
+                        break;
+                }
             }
             else
             {
