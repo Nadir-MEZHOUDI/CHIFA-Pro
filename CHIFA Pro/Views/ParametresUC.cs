@@ -16,7 +16,7 @@ public partial class ParametersUc : XtraUserControl, INavigable
     private readonly ComboBoxEdit _palette = new() { Name = "cmbPalette" };
     private bool _fillingPalettes;
 
-    public string Caption { get; } = "PARAMÈTRES";
+    public string Caption { get; } = "Paramètres";
     public Image Image => FrmMain.Image(14);
 
     public ParametersUc()

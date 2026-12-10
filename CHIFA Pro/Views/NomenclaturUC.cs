@@ -1,4 +1,4 @@
-﻿namespace CHIFA.Pro.Views;
+namespace CHIFA.Pro.Views;
 
 public partial class NomenclaturUc : XtraUserControl,INavigable
 {
@@ -8,7 +8,7 @@ public partial class NomenclaturUc : XtraUserControl,INavigable
         gridView1.SetOptions();
     }
 
-    public string Caption { get; } = "NOMENCLATURE";
+    public string Caption { get; } = "Nomenclature";
     public Image Image => FrmMain.Image(6);
 
     private void gridView1_CustomDrawCell(object sender, RowCellCustomDrawEventArgs e)

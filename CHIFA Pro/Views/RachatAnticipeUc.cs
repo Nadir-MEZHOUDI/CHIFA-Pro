@@ -16,7 +16,7 @@ public class RachatAnticipeUc : XtraUserControl, INavigable
     private readonly LabelControl _summary = new() { AutoSizeMode = LabelAutoSizeMode.Horizontal };
     private List<EarlyRefillDto> _rows = [];
 
-    public string Caption { get; } = "RACHAT ANTICIPÉ";
+    public string Caption { get; } = "Rachat anticipé";
     public Image Image => FrmMain.Image(10);
 
     public RachatAnticipeUc()
@@ -27,6 +27,7 @@ public class RachatAnticipeUc : XtraUserControl, INavigable
         _view.OptionsView.ColumnAutoWidth = false;
         _view.HorzScrollVisibility = ScrollVisibility.Auto;
         _view.RowCellStyle += View_RowCellStyle;
+        _view.ShowWhenEmpty("Aucun rachat anticipé à vérifier sur cette période.");
 
         _period.Properties.TextEditStyle = TextEditStyles.DisableTextEditor;
         _period.Properties.Items.AddRange(Periods.Select(p => p.Text).ToArray());

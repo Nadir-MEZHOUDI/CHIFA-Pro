@@ -5,12 +5,13 @@ public partial class TraitSpecUc : XtraUserControl, INavigable
     private readonly ReloadCancellation _reloads = new();
     private string _medicament = "";
 
-    public string Caption { get; } = "TRAITEMENT SPÉCIFIQUE";
+    public string Caption { get; } = "Traitement spécifique";
     public Image Image => FrmMain.Image(2);
 
     public TraitSpecUc()
     {
         InitializeComponent();
+        ribbonControl1.HideEmptyHeader();
         viewFectures.SetOptions();
         txtMedic.OnTyping(text =>
         {

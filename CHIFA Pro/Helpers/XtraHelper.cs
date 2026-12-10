@@ -184,6 +184,13 @@ public static class XtraHelper
         };
     }
 
+    /// <summary>
+    /// Drops the empty bar a ribbon shows above its items. FrmMain is an MDI container: the ribbon then keeps its
+    /// page-header row for the MDI child buttons even with ShowPageHeadersMode = Hide. No MDI child is ever opened.
+    /// </summary>
+    public static void HideEmptyHeader(this DevExpress.XtraBars.Ribbon.RibbonControl ribbon)
+        => ribbon.AllowMdiChildButtons = false;
+
     /// <summary>Width the columns need at their best fit, kept per grid to decide again when it is resized.</summary>
     private static readonly ConditionalWeakTable<GridView, StrongBox<int>> BestFitWidths = new();
 
@@ -222,6 +229,30 @@ public static class XtraHelper
         grid.OptionsFind.FindNullPrompt = "...";
         grid.OptionsView.ShowFooter = true;
         grid.OptionsView.BestFitMaxRowCount = 40;
+    }
+
+    /// <summary>Bold on the shared <see cref="RowColors.KeyColumn"/> tint; a coloured row still shows its own colour.</summary>
+    public static void Emphasize(params DevExpress.XtraGrid.Columns.GridColumn[] columns)
+    {
+        foreach (var column in columns)
+        {
+            column.AppearanceCell.BackColor = RowColors.KeyColumn;
+            column.AppearanceCell.FontStyleDelta = FontStyle.Bold;
+            column.AppearanceCell.Options.UseBackColor = true;
+            column.AppearanceCell.Options.UseFont = true;
+        }
+    }
+
+    /// <summary>Writes <paramref name="text"/> in the middle of the grid once it is loaded with no row.</summary>
+    public static void ShowWhenEmpty(this GridView view, string text)
+    {
+        view.CustomDrawEmptyForeground += (_, e) =>
+        {
+            if (view.GridControl?.DataSource is null || view.RowCount > 0) return;
+            using var font = new Font(e.Appearance.Font.FontFamily, 11F);
+            TextRenderer.DrawText(e.Cache.Graphics, text, font, e.Bounds, Color.DimGray,
+                TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.WordBreak);
+        };
     }
 
     public static void Log(this Exception ex, bool showMessage = true, [CallerMemberName] string methodName = "",

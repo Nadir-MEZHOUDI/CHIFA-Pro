@@ -150,6 +150,8 @@ internal static partial class Program
     private static void SetLookAndFeel()
     {
         WindowsFormsSettings.DefaultFont = new Font("Segoe UI", 10F);
+        DevExpress.XtraGrid.Localization.GridLocalizer.Active = new FrenchGridLocalizer();
+        DevExpress.XtraEditors.Controls.Localizer.Active = new FrenchEditorsLocalizer();
         var settings = Helpers.Settings.AppSettings.Default;
         if (!settings.SkinMigrated)
         {

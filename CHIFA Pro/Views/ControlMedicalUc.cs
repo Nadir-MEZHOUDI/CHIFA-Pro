@@ -33,7 +33,7 @@ public partial class ControlMedicalUc : XtraUserControl,INavigable
         };
     }
 
-    public string Caption { get; } = "CONTRÔLE MÉDICAL";
+    public string Caption { get; } = "Contrôle médical";
     public Image Image => FrmMain.Image(10);
 
     private void GridView1_RowStyle(object sender, RowStyleEventArgs e)

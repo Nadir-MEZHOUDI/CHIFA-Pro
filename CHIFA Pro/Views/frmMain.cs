@@ -98,7 +98,7 @@ public partial class FrmMain : XtraForm
     private void ApplyAccess()
     {
         var admin = AccessGuard.IsAdmin;
-        accLogin.Text = admin ? "DÉCONNEXION" : "CONNEXION ADMIN";
+        accLogin.Text = admin ? "Déconnexion" : "Connexion admin";
         accLogin.ImageOptions.Image = admin
             ? _logoutImage.Value ?? _loginImage
             : _loginImage;
@@ -199,6 +199,11 @@ public partial class FrmMain : XtraForm
     private void accRachat_Click(object sender, EventArgs e)
     {
         sender.NavigateTo<RachatAnticipeUc>();
+    }
+
+    private void accChroniques_Click(object sender, EventArgs e)
+    {
+        sender.NavigateTo<PrevisionChroniquesUc>();
     }
 
     private void accFactures_Click(object sender, EventArgs e)
@@ -443,7 +448,8 @@ public partial class FrmMain : XtraForm
 
     private void timer_Tick(object sender, EventArgs e)
     {
-        txtSpring.Text = DateTime.Now.ToString("dddd, dd MMMM yyyy HH:mm:ss").ToUpperInvariant();
+        var now = DateTime.Now.ToString("dddd d MMMM yyyy · HH:mm:ss");
+        txtSpring.Text = char.ToUpper(now[0]) + now[1..];
     }
 
     private async void FrmMain_FormClosing(object sender, FormClosingEventArgs e)

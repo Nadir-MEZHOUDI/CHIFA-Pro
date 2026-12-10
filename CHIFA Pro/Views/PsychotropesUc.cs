@@ -10,7 +10,7 @@ public partial class PsychotropesUc : XtraUserControl, INavigable
     private readonly ReloadCancellation _reloads = new();
     private readonly Period _period = new();
 
-    public string Caption { get; } = "PSYCHOTROPES";
+    public string Caption { get; } = "Psychotropes";
     public Image Image => FrmMain.Image(8);
 
     public PsychotropesUc()

@@ -153,10 +153,11 @@ namespace CHIFA.Pro.Views
             // 
             // colNumFact
             // 
+            colNumFact.Caption = "N° facture";
             colNumFact.FieldName = "NumFact";
             colNumFact.MinWidth = 19;
             colNumFact.Name = "colNumFact";
-            colNumFact.Summary.AddRange(new DevExpress.XtraGrid.GridSummaryItem[] { new DevExpress.XtraGrid.GridColumnSummaryItem(DevExpress.Data.SummaryItemType.Count, "NumFact", "{0}") });
+            colNumFact.Summary.AddRange(new DevExpress.XtraGrid.GridSummaryItem[] { new DevExpress.XtraGrid.GridColumnSummaryItem(DevExpress.Data.SummaryItemType.Count, "NumFact", "{0:n0} factures") });
             colNumFact.Visible = true;
             colNumFact.VisibleIndex = 2;
             colNumFact.Width = 103;
@@ -172,11 +173,10 @@ namespace CHIFA.Pro.Views
             // 
             // colDateFact
             // 
-            colDateFact.AppearanceCell.BackColor = Color.FromArgb(255, 255, 192);
-            colDateFact.AppearanceCell.Options.UseBackColor = true;
             colDateFact.ColumnEdit = repositoryItemDateEdit1;
             colDateFact.DisplayFormat.FormatString = "dd/MM/yyyy";
             colDateFact.DisplayFormat.FormatType = DevExpress.Utils.FormatType.DateTime;
+            colDateFact.Caption = "Date facture";
             colDateFact.FieldName = "DateFact";
             colDateFact.MinWidth = 19;
             colDateFact.Name = "colDateFact";
@@ -193,10 +193,9 @@ namespace CHIFA.Pro.Views
             // 
             // colDateSoin
             // 
-            colDateSoin.AppearanceCell.BackColor = Color.FromArgb(255, 224, 192);
-            colDateSoin.AppearanceCell.Options.UseBackColor = true;
             colDateSoin.DisplayFormat.FormatString = "dd/MM/yyyy";
             colDateSoin.DisplayFormat.FormatType = DevExpress.Utils.FormatType.DateTime;
+            colDateSoin.Caption = "Date soins";
             colDateSoin.FieldName = "DateSoin";
             colDateSoin.MinWidth = 19;
             colDateSoin.Name = "colDateSoin";
@@ -206,8 +205,9 @@ namespace CHIFA.Pro.Views
             // 
             // colMontFact
             // 
-            colMontFact.DisplayFormat.FormatString = "n";
+            colMontFact.DisplayFormat.FormatString = "n2";
             colMontFact.DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric;
+            colMontFact.Caption = "Montant";
             colMontFact.FieldName = "MontFact";
             colMontFact.MinWidth = 19;
             colMontFact.Name = "colMontFact";
@@ -231,8 +231,7 @@ namespace CHIFA.Pro.Views
             // 
             // colAssure
             // 
-            colAssure.AppearanceCell.BackColor = Color.FromArgb(255, 192, 192);
-            colAssure.AppearanceCell.Options.UseBackColor = true;
+            colAssure.Caption = "Assuré";
             colAssure.FieldName = "Assure";
             colAssure.MinWidth = 19;
             colAssure.Name = "colAssure";
@@ -242,7 +241,7 @@ namespace CHIFA.Pro.Views
             // 
             // colMajoration
             // 
-            colMajoration.DisplayFormat.FormatString = "n";
+            colMajoration.DisplayFormat.FormatString = "n2";
             colMajoration.DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric;
             colMajoration.FieldName = "Majoration";
             colMajoration.MinWidth = 19;
@@ -253,6 +252,7 @@ namespace CHIFA.Pro.Views
             // 
             // colSpecialite
             // 
+            colSpecialite.Caption = "Spécialité";
             colSpecialite.FieldName = "Specialite";
             colSpecialite.MinWidth = 19;
             colSpecialite.Name = "colSpecialite";
@@ -271,9 +271,6 @@ namespace CHIFA.Pro.Views
             // 
             // colMalade
             // 
-            colMalade.AppearanceCell.BackColor = Color.FromArgb(192, 255, 192);
-            colMalade.AppearanceCell.Options.UseBackColor = true;
-            colMalade.AppearanceCell.Options.UseFont = true;
             colMalade.FieldName = "Malade";
             colMalade.MinWidth = 19;
             colMalade.Name = "colMalade";
@@ -283,8 +280,7 @@ namespace CHIFA.Pro.Views
             // 
             // colNumAssure
             // 
-            colNumAssure.AppearanceCell.BackColor = Color.FromArgb(255, 224, 192);
-            colNumAssure.AppearanceCell.Options.UseBackColor = true;
+            colNumAssure.Caption = "N° assuré";
             colNumAssure.FieldName = "NumAssure";
             colNumAssure.MinWidth = 19;
             colNumAssure.Name = "colNumAssure";
@@ -294,6 +290,7 @@ namespace CHIFA.Pro.Views
             // 
             // gridColumn3
             // 
+            gridColumn3.Caption = "Heure";
             gridColumn3.FieldName = "Time";
             gridColumn3.Name = "gridColumn3";
             gridColumn3.Visible = true;
@@ -309,7 +306,7 @@ namespace CHIFA.Pro.Views
             // 
             // gridColumn5
             // 
-            gridColumn5.Caption = "Mont As";
+            gridColumn5.Caption = "Part assuré";
             gridColumn5.DisplayFormat.FormatString = "n2";
             gridColumn5.DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric;
             gridColumn5.FieldName = "MontAss";
@@ -375,15 +372,14 @@ namespace CHIFA.Pro.Views
             colCode.FieldName = "Code";
             colCode.MinWidth = 25;
             colCode.Name = "colCode";
-            colCode.Summary.AddRange(new DevExpress.XtraGrid.GridSummaryItem[] { new DevExpress.XtraGrid.GridColumnSummaryItem(DevExpress.Data.SummaryItemType.Count, "Code", "{0}") });
+            colCode.Summary.AddRange(new DevExpress.XtraGrid.GridSummaryItem[] { new DevExpress.XtraGrid.GridColumnSummaryItem(DevExpress.Data.SummaryItemType.Count, "Code", "{0:n0} lignes") });
             colCode.Visible = true;
             colCode.VisibleIndex = 0;
             colCode.Width = 94;
             // 
             // colMedicament
             // 
-            colMedicament.AppearanceCell.BackColor = Color.FromArgb(192, 255, 255);
-            colMedicament.AppearanceCell.Options.UseBackColor = true;
+            colMedicament.Caption = "Médicament";
             colMedicament.FieldName = "Medicament";
             colMedicament.MinWidth = 25;
             colMedicament.Name = "colMedicament";
@@ -393,16 +389,18 @@ namespace CHIFA.Pro.Views
             // 
             // colQt
             // 
+            colQt.Caption = "Qté";
             colQt.FieldName = "Qt";
             colQt.MinWidth = 25;
             colQt.Name = "colQt";
-            colQt.Summary.AddRange(new DevExpress.XtraGrid.GridSummaryItem[] { new DevExpress.XtraGrid.GridColumnSummaryItem(DevExpress.Data.SummaryItemType.Sum, "Qt", "{0:N2}") });
+            colQt.Summary.AddRange(new DevExpress.XtraGrid.GridSummaryItem[] { new DevExpress.XtraGrid.GridColumnSummaryItem(DevExpress.Data.SummaryItemType.Sum, "Qt", "{0:n0}") });
             colQt.Visible = true;
             colQt.VisibleIndex = 3;
             colQt.Width = 94;
             // 
             // colTR
             // 
+            colTR.Caption = "Tarif réf.";
             colTR.FieldName = "TR";
             colTR.MinWidth = 25;
             colTR.Name = "colTR";
@@ -413,6 +411,7 @@ namespace CHIFA.Pro.Views
             // 
             // colDureeTrait
             // 
+            colDureeTrait.Caption = "Durée (j)";
             colDureeTrait.FieldName = "DureeTrait";
             colDureeTrait.MinWidth = 25;
             colDureeTrait.Name = "colDureeTrait";
@@ -422,6 +421,7 @@ namespace CHIFA.Pro.Views
             // 
             // colPpa
             // 
+            colPpa.Caption = "PPA";
             colPpa.FieldName = "Ppa";
             colPpa.MinWidth = 25;
             colPpa.Name = "colPpa";
@@ -432,6 +432,7 @@ namespace CHIFA.Pro.Views
             // 
             // colMontAss
             // 
+            colMontAss.Caption = "Part assuré";
             colMontAss.FieldName = "MontAss";
             colMontAss.MinWidth = 25;
             colMontAss.Name = "colMontAss";
@@ -442,6 +443,7 @@ namespace CHIFA.Pro.Views
             // 
             // colMontPharm
             // 
+            colMontPharm.Caption = "Montant";
             colMontPharm.FieldName = "MontPharm";
             colMontPharm.MinWidth = 25;
             colMontPharm.Name = "colMontPharm";
@@ -452,6 +454,7 @@ namespace CHIFA.Pro.Views
             // 
             // colMajLocal
             // 
+            colMajLocal.Caption = "Majoration";
             colMajLocal.FieldName = "MajLocal";
             colMajLocal.MinWidth = 25;
             colMajLocal.Name = "colMajLocal";
@@ -462,6 +465,7 @@ namespace CHIFA.Pro.Views
             // 
             // colTS
             // 
+            colTS.Caption = "Trait. spécifique";
             colTS.FieldName = "TS";
             colTS.MinWidth = 25;
             colTS.Name = "colTS";
@@ -545,7 +549,7 @@ namespace CHIFA.Pro.Views
             // 
             // btnTraitSpec
             // 
-            btnTraitSpec.Caption = "Traitement Spécifique";
+            btnTraitSpec.Caption = "Traitement spécifique";
             btnTraitSpec.Id = 18;
             btnTraitSpec.ImageOptions.Image = (Image)resources.GetObject("btnTraitSpec.ImageOptions.Image");
             btnTraitSpec.ImageOptions.LargeImage = (Image)resources.GetObject("btnTraitSpec.ImageOptions.LargeImage");
@@ -585,7 +589,7 @@ namespace CHIFA.Pro.Views
             // 
             // btnClearDate
             // 
-            btnClearDate.Caption = "Toutes";
+            btnClearDate.Caption = "Toutes les dates";
             btnClearDate.Id = 22;
             btnClearDate.ImageOptions.Image = (Image)resources.GetObject("btnClearDate.ImageOptions.Image");
             btnClearDate.ImageOptions.LargeImage = (Image)resources.GetObject("btnClearDate.ImageOptions.LargeImage");
@@ -609,7 +613,7 @@ namespace CHIFA.Pro.Views
             // 
             // btnPrintFacture
             // 
-            btnPrintFacture.Caption = "Imprimer Facture";
+            btnPrintFacture.Caption = "Imprimer la facture";
             btnPrintFacture.Id = 24;
             btnPrintFacture.ImageOptions.Image = (Image)resources.GetObject("btnPrintFacture.ImageOptions.Image");
             btnPrintFacture.ImageOptions.LargeImage = (Image)resources.GetObject("btnPrintFacture.ImageOptions.LargeImage");
@@ -619,7 +623,7 @@ namespace CHIFA.Pro.Views
             // 
             // btnPrintVerso
             // 
-            btnPrintVerso.Caption = "Imprimer Verso";
+            btnPrintVerso.Caption = "Imprimer le verso";
             btnPrintVerso.Id = 25;
             btnPrintVerso.ImageOptions.Image = (Image)resources.GetObject("btnPrintVerso.ImageOptions.Image");
             btnPrintVerso.ImageOptions.LargeImage = (Image)resources.GetObject("btnPrintVerso.ImageOptions.LargeImage");

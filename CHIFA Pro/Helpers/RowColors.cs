@@ -5,19 +5,30 @@ namespace CHIFA.Pro.Helpers;
 /// <summary>Grid colours of the facture and treatment screens, and of the bordereau statuses.</summary>
 public static class RowColors
 {
-    public static readonly Color Green = Color.LawnGreen;
-    public static readonly Color Red = Color.FromArgb(251, 157, 140);
-    public static readonly Color Tan = Color.Khaki;
+    // Soft tints: the black text stays readable on them and the selected row still stands out.
+    public static readonly Color Green = Color.FromArgb(200, 237, 200);
+    public static readonly Color Orange = Color.FromArgb(255, 222, 173);
+    public static readonly Color Red = Color.FromArgb(255, 205, 205);
+
+    /// <summary>The one tint of the columns read first (patient, amount), the same on every screen.</summary>
+    public static readonly Color KeyColumn = Color.FromArgb(232, 240, 252);
+
+    /// <summary>The meaning of the row colours, for a ribbon or label with HTML text on.</summary>
+    public static string LegendHtml(bool withOverdue = false) =>
+        $"{Swatch(Green)} Traitement spécifique    {Swatch(Orange)} Longue durée (≥ 60 j)" +
+        (withOverdue ? $"    {Swatch(Red)} Renouvellement en retard" : "");
+
+    private static string Swatch(Color c) => $"<backcolor={c.R},{c.G},{c.B}>      </backcolor>";
 
     /// <summary>
-    /// Red when the next delivery date is past, then green for a traitement spécifique, then tan for a long treatment;
+    /// Red when the next delivery date is past, then green for a traitement spécifique, then orange for a long treatment;
     /// <c>null</c> keeps the grid's own colour.
     /// </summary>
     public static Color? For(bool? ts, bool? longDuree, bool overdue = false) => (overdue, ts == true, longDuree == true) switch
     {
         (true, _, _) => Red,
         (_, true, _) => Green,
-        (_, _, true) => Tan,
+        (_, _, true) => Orange,
         _ => null
     };
 

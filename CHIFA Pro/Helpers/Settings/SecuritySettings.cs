@@ -7,7 +7,6 @@ public class SecuritySettings : SettingsToRegistry<SecuritySettings>
 
     public bool HideStatistics { get; set; } = true;
     public bool HideBordereaux { get; set; } = true;
-    public bool HideHomeFactures { get; set; } = true;
     public bool HideHomeMontant { get; set; } = true;
     public bool HideHomeMarge { get; set; } = true;
 
@@ -15,7 +14,6 @@ public class SecuritySettings : SettingsToRegistry<SecuritySettings>
     {
         ProtectedItem.Statistics => HideStatistics,
         ProtectedItem.Bordereaux => HideBordereaux,
-        ProtectedItem.HomeFactures => HideHomeFactures,
         ProtectedItem.HomeMontant => HideHomeMontant,
         ProtectedItem.HomeMarge => HideHomeMarge,
         _ => false
@@ -27,7 +25,6 @@ public class SecuritySettings : SettingsToRegistry<SecuritySettings>
         {
             case ProtectedItem.Statistics: HideStatistics = hidden; break;
             case ProtectedItem.Bordereaux: HideBordereaux = hidden; break;
-            case ProtectedItem.HomeFactures: HideHomeFactures = hidden; break;
             case ProtectedItem.HomeMontant: HideHomeMontant = hidden; break;
             case ProtectedItem.HomeMarge: HideHomeMarge = hidden; break;
         }

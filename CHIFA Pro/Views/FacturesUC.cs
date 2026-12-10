@@ -10,7 +10,13 @@ public partial class FacturesUc : XtraUserControl, INavigable
     public FacturesUc()
     {
         InitializeComponent();
+        ribbonControl1.HideEmptyHeader();
         viewFactures.SetOptions();
+        XtraHelper.Emphasize(colMalade, colMontFact, colMedicament);
+        colMontFact.Summary.Add(DevExpress.Data.SummaryItemType.Sum, "MontFact", "{0:n2}");
+        colMajoration.Summary.Add(DevExpress.Data.SummaryItemType.Sum, "Majoration", "{0:n2}");
+        gridColumn5.Summary.Add(DevExpress.Data.SummaryItemType.Sum, "MontAss", "{0:n2}");
+        AddLegend();
         txtMedic.OnTyping(text =>
         {
             _medicament = text;
@@ -19,8 +25,21 @@ public partial class FacturesUc : XtraUserControl, INavigable
         Disposed += FacturesUc_Disposed;
     }
 
-    public string Caption { get; } = "FACTURES";
+    public string Caption { get; } = "Factures";
     public Image Image => FrmMain.Image(1);
+
+    private void AddLegend()
+    {
+        var legend = new DevExpress.XtraBars.BarStaticItem
+        {
+            Caption = RowColors.LegendHtml(),
+            AllowHtmlText = DevExpress.Utils.DefaultBoolean.True
+        };
+        ribbonControl1.Items.Add(legend);
+        var group = new DevExpress.XtraBars.Ribbon.RibbonPageGroup();
+        group.ItemLinks.Add(legend);
+        ribbonPage2.Groups.Add(group);
+    }
 
     private void BtnClearDate_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
     {

@@ -1,4 +1,4 @@
-﻿
+
 namespace CHIFA.Pro.Views;
 
 public partial class FormesUc : XtraUserControl, INavigable
@@ -10,6 +10,6 @@ public partial class FormesUc : XtraUserControl, INavigable
         Load += async (_, _) => await gridView1.LoadDataAsync(ChifaService.Instance.GetFormesAsync);
     }
 
-    public string Caption { get; } = "FORMES";
+    public string Caption { get; } = "Formes";
     public Image Image => FrmMain.Image(7);
 }

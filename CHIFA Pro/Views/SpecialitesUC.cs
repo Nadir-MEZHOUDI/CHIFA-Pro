@@ -1,4 +1,4 @@
-﻿namespace CHIFA.Pro.Views;
+namespace CHIFA.Pro.Views;
 
 public partial class SpecialitesUc : XtraUserControl, INavigable
 {
@@ -9,7 +9,7 @@ public partial class SpecialitesUc : XtraUserControl, INavigable
         Load += async (_, _) => await gridView1.LoadDataAsync(ChifaService.Instance.SpecialitesAsync);
     }
 
-    public string Caption { get; } = "SPECIALITES";
+    public string Caption { get; } = "Spécialités";
 
     public Image Image => FrmMain.Image(8);
 }

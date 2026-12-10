@@ -17,7 +17,7 @@ public partial class StatisticsUc : XtraUserControl, INavigable
     private bool _suspendDateEvents;
     private bool _disposed;
 
-    public string Caption { get; } = "STATISTIQUES";
+    public string Caption { get; } = "Statistiques";
     public Image Image => FrmMain.Image(4);
     
     [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
@@ -26,6 +26,7 @@ public partial class StatisticsUc : XtraUserControl, INavigable
     public StatisticsUc()
     {
         InitializeComponent();
+        ribbonControl1.HideEmptyHeader();
         SetupDashboardCharts();
         ColourAmountColumns();
         Disposed += StatisticsUc_Disposed;

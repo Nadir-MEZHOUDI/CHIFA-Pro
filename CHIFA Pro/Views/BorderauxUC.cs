@@ -1,4 +1,4 @@
-﻿using CHIFA.Agent.Paiements;
+using CHIFA.Agent.Paiements;
 using CHIFA.Contract;
 using DevExpress.Data;
 using DevExpress.XtraGrid.Columns;
@@ -30,7 +30,7 @@ public partial class BordereauxUc : XtraUserControl, INavigable
         };
     }
 
-    public string Caption { get; } = "BORDEREAUX";
+    public string Caption { get; } = "Bordereaux";
     public Image Image => FrmMain.Image(3);
 
     private void AddPaiementColumns()
