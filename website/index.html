@@ -388,6 +388,10 @@ section{padding:96px 0}
 .howto span{color:var(--muted);font-size:15px}
 .howto kbd,.feat kbd{font:700 13px var(--f-body);background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:1px 6px;color:var(--pine-2);white-space:nowrap;unicode-bidi:isolate}
 @media (max-width:900px){.dl{grid-template-columns:1fr}.dl-card{position:static}}
+.guide-link{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;background:var(--mint-soft);color:var(--pine);border-radius:14px;padding:18px 22px;font-weight:700;text-decoration:none;transition:transform .15s}
+.guide-link:hover{transform:translateY(-1px)}
+.guide-link svg{flex:none;width:20px;height:20px;color:var(--emerald)}
+html[dir="rtl"] .guide-link svg{transform:scaleX(-1)}
 
 /* gallery */
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
@@ -533,8 +537,8 @@ footer{padding:48px 0 96px;color:var(--muted);font-size:14px}
       <span>Smart<b>CHIFA</b></span>
     </a>
     <nav class="nav-links" id="menu">
+      <a href="/comment-ca-marche/" data-i18n="nav.guide">Guide</a>
       <a href="#poche" data-i18n="nav.mobile">Mobile</a>
-      <a href="#apercu" data-i18n="nav.gallery">Aperçu</a>
       <a href="#telecharger" data-i18n="nav.download">Télécharger</a>
       <a href="#fonctionnalites" data-i18n="nav.features">Fonctionnalités</a>
       <a href="#pourquoi" data-i18n="nav.why">Pourquoi nous</a>
@@ -671,6 +675,7 @@ footer{padding:48px 0 96px;color:var(--muted);font-size:14px}
         <li><div><strong data-i18n="how.s5">Pilotez votre officine</strong><span data-i18n="how.s5p">Utilisez le menu à gauche : Accueil, Factures, Bordereaux, Psychotropes, Statistiques… Choisissez la période en haut de chaque écran.</span></div></li>
         <li><div><strong data-i18n="how.s6">Liez votre téléphone (facultatif)</strong><span data-i18n-html="how.s6p">Ouvrez <kbd>Application mobile</kbd> dans le menu, scannez le QR code avec votre téléphone et saisissez le code affiché.</span></div></li>
       </ol>
+      <a href="/comment-ca-marche/" class="guide-link"><span data-i18n="how.guide">Voir le guide en images : chaque écran expliqué, sur le PC et le téléphone</span><svg><use href="#i-arrow"/></svg></a>
     </div>
   </div>
 </section>
@@ -815,13 +820,13 @@ footer{padding:48px 0 96px;color:var(--muted);font-size:14px}
 <section id="avis" style="padding-top:0" hidden>
   <div class="wrap">
     <div class="sec-head center">
-      <span class="eyebrow">Avis des pharmaciens</span>
-      <h2>Ils utilisent SmartCHIFA chaque jour.</h2>
-      <p class="rating-sum"><span class="stars" data-avg-stars aria-hidden="true"></span><strong class="ltr" data-avg></strong><span><span class="ltr" data-count></span> avis de pharmacies abonnées</span></p>
+      <span class="eyebrow" data-i18n="avis.eyebrow">Avis des pharmaciens</span>
+      <h2 data-i18n="avis.title">Ils utilisent SmartCHIFA chaque jour.</h2>
+      <p class="rating-sum"><span class="stars" data-avg-stars aria-hidden="true"></span><strong class="ltr" data-avg></strong><span data-i18n-html="avis.count"><span class="ltr" data-count></span> avis de pharmacies abonnées</span></p>
     </div>
     <div class="reviews" data-reviews></div>
-    <div class="reviews-more" hidden><button class="btn btn-ghost" type="button" data-more>Voir tous les avis</button></div>
-    <p class="note">Avis envoyés depuis l'application SmartCHIFA, uniquement par des pharmacies avec un abonnement actif.</p>
+    <div class="reviews-more" hidden><button class="btn btn-ghost" type="button" data-more data-i18n="avis.more">Voir tous les avis</button></div>
+    <p class="note" data-i18n="avis.note">Avis envoyés depuis l'application SmartCHIFA, uniquement par des pharmacies avec un abonnement actif.</p>
   </div>
 </section>
 
@@ -1076,7 +1081,7 @@ document.querySelectorAll(".reveal").forEach(el => io.observe(el));
     f.innerHTML = '<div class="stars"></div><blockquote dir="auto"></blockquote><figcaption><span class="avatar" aria-hidden="true"></span><div><strong dir="auto"></strong><span dir="auto"></span></div></figcaption>';
     const s = f.querySelector(".stars");
     s.innerHTML = stars(x.stars);
-    s.setAttribute("aria-label", x.stars + " sur 5");
+    s.setAttribute("aria-label", x.stars + (LANG === "ar" ? " من 5" : " sur 5"));
     f.querySelector("blockquote").textContent = x.comment;
     f.querySelector(".avatar").textContent = x.authorName.trim().charAt(0).toUpperCase();
     f.querySelector("strong").textContent = x.authorName;

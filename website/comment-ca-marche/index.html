@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comment fonctionne SmartCHIFA ? Guide en images — PC et téléphone</title>
+<meta name="description" content="Comment fonctionne SmartCHIFA : il lit la base CHIFA officine de votre pharmacie, sur le PC et sur le téléphone. Guide en images : accueil, factures, bordereaux, rejets et liaison du téléphone.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://smartchifa.smartappdz.org/comment-ca-marche/">
+<link rel="alternate" hreflang="fr" href="https://smartchifa.smartappdz.org/comment-ca-marche/">
+<link rel="alternate" hreflang="ar" href="https://smartchifa.smartappdz.org/ar/comment-ca-marche/">
+<link rel="alternate" hreflang="x-default" href="https://smartchifa.smartappdz.org/comment-ca-marche/">
+<meta name="theme-color" content="#0B3B2E">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SmartCHIFA">
+<meta property="og:url" content="https://smartchifa.smartappdz.org/comment-ca-marche/">
+<meta property="og:title" content="Comment fonctionne SmartCHIFA ? Guide en images">
+<meta property="og:description" content="SmartCHIFA lit votre base CHIFA officine et vous montre factures, bordereaux et rejets sur le PC et sur le téléphone. Le guide pas à pas, avec captures.">
+<meta property="og:image" content="https://smartchifa.smartappdz.org/assets/og.jpg">
+<meta property="og:locale" content="fr_DZ">
+<meta property="og:locale:alternate" content="ar_DZ">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/logo.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Bricolage Grotesque";font-weight:600 800;font-display:swap;src:url(/assets/fonts/bricolage-grotesque-latin.woff2) format("woff2")}
+@font-face{font-family:"Manrope";font-weight:400 700;font-display:swap;src:url(/assets/fonts/manrope-latin.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans Arabic";font-weight:400;font-display:swap;src:url(/assets/fonts/ibm-plex-sans-arabic-400-arabic.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200E,U+2010-2011,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:"IBM Plex Sans Arabic";font-weight:400;font-display:swap;src:url(/assets/fonts/ibm-plex-sans-arabic-400-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"IBM Plex Sans Arabic";font-weight:600;font-display:swap;src:url(/assets/fonts/ibm-plex-sans-arabic-600-arabic.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200E,U+2010-2011,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:"IBM Plex Sans Arabic";font-weight:600;font-display:swap;src:url(/assets/fonts/ibm-plex-sans-arabic-600-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"IBM Plex Sans Arabic";font-weight:700;font-display:swap;src:url(/assets/fonts/ibm-plex-sans-arabic-700-arabic.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200E,U+2010-2011,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:"IBM Plex Sans Arabic";font-weight:700;font-display:swap;src:url(/assets/fonts/ibm-plex-sans-arabic-700-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{
+  --pine:#0B3B2E; --pine-2:#0F4C3B; --emerald:#13A356; --mint:#34D17A; --mint-soft:#DDF6E7;
+  --paper:#F6F4EE; --card:#FFFFFF; --ink:#0F1A16; --muted:#55645D; --line:#E2DFD5;
+  --amber:#F2A93B; --pin:#E8590C; --wa:#25D366;
+  --radius:18px; --shadow:0 1px 2px rgba(11,59,46,.06),0 12px 32px -12px rgba(11,59,46,.18);
+  --f-display:"Bricolage Grotesque",system-ui,sans-serif; --f-body:"Manrope",system-ui,sans-serif;
+}
+html[lang="ar"]{ --f-display:"IBM Plex Sans Arabic",system-ui,sans-serif; --f-body:"IBM Plex Sans Arabic",system-ui,sans-serif; }
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--f-body);-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+.wrap{width:min(1180px,100% - 32px);margin-inline:auto}
+h1,h2,h3{font-family:var(--f-display);line-height:1.1;letter-spacing:-.02em;margin:0}
+html[lang="ar"] h1,html[lang="ar"] h2,html[lang="ar"] h3{letter-spacing:0;line-height:1.35}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--emerald)}
+html[lang="ar"] .eyebrow{letter-spacing:0}
+.ltr{direction:ltr;unicode-bidi:isolate}
+kbd{font:700 13px var(--f-body);background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:1px 6px;color:var(--pine-2);white-space:nowrap;unicode-bidi:isolate}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:999px;font-weight:700;text-decoration:none;border:1.5px solid transparent;transition:transform .15s,background .15s;cursor:pointer;font-family:inherit;font-size:15px}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:#0E8042;color:#fff;box-shadow:0 8px 24px -8px rgba(19,163,86,.6)}
+.btn-primary:hover{background:#0B6E38}
+.btn-ghost{border-color:currentColor}
+.btn svg{width:18px;height:18px}
+.btn-wa{background:var(--wa);color:#fff}
+
+/* nav */
+header{position:sticky;top:0;z-index:50;background:rgba(246,244,238,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:20px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:21px;text-decoration:none;letter-spacing:-.02em}
+.logo b{color:#0E7F41}
+.logo img{width:34px;height:34px}
+.nav-links{display:flex;gap:18px;margin-inline-start:auto;font-weight:600;font-size:14px}
+.nav-links a{text-decoration:none;color:var(--muted);white-space:nowrap}
+.nav-links a:hover{color:var(--ink)}
+.nav-cta{display:flex;gap:10px;align-items:center}
+.lang{text-decoration:none;border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;font:700 14px var(--f-body)}
+.nav .btn{padding:10px 18px;white-space:nowrap}
+.burger{display:none;background:none;border:0;padding:8px;cursor:pointer}
+@media (max-width:1060px){
+  .nav-links{display:none;position:absolute;top:68px;inset-inline:0;flex-direction:column;gap:0;background:var(--paper);border-bottom:1px solid var(--line);padding:8px 16px}
+  .nav-links.open{display:flex}
+  .nav-links a{padding:12px 0;border-bottom:1px solid var(--line)}
+  .nav-cta{margin-inline-start:auto}
+  .nav .btn-primary{display:none}
+  .burger{display:block}
+}
+
+/* hero */
+.hero{padding:64px 0 24px;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(38px,5.4vw,64px);font-weight:800;max-width:860px}
+.hero h1 em{font-style:normal;color:var(--emerald)}
+.hero .lead{font-size:19px;color:var(--muted);margin:20px 0 0;max-width:760px}
+.jump{display:flex;flex-wrap:wrap;gap:10px;margin:32px 0 0;padding:0;list-style:none;counter-reset:j}
+.jump a{counter-increment:j;display:inline-flex;align-items:center;gap:10px;text-decoration:none;background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:9px 16px 9px 10px;font-weight:700;font-size:14px;color:var(--pine)}
+html[dir="rtl"] .jump a{padding:9px 10px 9px 16px}
+.jump a::before{content:counter(j);width:24px;height:24px;border-radius:50%;background:var(--mint-soft);color:var(--emerald);display:grid;place-items:center;font-size:13px}
+.jump a:hover{border-color:var(--emerald)}
+.blob{position:absolute;z-index:-1;border-radius:50%;filter:blur(60px);opacity:.5;width:520px;height:520px;background:#BDEFD1;inset-inline-end:-180px;top:-200px}
+
+section{padding:72px 0}
+.sec-head{max-width:760px;margin-bottom:40px}
+.sec-head h2{font-size:clamp(30px,3.8vw,44px);font-weight:800;margin-top:12px}
+.sec-head p{color:var(--muted);font-size:18px;margin:14px 0 0}
+
+/* principle */
+.flow4{display:grid;grid-template-columns:1fr 36px 1fr 36px 1fr 36px 1fr;align-items:stretch}
+.node{background:var(--card);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px}
+.node .ic{width:44px;height:44px;border-radius:12px;background:var(--mint-soft);color:var(--emerald);display:grid;place-items:center}
+.node .ic svg{width:24px;height:24px}
+.node strong{font:700 18px var(--f-display)}
+.node span{color:var(--muted);font-size:14.5px}
+.node.main{background:var(--pine);color:#fff}
+.node.main span{color:rgba(255,255,255,.75)}
+.node.main .ic{background:rgba(52,209,122,.15);color:var(--mint)}
+.arr{display:grid;place-items:center;color:var(--emerald)}
+.arr svg{width:24px;height:24px}
+html[dir="rtl"] .arr svg{transform:scaleX(-1)}
+.cnas{margin-top:16px;display:flex;gap:14px;align-items:center;border:1.5px dashed #A9D8BC;border-radius:var(--radius);padding:16px 20px;background:rgba(221,246,231,.45)}
+.cnas b{flex:none;font:800 14px var(--f-body);background:var(--pine);color:#fff;border-radius:999px;padding:5px 12px}
+.cnas span{color:var(--pine-2);font-size:15px}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+.key{display:flex;gap:12px;align-items:flex-start}
+.key svg{flex:none;width:22px;height:22px;color:var(--emerald);margin-top:2px}
+.key strong{display:block}
+.key span{color:var(--muted);font-size:15px}
+@media (max-width:960px){
+  .flow4{grid-template-columns:1fr}
+  .arr{height:34px}
+  .arr svg,html[dir="rtl"] .arr svg{transform:rotate(90deg)}
+  .keys{grid-template-columns:1fr}
+}
+
+/* annotated screenshots */
+.anno{display:grid;gap:28px;margin-bottom:56px;align-content:start}
+.anno:last-child{margin-bottom:0}
+.anno h3{font-size:24px;font-weight:700}
+.anno .head p{margin:6px 0 0;color:var(--muted)}
+.shot-box{position:relative;direction:ltr}
+.window{background:#fff;border-radius:14px;box-shadow:0 30px 70px -30px rgba(11,59,46,.45),0 0 0 1px rgba(11,59,46,.08);overflow:hidden}
+.window-bar{display:flex;gap:6px;padding:10px 12px;background:#EEF0EC;border-bottom:1px solid var(--line)}
+.window-bar i{width:10px;height:10px;border-radius:50%;background:#D5D8D2}
+.window .shot-box img{width:100%}
+.phone{width:100%;max-width:320px;border-radius:38px;background:var(--ink);padding:9px;box-shadow:0 30px 60px -24px rgba(0,0,0,.45);margin-inline:auto}
+.phone .shot-box{border-radius:30px;overflow:hidden}
+.pin{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;background:var(--pin);color:#fff;font:800 15px/1 var(--f-body);display:grid;place-items:center;box-shadow:0 0 0 3px #fff,0 6px 14px rgba(0,0,0,.35);transition:transform .15s;cursor:default}
+.pin.on{transform:translate(-50%,-50%) scale(1.3)}
+.phone .pin{width:26px;height:26px;font-size:13px}
+@media (max-width:640px){.pin,.phone .pin{width:20px;height:20px;font-size:11px;box-shadow:0 0 0 2px #fff,0 4px 10px rgba(0,0,0,.3)}}
+.legend{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.legend li{display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:start;background:var(--card);border-radius:14px;padding:14px 16px;box-shadow:0 1px 2px rgba(11,59,46,.06);border:1.5px solid transparent;transition:border-color .15s}
+.legend li.on{border-color:var(--pin)}
+.legend li > b{width:28px;height:28px;border-radius:50%;background:var(--pin);color:#fff;display:grid;place-items:center;font:800 14px var(--f-body)}
+.legend strong{display:block;font-size:16px}
+.legend span{color:var(--muted);font-size:14.5px}
+.wide .legend{grid-template-columns:repeat(2,1fr)}
+.side{grid-template-columns:330px 1fr;align-items:center;gap:40px}
+.side .head{grid-column:1 / -1}
+.pair{display:grid;grid-template-columns:repeat(2,1fr);gap:56px 40px}
+.pair .anno{grid-template-columns:1fr;margin:0}
+.pair .phone{max-width:300px}
+.note{color:var(--muted);font-size:14px;margin-top:-8px}
+@media (max-width:900px){
+  .wide .legend{grid-template-columns:1fr}
+  .side{grid-template-columns:1fr}
+  .pair{grid-template-columns:1fr}
+}
+
+/* link steps */
+.steps{list-style:none;margin:0 0 48px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s}
+.steps li{counter-increment:s;background:var(--card);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
+.steps li::before{content:counter(s);width:36px;height:36px;border-radius:50%;background:var(--mint-soft);color:var(--emerald);display:grid;place-items:center;font:800 16px var(--f-display);margin-bottom:14px}
+.steps strong{display:block;font-size:17px;margin-bottom:4px}
+.steps span{color:var(--muted);font-size:15px}
+@media (max-width:900px){.steps{grid-template-columns:1fr}}
+
+.dark{background:var(--pine);color:#fff;border-radius:32px;padding:64px 48px}
+.dark .eyebrow{color:var(--mint)}
+.dark .sec-head p,.dark .anno .head p{color:rgba(255,255,255,.75)}
+.dark .legend li{background:rgba(255,255,255,.06);box-shadow:none}
+.dark .legend span{color:rgba(255,255,255,.72)}
+.dark .note{color:rgba(255,255,255,.6)}
+@media (max-width:700px){.dark{padding:44px 18px;border-radius:24px}}
+
+/* faq */
+.faq{max-width:820px}
+details{background:var(--card);border-radius:14px;margin-bottom:10px;box-shadow:0 1px 2px rgba(11,59,46,.05)}
+summary{list-style:none;cursor:pointer;padding:20px 24px;font-weight:700;font-size:17px;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:400 26px/1 var(--f-body);color:var(--emerald);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:0;padding:0 24px 22px;color:var(--muted)}
+
+.cta{background:linear-gradient(135deg,var(--emerald),#0B7A43);color:#fff;border-radius:32px;padding:56px 48px;display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:center}
+.cta h2{font-size:clamp(28px,3.4vw,40px);font-weight:800}
+.cta p{color:rgba(255,255,255,.85);font-size:17px;margin:14px 0 0}
+.cta-box{display:grid;gap:12px}
+.cta-box .btn{justify-content:center}
+.cta-box .btn-light{background:#fff;color:var(--pine)}
+.cta-box .btn-ghost{color:#fff}
+@media (max-width:860px){.cta{grid-template-columns:1fr;padding:40px 22px}}
+
+footer{padding:40px 0 80px;color:var(--muted);font-size:14px}
+.foot{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:28px}
+.foot a{text-decoration:none;font-weight:600}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.4z"/><path d="M9 8.3c.3-.4.8-.4 1 0l.8 1.6c.1.3 0 .6-.2.8l-.5.5c.6 1.3 1.6 2.3 2.9 2.9l.5-.5c.2-.2.5-.3.8-.2l1.6.8c.4.2.4.7 0 1-.6.6-1.4 1-2.3.7-2.5-.8-4.4-2.7-5.2-5.2-.3-.9.1-1.7.6-2.4z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4l6 6L9 21H3v-6z"/><path d="M12 6l6 6"/></symbol>
+  <symbol id="i-db" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"/><path d="M4.5 5.5v13c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8v-13M4.5 12c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8"/></symbol>
+  <symbol id="i-pc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></symbol>
+</svg>
+
+<header id="top">
+  <div class="wrap nav">
+    <a class="logo" href="/" id="home" aria-label="SmartCHIFA">
+      <img src="/assets/logo-96.webp" alt="" width="34" height="34">
+      <span>Smart<b>CHIFA</b></span>
+    </a>
+    <nav class="nav-links" id="menu">
+      <a href="#principe" data-i18n="nav.j1">Le principe</a>
+      <a href="#pc" data-i18n="nav.j2">Sur le PC</a>
+      <a href="#lier" data-i18n="nav.j3">Lier le téléphone</a>
+      <a href="#telephone" data-i18n="nav.j4">Sur le téléphone</a>
+      <a href="#questions" data-i18n="nav.j5">Questions</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="lang" id="lang" href="/ar/comment-ca-marche/" hreflang="ar" lang="ar">عربي</a>
+      <a class="btn btn-primary" href="https://nadirsmartapp.blob.core.windows.net/chifa-pro/CHIFA.Pro-win-Setup.exe" download data-i18n="nav.cta">Télécharger</a>
+      <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="hero">
+  <div class="blob"></div>
+  <div class="wrap">
+    <span class="eyebrow" data-i18n="hero.eyebrow">Guide en images</span>
+    <h1 style="margin-top:14px" data-i18n-html="hero.title">Comment fonctionne <em>SmartCHIFA</em>&nbsp;?</h1>
+    <p class="lead" data-i18n="hero.lead">SmartCHIFA ne remplace pas CHIFA officine : il travaille à côté. Vous continuez à facturer dans CHIFA comme d'habitude ; SmartCHIFA lit ces factures et vous montre ce qu'elles veulent dire, sur le PC de la pharmacie et sur votre téléphone.</p>
+    <ul class="jump">
+      <li><a href="#principe" data-i18n="nav.j1">Le principe</a></li>
+      <li><a href="#pc" data-i18n="nav.j2">Sur le PC</a></li>
+      <li><a href="#lier" data-i18n="nav.j3">Lier le téléphone</a></li>
+      <li><a href="#telephone" data-i18n="nav.j4">Sur le téléphone</a></li>
+      <li><a href="#questions" data-i18n="nav.j5">Questions</a></li>
+    </ul>
+  </div>
+</div>
+
+<section id="principe">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow" data-i18n="p.eyebrow">1 · Le principe</span>
+      <h2 data-i18n="p.title">Vous facturez dans CHIFA. SmartCHIFA fait le reste.</h2>
+      <p data-i18n="p.sub">Rien à ressaisir, rien à importer : SmartCHIFA lit la base CHIFA_OFFICINE déjà présente sur le PC de la pharmacie.</p>
+    </div>
+    <div class="flow4">
+      <div class="node"><div class="ic"><svg><use href="#i-pen"/></svg></div><strong>CHIFA officine</strong><span data-i18n="p.n1">Vous saisissez vos factures comme d'habitude.</span></div>
+      <div class="arr" aria-hidden="true"><svg><use href="#i-arrow"/></svg></div>
+      <div class="node"><div class="ic"><svg><use href="#i-db"/></svg></div><strong data-i18n="p.n2h">Base CHIFA_OFFICINE</strong><span data-i18n="p.n2">Sur le PC de la pharmacie. SmartCHIFA la lit sans jamais la modifier.</span></div>
+      <div class="arr" aria-hidden="true"><svg><use href="#i-arrow"/></svg></div>
+      <div class="node main"><div class="ic"><svg><use href="#i-pc"/></svg></div><strong data-i18n="p.n3h">SmartCHIFA sur le PC</strong><span data-i18n="p.n3">Accueil, factures, bordereaux, rejets, psychotropes, statistiques.</span></div>
+      <div class="arr" aria-hidden="true"><svg><use href="#i-arrow"/></svg></div>
+      <div class="node"><div class="ic"><svg><use href="#i-phone"/></svg></div><strong data-i18n="p.n4h">Votre téléphone</strong><span data-i18n="p.n4">Les mêmes chiffres, à distance, au moment où vous les demandez.</span></div>
+    </div>
+    <div class="cnas"><b>CNAS</b><span data-i18n="p.cnas">Chaque jour, SmartCHIFA consulte aussi le suivi de vos bordereaux à la CNAS (dépôt, journal de paiement, virement) avec le même service que CHIFA officine, pour vous dire ce qui est payé, en attente ou rejeté.</span></div>
+    <div class="keys">
+      <div class="key"><svg><use href="#i-check"/></svg><div><strong data-i18n="p.k1">Lecture seule</strong><span data-i18n="p.k1p">SmartCHIFA ne modifie jamais votre base CHIFA.</span></div></div>
+      <div class="key"><svg><use href="#i-check"/></svg><div><strong data-i18n="p.k2">Rien sur nos serveurs</strong><span data-i18n="p.k2p">Vos données restent sur le PC ; le téléphone affiche ce que vous consultez, sans copie en ligne.</span></div></div>
+      <div class="key"><svg><use href="#i-check"/></svg><div><strong data-i18n="p.k3">Le PC reste allumé</strong><span data-i18n="p.k3p">Le téléphone interroge le PC de la pharmacie : il doit être allumé et connecté à internet.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="pc" style="padding-top:24px">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow" data-i18n="pc.eyebrow">2 · Sur le PC de la pharmacie</span>
+      <h2 data-i18n="pc.title">Un écran d'accueil, et chaque module à un clic.</h2>
+      <p data-i18n="pc.sub">SmartCHIFA s'installe sur le PC où se trouve CHIFA officine. Voici les écrans que vous utiliserez le plus. Les points orange renvoient aux explications.</p>
+    </div>
+
+    <figure class="anno wide" style="margin:0 0 56px">
+      <div class="head"><h3 data-i18n="pc1.h">L'écran d'accueil</h3><p data-i18n="pc1.p">Ce que vous voyez en ouvrant SmartCHIFA.</p></div>
+      <div class="window"><div class="window-bar"><i></i><i></i><i></i></div>
+        <div class="shot-box">
+          <img src="/assets/guide/pc-accueil.webp" width="1600" height="826" loading="lazy" alt="Écran d'accueil de SmartCHIFA sur le PC : menu, tuiles et graphiques des 8 derniers jours" data-i18n-alt="pc1.alt">
+          <b class="pin" style="--x:8.7%;--y:22%">1</b><b class="pin" style="--x:15.4%;--y:4.6%">2</b><b class="pin" style="--x:28.1%;--y:10.8%">3</b><b class="pin" style="--x:8.7%;--y:58.8%">4</b>
+        </div>
+      </div>
+      <ol class="legend">
+        <li><b>1</b><div><strong data-i18n="pc1.l1">Le menu</strong><span data-i18n="pc1.l1p">Tous les modules : Factures, Bordereaux, Assurés, Psychotropes, Liste noire, Contrôle médical…</span></div></li>
+        <li><b>2</b><div><strong data-i18n="pc1.l2">Les tuiles</strong><span data-i18n="pc1.l2p">Les mêmes modules en grand, pour ouvrir chacun d'un clic.</span></div></li>
+        <li><b>3</b><div><strong data-i18n="pc1.l3">Les 8 derniers jours</strong><span data-i18n="pc1.l3p">Trois graphiques : montant facturé, nombre de factures et majorations, jour par jour.</span></div></li>
+        <li><b>4</b><div><strong data-i18n="pc1.l4">Application mobile</strong><span data-i18n="pc1.l4p">C'est ici que vous liez votre téléphone (étape 3 ci-dessous).</span></div></li>
+      </ol>
+    </figure>
+
+    <figure class="anno wide" style="margin:0">
+      <div class="head"><h3 data-i18n="pc2.h">Les factures</h3><p data-i18n="pc2.p">Toutes les factures CHIFA de la période, avec le détail de chacune.</p></div>
+      <div class="window"><div class="window-bar"><i></i><i></i><i></i></div>
+        <div class="shot-box">
+          <img src="/assets/guide/pc-factures.webp" width="1450" height="902" loading="lazy" alt="Liste des factures CHIFA dans SmartCHIFA avec le détail des médicaments" data-i18n-alt="pc2.alt">
+          <b class="pin" style="--x:14.1%;--y:1.8%">1</b><b class="pin" style="--x:42.5%;--y:18.8%">2</b><b class="pin" style="--x:22.1%;--y:69%">3</b><b class="pin" style="--x:7.6%;--y:73.3%">4</b>
+        </div>
+      </div>
+      <ol class="legend">
+        <li><b>1</b><div><strong data-i18n="pc2.l1">La période</strong><span data-i18n-html="pc2.l1p">Choisissez les dates <kbd>Du</kbd> et <kbd>Au</kbd>, puis cliquez sur <kbd>Actualiser</kbd>.</span></div></li>
+        <li><b>2</b><div><strong data-i18n="pc2.l2">La liste</strong><span data-i18n="pc2.l2p">Centre, bordereau, malade, montants, majoration… Cliquez sur un titre de colonne pour trier, ou glissez-le dans la barre grise pour regrouper, par exemple par bordereau.</span></div></li>
+        <li><b>3</b><div><strong data-i18n="pc2.l3">Le nombre de factures</strong><span data-i18n="pc2.l3p">Le total de la période s'affiche sous la liste.</span></div></li>
+        <li><b>4</b><div><strong data-i18n="pc2.l4">Le détail</strong><span data-i18n="pc2.l4p">Les médicaments de la facture sélectionnée : durée, quantité, prix, part caisse et part assuré.</span></div></li>
+      </ol>
+      <p class="note" data-i18n="pc2.note">Capture d'une officine réelle : noms et numéros des assurés floutés.</p>
+    </figure>
+  </div>
+</section>
+
+<section id="lier" style="padding-top:24px">
+  <div class="wrap dark">
+    <div class="sec-head">
+      <span class="eyebrow" data-i18n="l.eyebrow">3 · Lier votre téléphone</span>
+      <h2 data-i18n="l.title">Une seule fois, en moins d'une minute.</h2>
+      <p data-i18n="l.sub">Le téléphone se lie au PC de la pharmacie avec un QR code. Ensuite il reste connecté : plus besoin de code.</p>
+    </div>
+    <ol class="steps" style="color:var(--ink)">
+      <li><strong data-i18n="l.s1">Sur le PC</strong><span data-i18n-html="l.s1p">Dans SmartCHIFA, cliquez sur <kbd>Application mobile</kbd> dans le menu.</span></li>
+      <li><strong data-i18n="l.s2">Sur le téléphone</strong><span data-i18n-html="l.s2p">Ouvrez <b class="ltr">chifa-gateway.smartappdz.org</b> et touchez <kbd>Scanner le QR code</kbd>. Pas d'appareil photo ? Tapez le code affiché sous le QR code.</span></li>
+      <li><strong data-i18n="l.s3">C'est lié</strong><span data-i18n="l.s3p">Ajoutez l'application à l'écran d'accueil : elle s'ouvre ensuite comme une application normale, sur Android comme sur iPhone.</span></li>
+    </ol>
+    <div class="pair">
+      <figure class="anno" style="margin:0">
+        <div class="head"><h3 data-i18n="l1.h">Sur le PC : la fenêtre « Application mobile »</h3></div>
+        <div class="window" style="max-width:520px;margin-inline:auto"><div class="window-bar"><i></i><i></i><i></i></div>
+          <div class="shot-box">
+            <img src="/assets/guide/pc-lier.webp" width="802" height="843" loading="lazy" alt="Fenêtre Application mobile de SmartCHIFA : QR code, code de liaison et téléphones liés" data-i18n-alt="l1.alt">
+            <b class="pin" style="--x:96%;--y:21.9%">1</b><b class="pin" style="--x:33.9%;--y:27%">2</b><b class="pin" style="--x:74.8%;--y:31.4%">3</b><b class="pin" style="--x:94.8%;--y:59%">4</b><b class="pin" style="--x:71.7%;--y:83.9%">5</b><b class="pin" style="--x:97.3%;--y:90.4%">6</b>
+          </div>
+        </div>
+        <ol class="legend">
+          <li><b>1</b><div><strong data-i18n="l1.l1">Titulaire ou employé</strong><span data-i18n="l1.l1p">Le téléphone du titulaire voit tout. Celui d'un employé ne voit ni le chiffre d'affaires, ni les marges, ni les paiements.</span></div></li>
+          <li><b>2</b><div><strong data-i18n="l1.l2">Le QR code</strong><span data-i18n="l1.l2p">À scanner avec le téléphone.</span></div></li>
+          <li><b>3</b><div><strong data-i18n="l1.l3">Le code</strong><span data-i18n="l1.l3p">Le même lien, à taper à la main. Il ne sert qu'une fois et expire au bout de quelques minutes.</span></div></li>
+          <li><b>4</b><div><strong data-i18n="l1.l4">Téléphones liés</strong><span data-i18n="l1.l4p">Tous les appareils qui ont accès à votre pharmacie, avec leur dernière connexion.</span></div></li>
+          <li><b>5</b><div><strong data-i18n="l1.l5">Retirer ou passer en employé</strong><span data-i18n="l1.l5p">Sélectionnez un téléphone pour lui retirer l'accès ou réduire ce qu'il voit.</span></div></li>
+          <li><b>6</b><div><strong data-i18n="l1.l6">L'état du service</strong><span data-i18n-html="l1.l6p">Un message orange ? Cliquez sur <kbd>Réparer</kbd> : le service Windows répond alors au téléphone même quand SmartCHIFA est fermé.</span></div></li>
+        </ol>
+      </figure>
+      <figure class="anno" style="margin:0">
+        <div class="head"><h3 data-i18n="l2.h">Sur le téléphone : « Lier ce téléphone »</h3></div>
+        <div class="phone"><div class="shot-box">
+          <img src="/assets/guide/m-login.webp" width="600" height="1298" loading="lazy" alt="Écran Lier ce téléphone de l'application mobile SmartCHIFA" data-i18n-alt="l2.alt">
+          <b class="pin" style="--x:93%;--y:26.1%">1</b><b class="pin" style="--x:92.3%;--y:46.8%">2</b><b class="pin" style="--x:92.3%;--y:59.8%">3</b>
+        </div></div>
+        <ol class="legend">
+          <li><b>1</b><div><strong data-i18n="l2.l1">Le rappel</strong><span data-i18n="l2.l1p">Le téléphone vous rappelle où trouver le QR code sur le PC.</span></div></li>
+          <li><b>2</b><div><strong data-i18n="l2.l2">Scanner le QR code</strong><span data-i18n="l2.l2p">Ouvre l'appareil photo : visez l'écran du PC.</span></div></li>
+          <li><b>3</b><div><strong data-i18n="l2.l3">Ou taper le code</strong><span data-i18n-html="l2.l3p">Saisissez le code affiché sous le QR code, puis <kbd>Lier ce téléphone</kbd>.</span></div></li>
+        </ol>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="telephone" style="padding-top:24px">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow" data-i18n="m.eyebrow">4 · Sur le téléphone</span>
+      <h2 data-i18n="m.title">Votre pharmacie, où que vous soyez.</h2>
+      <p data-i18n="m.sub">Les chiffres sont lus en direct sur le PC de la pharmacie. Captures de l'application avec des données réelles, noms des patients floutés.</p>
+    </div>
+
+    <figure class="anno side" style="margin:0 0 56px">
+      <div class="head"><h3 data-i18n="m1.h">L'accueil</h3><p data-i18n="m1.p">Le résumé de votre journée, dès l'ouverture.</p></div>
+      <div class="phone"><div class="shot-box">
+        <img src="/assets/guide/m-home.webp" width="600" height="1298" loading="lazy" alt="Accueil de l'application mobile SmartCHIFA" data-i18n-alt="m1.alt">
+        <b class="pin" style="--x:72%;--y:4.7%">1</b><b class="pin" style="--x:94%;--y:14.8%">2</b><b class="pin" style="--x:94%;--y:47.4%">3</b><b class="pin" style="--x:30.8%;--y:73.8%">4</b><b class="pin" style="--x:50%;--y:92.2%">5</b>
+      </div></div>
+      <ol class="legend">
+        <li><b>1</b><div><strong data-i18n="m1.l1">Pharmacie en ligne</strong><span data-i18n="m1.l1p">Le point vert : le PC de la pharmacie répond. S'il ne répond pas, vérifiez qu'il est allumé et connecté à internet.</span></div></li>
+        <li><b>2</b><div><strong data-i18n="m1.l2">Aujourd'hui</strong><span data-i18n="m1.l2p">Ordonnances, chiffre d'affaires, marge estimée et majorations du jour, comparés à la veille.</span></div></li>
+        <li><b>3</b><div><strong data-i18n="m1.l3">8 derniers jours</strong><span data-i18n="m1.l3p">Touchez un jour pour voir ses chiffres ; basculez entre chiffre d'affaires, ordonnances et marge.</span></div></li>
+        <li><b>4</b><div><strong data-i18n="m1.l4">Par période</strong><span data-i18n="m1.l4p">Aujourd'hui, 7 jours, ce mois, 3 mois… : total facturé, part caisse, part assuré et part de chaque caisse.</span></div></li>
+        <li><b>5</b><div><strong data-i18n="m1.l5">La barre du bas</strong><span data-i18n="m1.l5p">Factures, patients, médicaments et bordereaux à portée de pouce. Le reste est dans le menu ☰.</span></div></li>
+      </ol>
+    </figure>
+
+    <div class="pair" style="margin-bottom:56px">
+      <figure class="anno">
+        <div class="head"><h3 data-i18n="m2.h">Les bordereaux</h3><p data-i18n="m2.p">Ce que la CNAS vous doit, bordereau par bordereau.</p></div>
+        <div class="phone"><div class="shot-box">
+          <img src="/assets/guide/m-bordereaux.webp" width="600" height="1298" loading="lazy" alt="Liste des bordereaux et reste à recevoir de la CNAS sur le téléphone" data-i18n-alt="m2.alt">
+          <b class="pin" style="--x:91.7%;--y:17.2%">1</b><b class="pin" style="--x:88.5%;--y:36.6%">2</b><b class="pin" style="--x:28.2%;--y:54.5%">3</b>
+        </div></div>
+        <ol class="legend">
+          <li><b>1</b><div><strong data-i18n="m2.l1">Reste à recevoir</strong><span data-i18n="m2.l1p">Ce que la CNAS vous doit encore : en attente de paiement et rejeté.</span></div></li>
+          <li><b>2</b><div><strong data-i18n="m2.l2">Les filtres</strong><span data-i18n="m2.l2p">Par période et par état : avec rejets, en paiement, payés, en attente…</span></div></li>
+          <li><b>3</b><div><strong data-i18n="m2.l3">L'état de chaque bordereau</strong><span data-i18n="m2.l3p">Ouvert, en paiement, payé… et les rejets quand il y en a. Touchez un bordereau pour l'ouvrir.</span></div></li>
+        </ol>
+      </figure>
+      <figure class="anno">
+        <div class="head"><h3 data-i18n="m3.h">Le détail d'un bordereau</h3><p data-i18n="m3.p">Combien était dû, combien a été viré, ce qui manque.</p></div>
+        <div class="phone"><div class="shot-box">
+          <img src="/assets/guide/m-bordereau.webp" width="600" height="1298" loading="lazy" alt="Détail d'un bordereau : montant non payé par la CNAS, état et montants" data-i18n-alt="m3.alt">
+          <b class="pin" style="--x:91.7%;--y:17.8%">1</b><b class="pin" style="--x:44.9%;--y:31.5%">2</b><b class="pin" style="--x:50%;--y:44.1%">3</b><b class="pin" style="--x:93%;--y:56.6%">4</b>
+        </div></div>
+        <ol class="legend">
+          <li><b>1</b><div><strong data-i18n="m3.l1">Non payé par la CNAS</strong><span data-i18n="m3.l1p">Le montant qui manque sur ce bordereau.</span></div></li>
+          <li><b>2</b><div><strong data-i18n="m3.l2">État et rejets</strong><span data-i18n="m3.l2p">Où en est le bordereau, et combien de factures ont été rejetées.</span></div></li>
+          <li><b>3</b><div><strong data-i18n="m3.l3">Dû, viré, rejetées</strong><span data-i18n="m3.l3p">Ce qui était dû, ce qui a été viré, et les factures rejetées ou payées en partie.</span></div></li>
+          <li><b>4</b><div><strong data-i18n="m3.l4">Le calcul</strong><span data-i18n="m3.l4p">Part caisse, majorations, FAE et part assurés : d'où vient le montant dû.</span></div></li>
+        </ol>
+      </figure>
+    </div>
+
+    <div class="pair">
+      <figure class="anno">
+        <div class="head"><h3 data-i18n="m4.h">Son parcours et ses rejets</h3><p data-i18n="m4.p">Plus bas, sur le même bordereau.</p></div>
+        <div class="phone"><div class="shot-box">
+          <img src="/assets/guide/m-bordereau-2.webp" width="600" height="1298" loading="lazy" alt="Étapes du bordereau à la CNAS et facture rejetée" data-i18n-alt="m4.alt">
+          <b class="pin" style="--x:94%;--y:12.7%">1</b><b class="pin" style="--x:88.5%;--y:46.4%">2</b><b class="pin" style="--x:25%;--y:54.4%">3</b><b class="pin" style="--x:71.8%;--y:80%">4</b>
+        </div></div>
+        <ol class="legend">
+          <li><b>1</b><div><strong data-i18n="m4.l1">Les étapes</strong><span data-i18n="m4.l1p">Clôturé, déposé, reçu par la CNAS, journal de paiement, virement : avec leurs dates.</span></div></li>
+          <li><b>2</b><div><strong data-i18n="m4.l2">Interroger la CNAS</strong><span data-i18n="m4.l2p">SmartCHIFA consulte la CNAS chaque jour ; ce bouton le fait tout de suite.</span></div></li>
+          <li><b>3</b><div><strong data-i18n="m4.l3">Rejets, payées, annulées</strong><span data-i18n="m4.l3p">Les factures du bordereau, rangées selon ce que la CNAS a payé.</span></div></li>
+          <li><b>4</b><div><strong data-i18n="m4.l4">La facture rejetée</strong><span data-i18n="m4.l4p">Dû, payé et ce qui manque : vous savez quoi corriger et redéposer.</span></div></li>
+        </ol>
+      </figure>
+      <figure class="anno">
+        <div class="head"><h3 data-i18n="m5.h">Une ordonnance</h3><p data-i18n="m5.p">Touchez une facture pour tout voir.</p></div>
+        <div class="phone"><div class="shot-box">
+          <img src="/assets/guide/m-facture.webp" width="600" height="1298" loading="lazy" alt="Détail d'une facture CHIFA sur le téléphone : montants, patient, bordereau et médicaments" data-i18n-alt="m5.alt">
+          <b class="pin" style="--x:91.7%;--y:17.8%">1</b><b class="pin" style="--x:50%;--y:34.7%">2</b><b class="pin" style="--x:91.7%;--y:43.8%">3</b><b class="pin" style="--x:66.7%;--y:71.5%">4</b><b class="pin" style="--x:91.7%;--y:84%">5</b>
+        </div></div>
+        <ol class="legend">
+          <li><b>1</b><div><strong data-i18n="m5.l1">Montant facturé</strong><span data-i18n="m5.l1p">Avec la date de la facture et la date des soins.</span></div></li>
+          <li><b>2</b><div><strong data-i18n="m5.l2">Part caisse et part assuré</strong><span data-i18n="m5.l2p">Ce que paie la caisse, ce que paie le patient.</span></div></li>
+          <li><b>3</b><div><strong data-i18n="m5.l3">Le patient</strong><span data-i18n="m5.l3p">Malade, n° d'assuré, caisse, taux de prise en charge et médecin.</span></div></li>
+          <li><b>4</b><div><strong data-i18n="m5.l4">Le bordereau</strong><span data-i18n="m5.l4p">Touchez-le pour ouvrir le bordereau de cette facture.</span></div></li>
+          <li><b>5</b><div><strong data-i18n="m5.l5">Les médicaments</strong><span data-i18n="m5.l5p">Chaque boîte délivrée, avec la part caisse et la part assuré.</span></div></li>
+        </ol>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="questions" style="padding-top:24px">
+  <div class="wrap faq">
+    <div class="sec-head">
+      <span class="eyebrow" data-i18n="q.eyebrow">5 · Questions</span>
+      <h2 data-i18n="q.title">Ce que les pharmaciens nous demandent le plus.</h2>
+    </div>
+    <details><summary data-i18n="q1">Faut-il garder CHIFA officine ?</summary><p data-i18n="a1">Oui. SmartCHIFA ne le remplace pas : vous continuez à facturer dans CHIFA, et SmartCHIFA lit ce que vous y saisissez.</p></details>
+    <details><summary data-i18n="q2">SmartCHIFA peut-il abîmer ma base CHIFA ?</summary><p data-i18n="a2">Non. Il la lit sans jamais rien y écrire. Ses propres données (contacts, alertes, suivi des paiements) sont rangées dans un fichier à part.</p></details>
+    <details><summary data-i18n="q3">Le téléphone marche-t-il quand le PC est éteint ?</summary><p data-i18n="a3">Non. Le téléphone interroge le PC de la pharmacie en direct : celui-ci doit être allumé et connecté à internet. SmartCHIFA n'a pas besoin d'être ouvert si son service Windows tourne (voir « L'état du service » plus haut).</p></details>
+    <details><summary data-i18n="q4">Mes employés peuvent-ils avoir l'application ?</summary><p data-i18n="a4">Oui. Liez leur téléphone en choisissant « Téléphone d'employé » : ils voient factures, patients et médicaments, mais ni le chiffre d'affaires, ni les marges, ni les paiements.</p></details>
+    <details><summary data-i18n="q5">J'ai perdu mon téléphone, que faire ?</summary><p data-i18n="a5">Dans SmartCHIFA, ouvrez « Application mobile », sélectionnez ce téléphone dans « Téléphones liés » puis cliquez sur « Retirer ce téléphone ». Il n'a plus accès à votre pharmacie.</p></details>
+    <details><summary data-i18n="q6">D'où viennent les informations de paiement de la CNAS ?</summary><p data-i18n="a6">SmartCHIFA consulte chaque jour le suivi de vos bordereaux auprès de la CNAS, avec le même service que CHIFA officine. Sur le téléphone, « Interroger la CNAS maintenant » le fait à la demande.</p></details>
+  </div>
+</section>
+
+<section style="padding-top:24px">
+  <div class="wrap cta">
+    <div>
+      <h2 data-i18n="cta.title">Le plus simple : essayez sur votre officine.</h2>
+      <p data-i18n="cta.p">7 jours gratuits, toutes les fonctionnalités. Notre équipe peut faire l'installation à distance et vous montrer chaque écran.</p>
+    </div>
+    <div class="cta-box">
+      <a class="btn btn-light" href="https://nadirsmartapp.blob.core.windows.net/chifa-pro/CHIFA.Pro-win-Setup.exe" download><svg><use href="#i-download"/></svg><span data-i18n="cta.dl">Télécharger SmartCHIFA</span></a>
+      <a class="btn btn-ghost" data-wa target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg><span data-i18n="cta.wa">Une question ? WhatsApp</span></a>
+      <a class="btn btn-ghost" href="/" id="home2" data-i18n="cta.home">Retour à l'accueil du site</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <a class="logo" href="/" id="home3" style="font-size:18px"><img src="/assets/logo-96.webp" alt="" width="28" height="28"><span>Smart<b>CHIFA</b></span></a>
+    <span data-i18n="foot">© 2026 SmartApp. Fait en Algérie, pour les pharmacies algériennes.</span>
+    <a href="https://www.smartappdz.org/">smartappdz.org</a>
+  </div>
+</footer>
+
+<script>
+const LANG = document.documentElement.lang;
+const WA = "213671716666";
+const WA_MSG = { fr: "Bonjour, j'ai lu le guide SmartCHIFA et j'ai une question.", ar: "السلام عليكم، قرأت دليل SmartCHIFA ولدي سؤال." };
+document.querySelectorAll("[data-wa]").forEach(a => a.href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(WA_MSG[LANG]));
+
+document.getElementById("lang").addEventListener("click", () => { try { localStorage.setItem("sc-lang", LANG === "ar" ? "fr" : "ar"); } catch {} });
+if (LANG === "fr") try { if (localStorage.getItem("sc-lang") === "ar") location.replace("/ar/comment-ca-marche/" + location.hash); } catch {}
+
+const burger = document.getElementById("burger"), menu = document.getElementById("menu");
+burger.onclick = () => { const o = menu.classList.toggle("open"); burger.setAttribute("aria-expanded", o); };
+menu.addEventListener("click", e => { if (e.target.tagName === "A") { menu.classList.remove("open"); burger.setAttribute("aria-expanded", false); } });
+
+// Pointing at a numbered pin highlights its explanation, and the reverse.
+document.querySelectorAll(".anno").forEach(fig => {
+  const pins = [...fig.querySelectorAll(".pin")], items = [...fig.querySelectorAll(".legend li")];
+  const mark = (i, on) => { pins[i]?.classList.toggle("on", on); items[i]?.classList.toggle("on", on); };
+  [pins, items].forEach(list => list.forEach((el, i) => {
+    el.addEventListener("mouseenter", () => mark(i, true));
+    el.addEventListener("mouseleave", () => mark(i, false));
+  }));
+});
+</script>
+</body>
+</html>
