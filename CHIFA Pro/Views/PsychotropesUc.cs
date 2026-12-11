@@ -16,6 +16,7 @@ public partial class PsychotropesUc : XtraUserControl, INavigable
     public PsychotropesUc()
     {
         InitializeComponent();
+        ribbonControl1.HideEmptyHeader();
         viewPsychotropes.SetOptions();
         viewPsychotropes.CustomDrawCell += ViewPsychotropes_CustomDrawCell;
 

@@ -17,18 +17,17 @@ namespace CHIFA.Pro.Views
 
         private void InitializeComponent()
         {
-            components = new System.ComponentModel.Container();
-            barManager1 = new DevExpress.XtraBars.BarManager(components);
-            bar1 = new DevExpress.XtraBars.Bar();
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(PrevisionChroniquesUc));
+            ribbonControl1 = new DevExpress.XtraBars.Ribbon.RibbonControl();
+            ribbonPage1 = new DevExpress.XtraBars.Ribbon.RibbonPage();
+            ribbonPageGroupData = new DevExpress.XtraBars.Ribbon.RibbonPageGroup();
+            ribbonPageGroupFilter = new DevExpress.XtraBars.Ribbon.RibbonPageGroup();
+            ribbonPageGroupExport = new DevExpress.XtraBars.Ribbon.RibbonPageGroup();
             btnRefresh = new DevExpress.XtraBars.BarButtonItem();
             btnFilterAll = new DevExpress.XtraBars.BarButtonItem();
             btnFilterOverdue = new DevExpress.XtraBars.BarButtonItem();
             btnFilterThisWeek = new DevExpress.XtraBars.BarButtonItem();
             btnExport = new DevExpress.XtraBars.BarButtonItem();
-            barDockControlTop = new DevExpress.XtraBars.BarDockControl();
-            barDockControlBottom = new DevExpress.XtraBars.BarDockControl();
-            barDockControlLeft = new DevExpress.XtraBars.BarDockControl();
-            barDockControlRight = new DevExpress.XtraBars.BarDockControl();
             panelHeader = new DevExpress.XtraEditors.PanelControl();
             lblSubtitle = new DevExpress.XtraEditors.LabelControl();
             lblTitle = new DevExpress.XtraEditors.LabelControl();
@@ -47,7 +46,7 @@ namespace CHIFA.Pro.Views
             lblThisWeekTitle = new DevExpress.XtraEditors.LabelControl();
             gridForecast = new DevExpress.XtraGrid.GridControl();
             viewForecast = new DevExpress.XtraGrid.Views.Grid.GridView();
-            ((System.ComponentModel.ISupportInitialize)barManager1).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)ribbonControl1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)panelHeader).BeginInit();
             panelHeader.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)panelKpis).BeginInit();
@@ -64,68 +63,101 @@ namespace CHIFA.Pro.Views
             ((System.ComponentModel.ISupportInitialize)viewForecast).BeginInit();
             SuspendLayout();
             // 
-            // barManager1
+            // ribbonControl1
             // 
-            barManager1.Bars.AddRange(new DevExpress.XtraBars.Bar[] { bar1 });
-            barManager1.DockControls.Add(barDockControlTop);
-            barManager1.DockControls.Add(barDockControlBottom);
-            barManager1.DockControls.Add(barDockControlLeft);
-            barManager1.DockControls.Add(barDockControlRight);
-            barManager1.Form = this;
-            barManager1.Items.AddRange(new DevExpress.XtraBars.BarItem[] { btnRefresh, btnFilterAll, btnFilterOverdue, btnFilterThisWeek, btnExport });
-            barManager1.MaxItemId = 5;
+            ribbonControl1.AllowMinimizeRibbon = false;
+            ribbonControl1.AutoSizeItems = true;
+            ribbonControl1.DrawGroupCaptions = DevExpress.Utils.DefaultBoolean.False;
+            ribbonControl1.DrawGroupsBorderMode = DevExpress.Utils.DefaultBoolean.False;
+            ribbonControl1.EmptyAreaImageOptions.ImagePadding = new Padding(24);
+            ribbonControl1.ExpandCollapseItem.Id = 0;
+            ribbonControl1.Items.AddRange(new DevExpress.XtraBars.BarItem[] { ribbonControl1.ExpandCollapseItem, btnRefresh, btnFilterAll, btnFilterOverdue, btnFilterThisWeek, btnExport });
+            ribbonControl1.Location = new Point(0, 0);
+            ribbonControl1.MaxItemId = 6;
+            ribbonControl1.Name = "ribbonControl1";
+            ribbonControl1.OptionsMenuMinWidth = 264;
+            ribbonControl1.OptionsPageCategories.ShowCaptions = false;
+            ribbonControl1.OptionsTouch.ShowTouchUISelectorInSearchMenu = false;
+            ribbonControl1.Pages.AddRange(new DevExpress.XtraBars.Ribbon.RibbonPage[] { ribbonPage1 });
+            ribbonControl1.ShowApplicationButton = DevExpress.Utils.DefaultBoolean.False;
+            ribbonControl1.ShowPageHeadersInFormCaption = DevExpress.Utils.DefaultBoolean.False;
+            ribbonControl1.ShowPageHeadersMode = DevExpress.XtraBars.Ribbon.ShowPageHeadersMode.Hide;
+            ribbonControl1.ShowQatLocationSelector = false;
+            ribbonControl1.ShowToolbarCustomizeItem = false;
+            ribbonControl1.Size = new Size(1300, 108);
+            ribbonControl1.Toolbar.ShowCustomizeItem = false;
+            ribbonControl1.ToolbarLocation = DevExpress.XtraBars.Ribbon.RibbonQuickAccessToolbarLocation.Hidden;
             // 
-            // bar1
+            // ribbonPage1
             // 
-            bar1.BarName = "Tools";
-            bar1.DockCol = 0;
-            bar1.DockRow = 0;
-            bar1.DockStyle = DevExpress.XtraBars.BarDockStyle.Top;
-            bar1.LinksPersistInfo.AddRange(new DevExpress.XtraBars.LinkPersistInfo[] {
-                new DevExpress.XtraBars.LinkPersistInfo(btnRefresh),
-                new DevExpress.XtraBars.LinkPersistInfo(btnFilterAll),
-                new DevExpress.XtraBars.LinkPersistInfo(btnFilterOverdue),
-                new DevExpress.XtraBars.LinkPersistInfo(btnFilterThisWeek),
-                new DevExpress.XtraBars.LinkPersistInfo(btnExport)
-            });
-            bar1.OptionsBar.AllowQuickCustomization = false;
-            bar1.OptionsBar.DrawDragBorder = false;
-            bar1.OptionsBar.UseWholeRow = true;
-            bar1.Text = "Tools";
+            ribbonPage1.Groups.AddRange(new DevExpress.XtraBars.Ribbon.RibbonPageGroup[] { ribbonPageGroupData, ribbonPageGroupFilter, ribbonPageGroupExport });
+            ribbonPage1.Name = "ribbonPage1";
+            ribbonPage1.Text = "ribbonPage1";
+            // 
+            // ribbonPageGroupData
+            // 
+            ribbonPageGroupData.ItemLinks.Add(btnRefresh);
+            ribbonPageGroupData.Name = "ribbonPageGroupData";
+            ribbonPageGroupData.Text = "Données";
+            // 
+            // ribbonPageGroupFilter
+            // 
+            ribbonPageGroupFilter.ItemLinks.Add(btnFilterAll);
+            ribbonPageGroupFilter.ItemLinks.Add(btnFilterOverdue);
+            ribbonPageGroupFilter.ItemLinks.Add(btnFilterThisWeek);
+            ribbonPageGroupFilter.Name = "ribbonPageGroupFilter";
+            ribbonPageGroupFilter.Text = "Filtres";
+            // 
+            // ribbonPageGroupExport
+            // 
+            ribbonPageGroupExport.ItemLinks.Add(btnExport);
+            ribbonPageGroupExport.Name = "ribbonPageGroupExport";
+            ribbonPageGroupExport.Text = "Exporter";
             // 
             // btnRefresh
             // 
             btnRefresh.Caption = "Actualiser";
-            btnRefresh.Id = 0;
+            btnRefresh.Id = 1;
+            btnRefresh.ImageOptions.Image = (Image)resources.GetObject("btnRefresh.ImageOptions.Image");
+            btnRefresh.ImageOptions.LargeImage = (Image)resources.GetObject("btnRefresh.ImageOptions.LargeImage");
             btnRefresh.Name = "btnRefresh";
+            btnRefresh.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonItemStyles.Large;
             btnRefresh.ItemClick += BtnRefresh_ItemClick;
             // 
             // btnFilterAll
             // 
             btnFilterAll.Caption = "Tous les patients attendus";
-            btnFilterAll.Id = 1;
+            btnFilterAll.Id = 2;
+            btnFilterAll.ImageOptions.LargeImage = (Image)resources.GetObject("btnFilterAll.ImageOptions.LargeImage");
             btnFilterAll.Name = "btnFilterAll";
+            btnFilterAll.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonItemStyles.Large;
             btnFilterAll.ItemClick += BtnFilterAll_ItemClick;
             // 
             // btnFilterOverdue
             // 
             btnFilterOverdue.Caption = "En retard (Inobservance)";
-            btnFilterOverdue.Id = 2;
+            btnFilterOverdue.Id = 3;
+            btnFilterOverdue.ImageOptions.LargeImage = (Image)resources.GetObject("btnFilterOverdue.ImageOptions.LargeImage");
             btnFilterOverdue.Name = "btnFilterOverdue";
+            btnFilterOverdue.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonItemStyles.Large;
             btnFilterOverdue.ItemClick += BtnFilterOverdue_ItemClick;
             // 
             // btnFilterThisWeek
             // 
             btnFilterThisWeek.Caption = "Attendus cette semaine (≤ 7j)";
-            btnFilterThisWeek.Id = 3;
+            btnFilterThisWeek.Id = 4;
+            btnFilterThisWeek.ImageOptions.LargeImage = (Image)resources.GetObject("btnFilterThisWeek.ImageOptions.LargeImage");
             btnFilterThisWeek.Name = "btnFilterThisWeek";
+            btnFilterThisWeek.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonItemStyles.Large;
             btnFilterThisWeek.ItemClick += BtnFilterThisWeek_ItemClick;
             // 
             // btnExport
             // 
-            btnExport.Caption = "Exporter Planning (Excel)";
-            btnExport.Id = 4;
+            btnExport.Caption = "Exporter Planning";
+            btnExport.Id = 5;
+            btnExport.ImageOptions.LargeImage = (Image)resources.GetObject("btnExport.ImageOptions.LargeImage");
             btnExport.Name = "btnExport";
+            btnExport.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonItemStyles.Large;
             btnExport.ItemClick += BtnExport_ItemClick;
             // 
             // panelHeader
@@ -133,7 +165,7 @@ namespace CHIFA.Pro.Views
             panelHeader.Controls.Add(lblSubtitle);
             panelHeader.Controls.Add(lblTitle);
             panelHeader.Dock = DockStyle.Top;
-            panelHeader.Location = new Point(0, 31);
+            panelHeader.Location = new Point(0, 108);
             panelHeader.Name = "panelHeader";
             panelHeader.Size = new Size(1300, 60);
             panelHeader.TabIndex = 4;
@@ -167,7 +199,7 @@ namespace CHIFA.Pro.Views
             panelKpis.Controls.Add(pnlKpiOverdue);
             panelKpis.Controls.Add(pnlKpiTotal);
             panelKpis.Dock = DockStyle.Top;
-            panelKpis.Location = new Point(0, 91);
+            panelKpis.Location = new Point(0, 168);
             panelKpis.Name = "panelKpis";
             panelKpis.Size = new Size(1300, 85);
             panelKpis.TabIndex = 5;
@@ -307,10 +339,11 @@ namespace CHIFA.Pro.Views
             // gridForecast
             // 
             gridForecast.Dock = DockStyle.Fill;
-            gridForecast.Location = new Point(0, 176);
+            gridForecast.Location = new Point(0, 253);
             gridForecast.MainView = viewForecast;
+            gridForecast.MenuManager = ribbonControl1;
             gridForecast.Name = "gridForecast";
-            gridForecast.Size = new Size(1300, 600);
+            gridForecast.Size = new Size(1300, 523);
             gridForecast.TabIndex = 6;
             gridForecast.ViewCollection.AddRange(new DevExpress.XtraGrid.Views.Base.BaseView[] { viewForecast });
             // 
@@ -328,13 +361,10 @@ namespace CHIFA.Pro.Views
             Controls.Add(gridForecast);
             Controls.Add(panelKpis);
             Controls.Add(panelHeader);
-            Controls.Add(barDockControlLeft);
-            Controls.Add(barDockControlRight);
-            Controls.Add(barDockControlBottom);
-            Controls.Add(barDockControlTop);
+            Controls.Add(ribbonControl1);
             Name = "PrevisionChroniquesUc";
             Size = new Size(1300, 776);
-            ((System.ComponentModel.ISupportInitialize)barManager1).EndInit();
+            ((System.ComponentModel.ISupportInitialize)ribbonControl1).EndInit();
             ((System.ComponentModel.ISupportInitialize)panelHeader).EndInit();
             panelHeader.ResumeLayout(false);
             panelHeader.PerformLayout();
@@ -360,17 +390,16 @@ namespace CHIFA.Pro.Views
 
         #endregion
 
-        private DevExpress.XtraBars.BarManager barManager1;
-        private DevExpress.XtraBars.Bar bar1;
+        private DevExpress.XtraBars.Ribbon.RibbonControl ribbonControl1;
+        private DevExpress.XtraBars.Ribbon.RibbonPage ribbonPage1;
+        private DevExpress.XtraBars.Ribbon.RibbonPageGroup ribbonPageGroupData;
+        private DevExpress.XtraBars.Ribbon.RibbonPageGroup ribbonPageGroupFilter;
+        private DevExpress.XtraBars.Ribbon.RibbonPageGroup ribbonPageGroupExport;
         private DevExpress.XtraBars.BarButtonItem btnRefresh;
         private DevExpress.XtraBars.BarButtonItem btnFilterAll;
         private DevExpress.XtraBars.BarButtonItem btnFilterOverdue;
         private DevExpress.XtraBars.BarButtonItem btnFilterThisWeek;
         private DevExpress.XtraBars.BarButtonItem btnExport;
-        private DevExpress.XtraBars.BarDockControl barDockControlTop;
-        private DevExpress.XtraBars.BarDockControl barDockControlBottom;
-        private DevExpress.XtraBars.BarDockControl barDockControlLeft;
-        private DevExpress.XtraBars.BarDockControl barDockControlRight;
         private DevExpress.XtraEditors.PanelControl panelHeader;
         private DevExpress.XtraEditors.LabelControl lblTitle;
         private DevExpress.XtraEditors.LabelControl lblSubtitle;

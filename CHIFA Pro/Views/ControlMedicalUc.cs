@@ -17,6 +17,7 @@ public partial class ControlMedicalUc : XtraUserControl,INavigable
     public ControlMedicalUc()
     {
         InitializeComponent();
+        ribbonControl1.HideEmptyHeader();
         gridView1.SetOptions();
         gridView1.RowStyle += GridView1_RowStyle;
         gridView1.RowCellStyle += GridView1_RowCellStyle;
@@ -32,6 +33,12 @@ public partial class ControlMedicalUc : XtraUserControl,INavigable
             gridView1.ActiveFilterString = $"Not StartsWith([{nameof(ControleMedicalDto.StatutText)}], 'Signée')";
         };
     }
+
+    private async void BtnRefresh_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        => await gridView1.LoadDataAsync(ChifaService.Instance.LoadControlsMedicalAsync);
+
+    private void BtnExport_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        => gridControl.Export("Exporter les contrôles médicaux", $"Controles_Medicaux_{DateTime.Today:yyyyMMdd}");
 
     public string Caption { get; } = "Contrôle médical";
     public Image Image => FrmMain.Image(10);

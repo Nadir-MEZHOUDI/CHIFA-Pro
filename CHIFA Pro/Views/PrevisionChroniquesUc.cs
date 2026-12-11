@@ -15,6 +15,7 @@ public partial class PrevisionChroniquesUc : XtraUserControl, INavigable
     public PrevisionChroniquesUc()
     {
         InitializeComponent();
+        ribbonControl1.HideEmptyHeader();
         viewForecast.SetOptions();
         viewForecast.CustomDrawCell += ViewForecast_CustomDrawCell;
 

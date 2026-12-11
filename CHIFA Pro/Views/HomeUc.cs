@@ -128,9 +128,15 @@ public partial class HomeUc : XtraUserControl, INavigable
 
     private Control BuildHeader()
     {
-        var refresh = new SimpleButton { Text = "Actualiser", Width = 110, Height = 30 };
+        // The icons of the former « Actualiser » / « Mise à jour » tiles, still kept in HomeUc.resx.
+        var resources = new System.ComponentModel.ComponentResourceManager(typeof(HomeUc));
+        Image Icon(string name) => new Bitmap((Image)resources.GetObject(name)!, 20, 20);
+
+        var refresh = new SimpleButton { Text = "Actualiser", Width = 120, Height = 30 };
+        refresh.ImageOptions.Image = Icon("resource.Image14");
         refresh.Click += async (_, _) => await RefreshAllAsync();
-        var update = new SimpleButton { Text = "Mise à jour", Width = 110, Height = 30 };
+        var update = new SimpleButton { Text = "Mise à jour", Width = 120, Height = 30 };
+        update.ImageOptions.Image = Icon("resource.Image13");
         update.Click += async (_, _) =>
         {
             try { await FrmMain.Instance.Updater.UpdateNowAsync(true); }
@@ -470,9 +476,9 @@ public partial class HomeUc : XtraUserControl, INavigable
         {
             try
             {
-                var rows = await EarlyRefillService.Instance.GetEarlyRefillsAsync(since, CancellationToken.None);
+                var rows = await EarlyRefillService.Instance.GetEarlyRefillsAsync(since, CancellationToken.None, openBordereauxOnly: true);
                 _rachats.SetCount(rows.Select(r => r.NumFact).Distinct().Count(),
-                    $"{rows.Count(r => r.BordereauOuvert):N0} lignes encore corrigeables");
+                    $"{rows.Count:N0} lignes · bordereaux non clôturés");
             }
             catch (Exception ex)
             {
@@ -492,6 +498,7 @@ public partial class HomeUc : XtraUserControl, INavigable
             await LoadWeekAsync();
             await Task.WhenAll(LoadPeriodAsync(), LoadActionsAsync());
             await FrmMain.Instance.ShowBordereauxNotifications();
+            _ = DbChecker.RefreshStatisticsAsync();
         }
         catch (Exception ex)
         {

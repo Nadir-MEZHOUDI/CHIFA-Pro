@@ -13,12 +13,26 @@ public partial class TraitSpecUc : XtraUserControl, INavigable
         InitializeComponent();
         ribbonControl1.HideEmptyHeader();
         viewFectures.SetOptions();
+        AddLegend();
         txtMedic.OnTyping(text =>
         {
             _medicament = text;
             return ScheduleReloadDataAsync();
         });
         Disposed += TraitSpecUc_Disposed;
+    }
+
+    private void AddLegend()
+    {
+        var legend = new DevExpress.XtraBars.BarStaticItem
+        {
+            Caption = RowColors.LegendHtml(withOverdue: true),
+            AllowHtmlText = DevExpress.Utils.DefaultBoolean.True
+        };
+        ribbonControl1.Items.Add(legend);
+        var group = new DevExpress.XtraBars.Ribbon.RibbonPageGroup();
+        group.ItemLinks.Add(legend);
+        Tools.Groups.Add(group);
     }
 
     private void btnConsumption_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)

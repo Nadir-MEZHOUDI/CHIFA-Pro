@@ -165,8 +165,17 @@ public static class XtraHelper
         });
     }
 
+    // A grid on a tab page not shown yet has no handle of its own: Invoke marshals through the nearest
+    // parent that has one, so requiring the grid's own handle would drop its rows until a reload.
     private static bool CanUseControl(Control? control)
-        => control is { IsDisposed: false, Disposing: false, IsHandleCreated: true };
+    {
+        if (control is null or { IsDisposed: true } or { Disposing: true })
+            return false;
+        for (var c = control; c is not null; c = c.Parent)
+            if (c.IsHandleCreated)
+                return true;
+        return false;
+    }
 
     private static void TryInvoke(Control? control, Action action)
     {
@@ -211,7 +220,14 @@ public static class XtraHelper
     /// page-header row for the MDI child buttons even with ShowPageHeadersMode = Hide. No MDI child is ever opened.
     /// </summary>
     public static void HideEmptyHeader(this DevExpress.XtraBars.Ribbon.RibbonControl ribbon)
-        => ribbon.AllowMdiChildButtons = false;
+    {
+        ribbon.AllowMdiChildButtons = false;
+        // Any of these buttons alone keeps the page-header row visible.
+        ribbon.ShowExpandCollapseButton = DevExpress.Utils.DefaultBoolean.False;
+        ribbon.ShowDisplayOptionsMenuButton = DevExpress.Utils.DefaultBoolean.False;
+        ribbon.ShowFullScreenButton = DevExpress.Utils.DefaultBoolean.False;
+        ribbon.ShowSearchItem = false;
+    }
 
     /// <summary>Width the columns need at their best fit, kept per grid to decide again when it is resized.</summary>
     private static readonly ConditionalWeakTable<GridView, StrongBox<int>> BestFitWidths = new();
