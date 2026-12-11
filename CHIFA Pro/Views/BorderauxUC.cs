@@ -13,6 +13,8 @@ public partial class BordereauxUc : XtraUserControl, INavigable
 
     // The payment follow-up by bordereau number: with the CNAS answers on the main computer, CHIFA alone elsewhere.
     private Dictionary<string, SuiviBordereau> _suivi = [];
+    // The grid's rows: the follow-up reuses them instead of reading the bordereaux from CHIFA a second time.
+    private List<BordereauDto> _bordereaux = [];
     private readonly LabelControl _solde = new() { AllowHtmlString = true, Dock = DockStyle.Fill, AutoSizeMode = LabelAutoSizeMode.None, Padding = new Padding(8, 0, 0, 0) };
 
     public BordereauxUc()
@@ -25,7 +27,12 @@ public partial class BordereauxUc : XtraUserControl, INavigable
 
         Load += async (_, _) =>
         {
-            await gridView1.LoadDataAsync(ct => ChifaService.Instance.GetAllBordereauxAsync(cancellationToken: ct));
+            await gridView1.LoadDataAsync(async ct =>
+            {
+                var rows = await ChifaService.Instance.GetAllBordereauxAsync(cancellationToken: ct);
+                _bordereaux = rows.ToList();
+                return rows;
+            });
             await LoadSuiviAsync();
         };
     }
@@ -99,13 +106,15 @@ public partial class BordereauxUc : XtraUserControl, INavigable
         gridView1.Columns.Add(column);
     }
 
+    private List<BordereauDto> Followed() => _bordereaux.Where(b => PaiementService.IsFollowed(b, Depuis)).ToList();
+
     private async Task LoadSuiviAsync()
     {
         try
         {
             if (DesktopPaiements.Service is { } service)
             {
-                var (items, solde) = await service.GetSuiviAllAsync(Depuis, null);
+                var (items, solde) = await service.GetSuiviAllAsync(Followed());
                 if (IsDisposed) return;
                 _suivi = items.ToDictionary(s => s.NumBord);
                 _solde.Text =
@@ -115,7 +124,7 @@ public partial class BordereauxUc : XtraUserControl, INavigable
             }
             else
             {
-                var items = await PaiementService.GetSuiviSansCnasAsync(Depuis, null);
+                var items = await PaiementService.GetSuiviSansCnasAsync(Followed());
                 if (IsDisposed) return;
                 _suivi = items.ToDictionary(s => s.NumBord);
                 _solde.Text = "Les réponses de la CNAS et le détail par facture sont sur l'ordinateur principal de la pharmacie.";

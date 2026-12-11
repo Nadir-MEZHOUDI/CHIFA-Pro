@@ -20,6 +20,9 @@ public static class DbChecker
     /// </summary>
     internal static void ResetServerState() => _isConnected = false;
 
+    /// <summary>The startup check (or a later one) already reached the server.</summary>
+    internal static bool IsConnected => _isConnected;
+
     /// <param name="quiet">Only log to the file: used while waiting for a server that is still starting.</param>
     public static async Task<bool> CheckDbConnectionAsync(string? conStr = null, bool quiet = false)
     {

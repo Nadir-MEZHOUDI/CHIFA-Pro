@@ -67,6 +67,8 @@
 	</Target>
 	<Target Name="PublishAgentForService" AfterTargets="Publish">
 		<MSBuild Projects="..\CHIFA.Agent\CHIFA.Agent.csproj" Targets="Publish" Properties="Configuration=$(Configuration);RuntimeIdentifier=win-x64;SelfContained=false;PublishDir=$(PublishDir)agent\" />
+		<!-- Most of the agent's assemblies are byte-identical to SmartCHIFA's: ship them once (~19 MB). -->
+		<Exec Command="powershell.exe -NoProfile -ExecutionPolicy Bypass -File &quot;$(MSBuildThisFileDirectory)..\CHIFA.Agent\share-agent-files.ps1&quot; -AgentDir &quot;$([MSBuild]::NormalizePath('$(MSBuildProjectDirectory)', '$(PublishDir)', 'agent'))&quot;" />
 	</Target>
 
 </Project>

@@ -351,7 +351,8 @@ public partial class FrmMain : XtraForm
     /// </summary>
     private async Task UpdateMobileServiceAsync()
     {
-        if (!Mobile.MobileLink.IsLinked || Mobile.AgentService.State != Mobile.AgentServiceState.Outdated)
+        // The service query and the DLL version reads stay off the UI thread while the dashboard paints.
+        if (!Mobile.MobileLink.IsLinked || await Task.Run(() => Mobile.AgentService.State) != Mobile.AgentServiceState.Outdated)
             return;
 
         var answer = XtraMessageBox.Show(this,
@@ -374,8 +375,8 @@ public partial class FrmMain : XtraForm
 
     private async Task<bool> EnsureDatabaseConnectionAsync()
     {
-
-        if (await DbChecker.CheckDbConnectionAsync())
+        // Program.Main has just connected: a third connection before the first screen only delays it.
+        if (DbChecker.IsConnected || await DbChecker.CheckDbConnectionAsync())
             return true;
 
         using var dialog = new ConnectionForm();

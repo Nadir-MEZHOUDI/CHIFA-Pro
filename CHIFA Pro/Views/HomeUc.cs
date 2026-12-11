@@ -482,16 +482,16 @@ public partial class HomeUc : XtraUserControl, INavigable
         }
     }
 
-    private void HomeUc_Load(object sender, EventArgs e)
+    private async void HomeUc_Load(object sender, EventArgs e)
     {
         try
         {
             LayoutPage();
             _ = DbChecker.RunServerAsync();
-            _ = LoadWeekAsync();
-            _ = LoadActionsAsync();
-            _ = LoadPeriodAsync();
-            _ = FrmMain.Instance.ShowBordereauxNotifications();
+            // The week first: it is what the pharmacist looks at, and the heavier blocks no longer compete with it.
+            await LoadWeekAsync();
+            await Task.WhenAll(LoadPeriodAsync(), LoadActionsAsync());
+            await FrmMain.Instance.ShowBordereauxNotifications();
         }
         catch (Exception ex)
         {
