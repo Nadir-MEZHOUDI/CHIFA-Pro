@@ -699,7 +699,6 @@ namespace CHIFA.Pro.Views
             Controls.Add(accordionControl1);
             Controls.Add(statusStrip1);
             Font = new Font("Segoe UI", 12F);
-            IconOptions.LargeImage = (Image)resources.GetObject("FrmMain.IconOptions.LargeImage");
             IsMdiContainer = true;
             Margin = new Padding(5, 4, 5, 4);
             Name = "FrmMain";

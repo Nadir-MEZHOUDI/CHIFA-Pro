@@ -14,6 +14,12 @@ public partial class FrmMain : XtraForm
     {
         _instance = this;
         InitializeComponent();
+        if (Icon.ExtractAssociatedIcon(Environment.ProcessPath!) is { } appIcon)
+        {
+            IconOptions.Icon = appIcon;
+            Icon = appIcon;
+            Notification.Icon = appIcon;
+        }
         Updater = new AppUpdater(this, components!,progressBar, statusStrip1, ShowNotification);
         SetStatisticsAccordionImages();
         _loginImage = accLogin.ImageOptions.Image;
