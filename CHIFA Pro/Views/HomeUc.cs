@@ -315,19 +315,14 @@ public partial class HomeUc : XtraUserControl, INavigable
     {
         try
         {
-            Cursor = Cursors.WaitCursor;
-            var days = await StatisticsService.Instance.GetThisWeekStatsAsync();
+            var days = await Task.Run(() => StatisticsService.Instance.GetThisWeekStatsAsync().AsTask());
+            if (IsDisposed) return;
             weekStatBindingSource.DataSource = days;
             ShowToday(days);
         }
         catch (Exception ex)
         {
             ex.Log();
-        }
-        finally
-        {
-            // A server that is down must not leave the wait cursor on the home screen.
-            if (!IsDisposed) Cursor = Cursors.Default;
         }
     }
 
@@ -367,7 +362,7 @@ public partial class HomeUc : XtraUserControl, INavigable
         try
         {
             var period = new Period { From = Periods[_period].From(), To = DateTime.Today };
-            var dashboard = await StatisticsService.Instance.GetScopeDashboardAsync(period);
+            var dashboard = await Task.Run(() => StatisticsService.Instance.GetScopeDashboardAsync(period).AsTask());
             if (generation != _generation) return;
             _dashboard = dashboard;
         }
@@ -446,7 +441,7 @@ public partial class HomeUc : XtraUserControl, INavigable
         {
             try
             {
-                var counts = await ChifaService.Instance.CountControlsMedicalAsync(since);
+                var counts = await Task.Run(() => ChifaService.Instance.CountControlsMedicalAsync(since).AsTask());
                 _aSigner.SetCount(counts.GetValueOrDefault(CmStatut.RejetPartiel), "3 derniers mois");
                 _convoques.SetCount(counts.GetValueOrDefault(CmStatut.Convoque), "3 derniers mois");
                 _rejetsGlobaux.SetCount(counts.GetValueOrDefault(CmStatut.RejetGlobal), "3 derniers mois");
@@ -462,7 +457,7 @@ public partial class HomeUc : XtraUserControl, INavigable
         {
             try
             {
-                var summary = await ScopeService.Instance.GetChronicForecastsAsync(6, 30);
+                var summary = await Task.Run(() => ScopeService.Instance.GetChronicForecastsAsync(6, 30).AsTask());
                 _chroniques.SetCount(summary.PatientsEnRetard, $"{summary.PatientsCetteSemaine:N0} attendus cette semaine");
             }
             catch (Exception ex)
@@ -476,7 +471,7 @@ public partial class HomeUc : XtraUserControl, INavigable
         {
             try
             {
-                var rows = await EarlyRefillService.Instance.GetEarlyRefillsAsync(since, CancellationToken.None, openBordereauxOnly: true);
+                var rows = await Task.Run(() => EarlyRefillService.Instance.GetEarlyRefillsAsync(since, CancellationToken.None, openBordereauxOnly: true).AsTask());
                 _rachats.SetCount(rows.Select(r => r.NumFact).Distinct().Count(),
                     $"{rows.Count:N0} lignes · bordereaux non clôturés");
             }
@@ -493,12 +488,12 @@ public partial class HomeUc : XtraUserControl, INavigable
         try
         {
             LayoutPage();
-            _ = DbChecker.RunServerAsync();
+            _ = Task.Run(DbChecker.RunServerAsync);
             // The week first: it is what the pharmacist looks at, and the heavier blocks no longer compete with it.
             await LoadWeekAsync();
             await Task.WhenAll(LoadPeriodAsync(), LoadActionsAsync());
             await FrmMain.Instance.ShowBordereauxNotifications();
-            _ = DbChecker.RefreshStatisticsAsync();
+            _ = Task.Run(DbChecker.RefreshStatisticsAsync);
         }
         catch (Exception ex)
         {

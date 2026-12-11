@@ -516,7 +516,7 @@ public partial class FrmMain : XtraForm
     {
         try
         {
-            foreach (var message in await BordereauAlerts.GetMessagesAsync())
+            foreach (var message in await Task.Run(BordereauAlerts.GetMessagesAsync))
                 await ShowNotification(message, ToolTipIcon.Warning);
         }
         catch (Exception ex)
