@@ -36,13 +36,11 @@
 	  <PackageReference Include="QRCoder" Version="1.*" />
 	  <PackageReference Include="ReportViewerCore.WinForms" Version="15.*" />
 	  <PackageReference Include="Serilog.Extensions.Logging" Version="10.*" />
-	  <PackageReference Include="Serilog.Sinks.Debug" Version="3.*" />
+	  <PackageReference Include="Serilog.Sinks.Debug" Version="3.*" Condition="'$(Configuration)' == 'Debug'" />
 	  <PackageReference Include="Serilog.Sinks.File" Version="7.*" />
 	  <PackageReference Include="SmartApp.Licensing.Client" Version="1.*" />
 	  <PackageReference Include="SmartApp.Telemetry.Client" Version="1.*" />
 	  <PackageReference Include="Velopack" Version="1.2.0" />
-	  <PackageReference Include="ZXing.Net" Version="0.16.*" />
-	  <PackageReference Include="ZXing.Net.Bindings.Windows.Compatibility" Version="0.16.*" />
  	</ItemGroup>
 
 	<ItemGroup>

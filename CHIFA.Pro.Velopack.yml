@@ -7,6 +7,7 @@ pool:
 variables:
   buildPlatform: 'Any CPU'
   buildConfiguration: 'Release'
+  NUGET_PACKAGES: $(Pipeline.Workspace)/.nuget/packages
   # Automatically increment the version number with each build
 
 steps:
@@ -30,11 +31,21 @@ steps:
       $hash = (Get-FileHash $dest -Algorithm SHA256).Hash.Substring(0, 12)
       Write-Host "DevExpress license file copied to $destDir ($((Get-Item $dest).Length) bytes, sha256 $hash...)"
 
+- task: Cache@2
+  displayName: 'Cache NuGet packages'
+  inputs:
+    key: 'nuget | "$(Agent.OS)" | **/*.csproj,Directory.Build.props'
+    restoreKeys: |
+      nuget | "$(Agent.OS)"
+    path: $(NUGET_PACKAGES)
+
 - task: DotNetCoreCLI@2
   displayName: 'dotnet restore'
   inputs:
     command: 'restore'
     projects: '**/CHIFA.Pro.csproj'
+    # Without it the restore is Debug's: Win.Design and its ~50 MB of DevExpress suites end up in the Release package.
+    restoreArguments: '-p:Configuration=$(buildConfiguration)'
     feedsToUse: 'select'
     vstsFeed: '1ed0d063-2001-4386-82a2-66c01ee046b2'
 

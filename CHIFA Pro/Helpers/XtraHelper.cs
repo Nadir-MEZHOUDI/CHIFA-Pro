@@ -18,6 +18,28 @@ public static class XtraHelper
     /// <summary>One load per grid: starting a new one cancels the query of the previous one.</summary>
     private static readonly ConditionalWeakTable<GridView, ReloadCancellation> GridLoads = new();
 
+    private static readonly ConditionalWeakTable<GridView, ReloadCancellation> FocusMoves = new();
+    private static readonly TimeSpan FocusSettleDelay = TimeSpan.FromMilliseconds(200);
+
+    /// <summary>
+    /// Runs <paramref name="action"/> once the focused row stops moving: holding an arrow key
+    /// sends one query for the row it stops on, not one per row it passes.
+    /// </summary>
+    public static async Task WhenFocusSettlesAsync(this GridView gridView, Func<Task> action)
+    {
+        var token = FocusMoves.GetValue(gridView, _ => new ReloadCancellation()).Next();
+        try
+        {
+            await Task.Delay(FocusSettleDelay, token);
+        }
+        catch (OperationCanceledException)
+        {
+            return;
+        }
+
+        await action();
+    }
+
     public static Task LoadDataAsync<T>(this GridView gridView, Func<ValueTask<IEnumerable<T>>> func,
         CancellationToken cancellationToken = default)
         => LoadDataAsync(gridView, _ => func(), cancellationToken);
@@ -340,7 +362,30 @@ public static class XtraHelper
         return localIp?.ToString() ?? "";
     }
 
-    public static async Task<string[]> ListAllDevicesOnLocalNetwork()
+    private static readonly TimeSpan NetworkScanLifetime = TimeSpan.FromMinutes(10);
+    private static readonly Lock NetworkScanLock = new();
+    private static Task<string[]>? _networkScan;
+    private static DateTime _networkScanStarted;
+
+    /// <summary>
+    /// The PCs answering a ping on the local /24. The sweep (253 pings) is shared and reused for a few minutes,
+    /// so opening Paramètres or the connection dialog again does not flood the network.
+    /// </summary>
+    public static Task<string[]> ListAllDevicesOnLocalNetwork()
+    {
+        lock (NetworkScanLock)
+        {
+            if (_networkScan is null || _networkScan.IsFaulted || DateTime.UtcNow - _networkScanStarted > NetworkScanLifetime)
+            {
+                _networkScanStarted = DateTime.UtcNow;
+                _networkScan = ScanLocalNetworkAsync();
+            }
+
+            return _networkScan;
+        }
+    }
+
+    private static async Task<string[]> ScanLocalNetworkAsync()
     {
         var activeIPs = new ConcurrentBag<string>();
         var localIp = GetThis_PC_IP_Address();
@@ -348,24 +393,20 @@ public static class XtraHelper
         if (!string.IsNullOrEmpty(localIp))
         {
             var baseIp = localIp[..(localIp.LastIndexOf('.') + 1)];
-            var tasks = Enumerable.Range(2, 254).AsParallel().Select(i =>
-            {
-                var ip = baseIp + i;
-                return Task.Run(async () =>
+            await Parallel.ForEachAsync(Enumerable.Range(2, 253), new ParallelOptions { MaxDegreeOfParallelism = 64 },
+                async (i, _) =>
                 {
-                    var ping = new Ping();
+                    var ip = baseIp + i;
+                    using var ping = new Ping();
                     try
                     {
                         var reply = await ping.SendPingAsync(ip, 500);
                         if (reply.Status == IPStatus.Success) activeIPs.Add(ip);
                     }
-                    catch
+                    catch (PingException)
                     {
-                        // Handle exceptions (e.g., network errors)
                     }
                 });
-            }).ToArray();
-            await Task.WhenAll(tasks);
         }
 
         activeIPs.Add("localhost");

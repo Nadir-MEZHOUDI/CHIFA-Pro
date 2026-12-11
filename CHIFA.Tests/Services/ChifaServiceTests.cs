@@ -266,6 +266,20 @@ public class ChifaServiceTests : IDisposable
     }
 
     [Fact]
+    public async Task CountControlsMedicalAsync_MatchesTheFullLoad()
+    {
+        var since = DateTime.Today.AddYears(-1);
+        var expected = (await _svc.LoadControlsMedicalAsync())
+            .Where(c => c.DateFact >= since)
+            .GroupBy(c => c.Statut)
+            .ToDictionary(g => g.Key, g => g.Count());
+
+        var counts = await _svc.CountControlsMedicalAsync(since);
+
+        counts.Should().BeEquivalentTo(expected);
+    }
+
+    [Fact]
     public async Task SpecialitesAsync_ReturnsRows()
     {
         using var w = StartWatch();

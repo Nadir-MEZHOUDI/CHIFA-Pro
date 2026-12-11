@@ -632,6 +632,21 @@ public class ChifaService
         return list;
     }
 
+    /// <summary>How many contrôle-médical ordonnances since <paramref name="since"/> are in each status, counted by the server.</summary>
+    public async ValueTask<IReadOnlyDictionary<CmStatut, int>> CountControlsMedicalAsync(DateTime since)
+    {
+        await using var db = new ChifaDb();
+        var groups = await db.FactureCms
+            .Where(f => f.DateFact >= since)
+            .GroupBy(f => new { f.Etat, f.DecisionCm })
+            .Select(g => new { g.Key.Etat, g.Key.DecisionCm, Count = g.Count() })
+            .ToListAsync().ConfigureAwait(false);
+
+        return groups
+            .GroupBy(g => ControleMedicalDto.Decode(g.Etat, g.DecisionCm))
+            .ToDictionary(g => g.Key, g => g.Sum(x => x.Count));
+    }
+
     public async ValueTask<IEnumerable<ControleMedicalDto>> LoadControlsMedicalAsync()
     {
         await using var db = new ChifaDb();

@@ -61,7 +61,7 @@ public partial class FrmHistory : XtraForm
     {
         try
         {
-            await GetSelectedDetails();
+            await gridHistFactures.WhenFocusSettlesAsync(GetSelectedDetails);
         }
         catch (Exception ex)
         {

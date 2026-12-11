@@ -36,7 +36,8 @@ internal static partial class Program
 #if DEBUG
                 .WriteTo.Debug()
 #endif
-                .WriteTo.File("../logs/log.txt", rollingInterval: RollingInterval.Day)
+                .WriteTo.File("../logs/log.txt", rollingInterval: RollingInterval.Day,
+                    fileSizeLimitBytes: 10 * 1024 * 1024, rollOnFileSizeLimit: true, retainedFileCountLimit: 20)
                 .CreateLogger();
  
             SetExceptionHandling();

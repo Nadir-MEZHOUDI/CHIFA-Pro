@@ -57,7 +57,7 @@ public partial class TraitSpecUc : XtraUserControl, INavigable
 
     private async void gridView1_FocusedRowChanged(object sender, FocusedRowChangedEventArgs e)
     {
-        await GetSelectedDetails();
+        await viewFectures.WhenFocusSettlesAsync(GetSelectedDetails);
     }
 
     private void gridView2_CustomDrawCell(object sender, RowCellCustomDrawEventArgs e)

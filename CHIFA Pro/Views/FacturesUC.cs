@@ -78,7 +78,8 @@ public partial class FacturesUc : XtraUserControl, INavigable
             e.Appearance.BackColor = color;
     }
 
-    private async void GridFactures_FocusedRowChanged(object sender, FocusedRowChangedEventArgs e) => await LoadSelectedDetailsAsync();
+    private async void GridFactures_FocusedRowChanged(object sender, FocusedRowChangedEventArgs e)
+        => await viewFactures.WhenFocusSettlesAsync(LoadSelectedDetailsAsync);
 
     private async Task LoadSelectedDetailsAsync()
     {

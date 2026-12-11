@@ -67,9 +67,8 @@ public partial class PsychotropesUc : XtraUserControl, INavigable
             if (cancellationToken.IsCancellationRequested || IsDisposed) return;
 
             gridPsychotropes.DataSource = data;
-            viewPsychotropes.FitColumns();
 
-            // Before the best fit, so the footer totals get room too.
+            // Before the best fit (in ConfigureColumns), so the footer totals get room too.
             ConfigureSummary();
             ConfigureColumns();
             // Many CHIFA installations fill neither the prescriber nor the tableau: an always-empty column only takes room.

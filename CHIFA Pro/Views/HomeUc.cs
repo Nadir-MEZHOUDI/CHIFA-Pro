@@ -440,10 +440,10 @@ public partial class HomeUc : XtraUserControl, INavigable
         {
             try
             {
-                var recent = (await ChifaService.Instance.LoadControlsMedicalAsync()).Where(c => c.DateFact >= since).ToList();
-                _aSigner.SetCount(recent.Count(c => c.Statut == CmStatut.RejetPartiel), "3 derniers mois");
-                _convoques.SetCount(recent.Count(c => c.Statut == CmStatut.Convoque), "3 derniers mois");
-                _rejetsGlobaux.SetCount(recent.Count(c => c.Statut == CmStatut.RejetGlobal), "3 derniers mois");
+                var counts = await ChifaService.Instance.CountControlsMedicalAsync(since);
+                _aSigner.SetCount(counts.GetValueOrDefault(CmStatut.RejetPartiel), "3 derniers mois");
+                _convoques.SetCount(counts.GetValueOrDefault(CmStatut.Convoque), "3 derniers mois");
+                _rejetsGlobaux.SetCount(counts.GetValueOrDefault(CmStatut.RejetGlobal), "3 derniers mois");
             }
             catch (Exception ex)
             {

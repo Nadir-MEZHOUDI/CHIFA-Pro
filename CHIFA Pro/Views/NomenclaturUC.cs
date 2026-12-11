@@ -22,8 +22,11 @@ public partial class NomenclaturUc : XtraUserControl,INavigable
     {
         try
         {
-            if (gridView1.GetRow(gridView1.FocusedRowHandle) is MedicDto row)
-                txtObs.Text = await ChifaService.Instance.GetMedicObsAsync(row.NEnr!).ConfigureAwait(true);
+            await gridView1.WhenFocusSettlesAsync(async () =>
+            {
+                if (gridView1.GetRow(gridView1.FocusedRowHandle) is MedicDto row)
+                    txtObs.Text = await ChifaService.Instance.GetMedicObsAsync(row.NEnr!).ConfigureAwait(true);
+            });
         }
         catch (Exception ex)
         {

@@ -19,6 +19,8 @@ services:
       ConnectionStrings__Gateway: Host=${POSTGRES_HOST:-postgres};Port=5432;Database=${POSTGRES_DB:-chifa_gateway};Username=${POSTGRES_USER:-chifa_gateway};Password=${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env};Maximum Pool Size=${POSTGRES_MAX_POOL:-20}
       Gateway__AdminKey: ${GATEWAY_ADMIN_KEY:?Set GATEWAY_ADMIN_KEY in .env}
       Jwt__SigningKey: ${JWT_SIGNING_KEY:?Set JWT_SIGNING_KEY in .env}
+      # Each poll makes every online pharmacy re-read 6 months of bordereaux on its own CHIFA database.
+      Gateway__AlertPollMinutes: ${GATEWAY_ALERT_POLL_MINUTES:-15}
     networks:
       - shared-net
     restart: unless-stopped
