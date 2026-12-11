@@ -19,6 +19,13 @@ public static class SingleInstance
 
     private static Mutex _mutex = null!;
 
+    /// <summary>Lets another copy start while this one is still exiting.</summary>
+    public static void Release()
+    {
+        _mutex.ReleaseMutex();
+        _mutex.Dispose();
+    }
+
     public static bool AppIsRunning()
     {
         try

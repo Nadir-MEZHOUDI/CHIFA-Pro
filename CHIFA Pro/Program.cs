@@ -39,7 +39,8 @@ internal static partial class Program
                 .WriteTo.File("../logs/log.txt", rollingInterval: RollingInterval.Day,
                     fileSizeLimitBytes: 10 * 1024 * 1024, rollOnFileSizeLimit: true, retainedFileCountLimit: 20)
                 .CreateLogger();
- 
+            RenameMigration.CopySettings();
+
             SetExceptionHandling();
             SetTelemetry();
 
@@ -49,11 +50,13 @@ internal static partial class Program
             Application.SetHighDpiMode(HighDpiMode.PerMonitorV2);
             SetCulture();
             SetLookAndFeel();
+            if (RenameMigration.HandOverToNewInstall()) return;
 
             ChifaDb.ConString = DatabaseDefaults.ForDesktop(ChifaDb.ConString);
             if (!DbChecker.EnsureConnectedAtStartup()) return;
             if (!LicenseGate.EnsureLicensed()) return;
 
+            RenameMigration.CleanUpOldInstallInBackground();
             DesktopPaiements.Start();
             Application.Run(new FrmMain());
         }

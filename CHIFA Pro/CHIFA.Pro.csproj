@@ -4,6 +4,7 @@
  		<OutputType>WinExe</OutputType>
  		<UseWindowsForms>true</UseWindowsForms>
  		<RootNamespace>CHIFA.Pro</RootNamespace>
+		<AssemblyName>SmartCHIFA</AssemblyName>
    		<StartupObject>CHIFA.Pro.Program</StartupObject>
   		<Product>SmartCHIFA</Product>
   		<ApplicationIcon>Assets\Icon.ico</ApplicationIcon>

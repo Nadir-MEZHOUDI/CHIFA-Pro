@@ -14,7 +14,7 @@ internal sealed class AppUpdater(
     StatusStrip statusStrip,
     Func<string, string, ToolTipIcon, Task> notify)
 {
-    private const string UpdateFeedUrl = "https://nadirsmartapp.blob.core.windows.net/chifa-pro";
+    private static string UpdateFeedUrl => RenameMigration.UpdateFeedUrl;
     private const string Title = "Mise à jour";
     private static readonly TimeSpan UpdateCheckInterval = TimeSpan.FromMinutes(60);
     private static readonly SemaphoreSlim UpdateGate = new(1, 1);

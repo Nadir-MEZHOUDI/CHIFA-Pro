@@ -1,3 +1,11 @@
+parameters:
+- name: feeds
+  type: object
+  default:
+  - id: SmartCHIFA
+    url: https://nadirsmartapp.blob.core.windows.net/smartchifa
+  - id: CHIFA.Pro
+    url: https://nadirsmartapp.blob.core.windows.net/chifa-pro
 trigger:
 - master
 
@@ -71,7 +79,7 @@ steps:
   inputs:
     targetType: 'inline'
     script: |
-      $filePath = "$(Build.ArtifactStagingDirectory)/publish/CHIFA.Pro.exe"  
+      $filePath = "$(Build.ArtifactStagingDirectory)/publish/SmartCHIFA.exe"  
       if (Test-Path $filePath) {
         $fullVersion = (Get-Item $filePath).VersionInfo.FileVersion
            # Extract the first three parts (MAJOR.MINOR.PATCH)
@@ -86,71 +94,80 @@ steps:
            Write-Error "File not found: $filePath"
          } 
 
-- task: PowerShell@2
-  displayName: 'Download Update with VPK'
-  inputs:
-    targetType: 'inline'
-    script: |
-      $url = "https://nadirsmartapp.blob.core.windows.net/chifa-pro"
-      vpk download http --url $url -o $(Build.ArtifactStagingDirectory)/Releases
 
-- task: PowerShell@2
-  displayName: Pack App using VPK
-  inputs:
-    targetType: 'inline'
-    script: 'vpk pack -u CHIFA.Pro -v $(FileVersion) -p $(Build.ArtifactStagingDirectory)/publish --icon $(Build.ArtifactStagingDirectory)/publish/icon.ico  -e CHIFA.Pro.exe --outputDir $(Build.ArtifactStagingDirectory)/Releases --packTitle SmartCHIFA'
+# Each build is packed twice:
+# - SmartCHIFA: the app, from its own feed (the smartchifa container).
+# - CHIFA.Pro: the bridge for PCs still installed as CHIFA.Pro. It installs SmartCHIFA and hands over to it
+#   (see RenameMigration.cs). Drop this entry once telemetry shows no CHIFA.Pro install left.
+- ${{ each feed in parameters.feeds }}:
+  - task: PowerShell@2
+    displayName: 'Download latest ${{ feed.id }} release'
+    inputs:
+      targetType: 'inline'
+      pwsh: true
+      script: |
+        vpk download http --url "${{ feed.url }}" -o "$(Build.ArtifactStagingDirectory)/Releases/${{ feed.id }}"
+        # The first SmartCHIFA build has no feed yet: it ships without a delta.
+        if ($LASTEXITCODE -ne 0) { Write-Warning "No previous ${{ feed.id }} release in ${{ feed.url }}"; $global:LASTEXITCODE = 0 }
 
-# vpk download only fetches the latest release, so the uploaded feed listed one delta and any PC that
-# missed a build re-downloaded the ~90 MB full package. Keep the older deltas (still in the container)
-# in the feed so Velopack can chain them; it falls back to the full package if the chain is broken.
-- task: PowerShell@2
-  displayName: 'Keep delta history in the feed'
-  inputs:
-    targetType: 'inline'
-    pwsh: true
-    script: |
-      $url = "https://nadirsmartapp.blob.core.windows.net/chifa-pro"
-      $feedPath = "$(Build.ArtifactStagingDirectory)/Releases/releases.win.json"
-      $maxOlderDeltas = 9  # Velopack's MaximumDeltasBeforeFallback defaults to 10, the new delta included
+  - task: PowerShell@2
+    displayName: 'Pack ${{ feed.id }} using VPK'
+    inputs:
+      targetType: 'inline'
+      script: 'vpk pack -u ${{ feed.id }} -v $(FileVersion) -p $(Build.ArtifactStagingDirectory)/publish --icon $(Build.ArtifactStagingDirectory)/publish/icon.ico -e SmartCHIFA.exe --outputDir $(Build.ArtifactStagingDirectory)/Releases/${{ feed.id }} --packTitle SmartCHIFA'
 
-      $feed = Get-Content $feedPath -Raw | ConvertFrom-Json
-      $newest = $feed.Assets | ForEach-Object { [version]$_.Version } | Sort-Object -Descending | Select-Object -First 1
-      $inFeed = @($feed.Assets.FileName)
+  # vpk download only fetches the latest release, so the uploaded feed listed one delta and any PC that
+  # missed a build re-downloaded the ~90 MB full package. Keep the older deltas (still in the container)
+  # in the feed so Velopack can chain them; it falls back to the full package if the chain is broken.
+  - task: PowerShell@2
+    displayName: 'Keep ${{ feed.id }} delta history in the feed'
+    inputs:
+      targetType: 'inline'
+      pwsh: true
+      script: |
+        $url = "${{ feed.url }}"
+        $id = "${{ feed.id }}"
+        $feedPath = "$(Build.ArtifactStagingDirectory)/Releases/$id/releases.win.json"
+        $maxOlderDeltas = 9  # Velopack's MaximumDeltasBeforeFallback defaults to 10, the new delta included
 
-      $known = @{}
-      try { (Invoke-RestMethod "$url/releases.win.json").Assets | Where-Object Type -eq 'Delta' | ForEach-Object { $known[$_.FileName] = $_ } }
-      catch { Write-Warning "Remote feed unreadable: $_" }
+        $feed = Get-Content $feedPath -Raw | ConvertFrom-Json
+        $newest = $feed.Assets | ForEach-Object { [version]$_.Version } | Sort-Object -Descending | Select-Object -First 1
+        $inFeed = @($feed.Assets.FileName)
 
-      $listing = (Invoke-WebRequest "$url`?restype=container&comp=list&prefix=CHIFA.Pro-" -UseBasicParsing).Content
-      $blobs = ([xml]$listing.TrimStart([char]0xFEFF)).EnumerationResults.Blobs.Blob.Name
+        $known = @{}
+        try { (Invoke-RestMethod "$url/releases.win.json").Assets | Where-Object Type -eq 'Delta' | ForEach-Object { $known[$_.FileName] = $_ } }
+        catch { Write-Warning "Remote feed unreadable: $_" }
 
-      $older = $blobs |
-        Where-Object { $_ -match '^CHIFA\.Pro-(\d+\.\d+\.\d+)-delta\.nupkg$' -and $_ -notin $inFeed } |
-        ForEach-Object { [pscustomobject]@{ Name = $_; Version = [version]($_ -replace '^CHIFA\.Pro-(.+)-delta\.nupkg$', '$1') } } |
-        Where-Object { $_.Version -lt $newest } |
-        Sort-Object Version -Descending | Select-Object -First $maxOlderDeltas
+        try { $listing = (Invoke-WebRequest "$url`?restype=container&comp=list&prefix=$id-" -UseBasicParsing).Content }
+        catch { Write-Warning "Container not listed, no older deltas kept: $_"; return }
+        $blobs = ([xml]$listing.TrimStart([char]0xFEFF)).EnumerationResults.Blobs.Blob.Name
 
-      $extra = foreach ($d in $older) {
-        if ($known.ContainsKey($d.Name)) { $known[$d.Name]; continue }
-        $tmp = Join-Path ([IO.Path]::GetTempPath()) $d.Name
-        Invoke-WebRequest "$url/$($d.Name)" -OutFile $tmp -UseBasicParsing
-        [pscustomobject]@{
-          PackageId = 'CHIFA.Pro'; Version = $d.Version.ToString(); Type = 'Delta'; FileName = $d.Name
-          SHA1 = (Get-FileHash $tmp -Algorithm SHA1).Hash; SHA256 = (Get-FileHash $tmp -Algorithm SHA256).Hash
-          Size = (Get-Item $tmp).Length
+        $pattern = '^' + [regex]::Escape($id) + '-(\d+\.\d+\.\d+)-delta\.nupkg$'
+        $older = $blobs |
+          Where-Object { $_ -match $pattern -and $_ -notin $inFeed } |
+          ForEach-Object { [pscustomobject]@{ Name = $_; Version = [version]($_ -replace $pattern, '$1') } } |
+          Where-Object { $_.Version -lt $newest } |
+          Sort-Object Version -Descending | Select-Object -First $maxOlderDeltas
+
+        $extra = foreach ($d in $older) {
+          if ($known.ContainsKey($d.Name)) { $known[$d.Name]; continue }
+          $tmp = Join-Path ([IO.Path]::GetTempPath()) $d.Name
+          Invoke-WebRequest "$url/$($d.Name)" -OutFile $tmp -UseBasicParsing
+          [pscustomobject]@{
+            PackageId = $id; Version = $d.Version.ToString(); Type = 'Delta'; FileName = $d.Name
+            SHA1 = (Get-FileHash $tmp -Algorithm SHA1).Hash; SHA256 = (Get-FileHash $tmp -Algorithm SHA256).Hash
+            Size = (Get-Item $tmp).Length
+          }
+          Remove-Item $tmp
         }
-        Remove-Item $tmp
-      }
 
-      $feed.Assets = @($feed.Assets) + @($extra)
-      $feed | ConvertTo-Json -Depth 5 | Set-Content $feedPath
-      Write-Host "Feed now lists $(@($feed.Assets).Count) assets, deltas: $((@($feed.Assets) | Where-Object Type -eq 'Delta').Version -join ', ')"
+        $feed.Assets = @($feed.Assets) + @($extra)
+        $feed | ConvertTo-Json -Depth 5 | Set-Content $feedPath
+        Write-Host "Feed now lists $(@($feed.Assets).Count) assets, deltas: $((@($feed.Assets) | Where-Object Type -eq 'Delta').Version -join ', ')"
 
-
-- task: PublishBuildArtifacts@1
-  displayName: Publish Build Artifacts
-  inputs:
-    PathtoPublish: '$(Build.ArtifactStagingDirectory)/Releases'
-    ArtifactName: 'CHIFA.Pro'
-    publishLocation: 'Container'
-
+  - task: PublishBuildArtifacts@1
+    displayName: 'Publish ${{ feed.id }} artifacts'
+    inputs:
+      PathtoPublish: '$(Build.ArtifactStagingDirectory)/Releases/${{ feed.id }}'
+      ArtifactName: '${{ feed.id }}'
+      publishLocation: 'Container'
