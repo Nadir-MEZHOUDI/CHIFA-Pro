@@ -10,12 +10,13 @@ public partial class PsychotropesUc : XtraUserControl, INavigable
     private readonly ReloadCancellation _reloads = new();
     private readonly Period _period = new();
 
-    public string Caption { get; } = "PSYCHOTROPES";
+    public string Caption { get; } = "Psychotropes";
     public Image Image => FrmMain.Image(8);
 
     public PsychotropesUc()
     {
         InitializeComponent();
+        ribbonControl1.HideEmptyHeader();
         viewPsychotropes.SetOptions();
         viewPsychotropes.CustomDrawCell += ViewPsychotropes_CustomDrawCell;
 
@@ -67,9 +68,8 @@ public partial class PsychotropesUc : XtraUserControl, INavigable
             if (cancellationToken.IsCancellationRequested || IsDisposed) return;
 
             gridPsychotropes.DataSource = data;
-            viewPsychotropes.FitColumns();
 
-            // Before the best fit, so the footer totals get room too.
+            // Before the best fit (in ConfigureColumns), so the footer totals get room too.
             ConfigureSummary();
             ConfigureColumns();
             // Many CHIFA installations fill neither the prescriber nor the tableau: an always-empty column only takes room.

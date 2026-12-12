@@ -16,8 +16,8 @@ public class PatientContactPanel : GroupControl
     private readonly TextEdit _phone1 = PhoneEdit();
     private readonly TextEdit _phone2 = PhoneEdit();
     private readonly MemoEdit _note = new() { Dock = DockStyle.Fill };
-    private readonly CheckEdit _favori = new() { Text = "★ Favori", Width = 110 };
-    private readonly SimpleButton _save = new() { Text = "Enregistrer", Width = 110, Enabled = false };
+    private readonly CheckEdit _favori = new() { Text = "★ Favori", Width = 120, Anchor = AnchorStyles.Left | AnchorStyles.Right };
+    private readonly SimpleButton _save = new() { Text = "Enregistrer", Width = 120, Anchor = AnchorStyles.Left | AnchorStyles.Right, Enabled = false };
     private readonly LabelControl _status = new() { AutoSizeMode = LabelAutoSizeMode.Horizontal };
 
     private PatientContact? _contact;
@@ -27,35 +27,35 @@ public class PatientContactPanel : GroupControl
     {
         Text = "Contact du patient (enregistré sur cet ordinateur, visible sur les téléphones liés)";
         Dock = DockStyle.Bottom;
-        Height = LogicalToDeviceUnits(150);
+        Height = LogicalToDeviceUnits(120);
         Enabled = false;
 
         _note.Properties.MaxLength = PatientContact.MaxNoteLength;
         _note.Properties.NullValuePrompt = "Allergies, horaires, personne à contacter…";
         _favori.Properties.Appearance.ForeColor = Color.FromArgb(0xC0, 0x7A, 0x10);
 
-        var table = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 8, RowCount = 2, Padding = new Padding(4, 2, 4, 0) };
+        // Phones stacked on the left, note beside them over both rows, star and save stacked on the right.
+        var table = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 5, RowCount = 3, Padding = new Padding(4, 2, 4, 0) };
         table.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
-        table.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, LogicalToDeviceUnits(170)));
-        table.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
-        table.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, LogicalToDeviceUnits(170)));
+        table.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, LogicalToDeviceUnits(180)));
         table.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
         table.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
         table.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
-        table.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
+        table.RowStyles.Add(new RowStyle(SizeType.Absolute, LogicalToDeviceUnits(30)));
+        table.RowStyles.Add(new RowStyle(SizeType.Absolute, LogicalToDeviceUnits(30)));
         table.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
-        table.RowStyles.Add(new RowStyle(SizeType.AutoSize));
 
         table.Controls.Add(Caption("Téléphone 1"), 0, 0);
         table.Controls.Add(_phone1, 1, 0);
-        table.Controls.Add(Caption("Téléphone 2"), 2, 0);
-        table.Controls.Add(_phone2, 3, 0);
-        table.Controls.Add(Caption("Note"), 4, 0);
-        table.Controls.Add(_note, 5, 0);
-        table.Controls.Add(_favori, 6, 0);
-        table.Controls.Add(_save, 7, 0);
-        table.Controls.Add(_status, 0, 1);
-        table.SetColumnSpan(_status, 8);
+        table.Controls.Add(Caption("Téléphone 2"), 0, 1);
+        table.Controls.Add(_phone2, 1, 1);
+        table.Controls.Add(Caption("Note"), 2, 0);
+        table.Controls.Add(_note, 3, 0);
+        table.SetRowSpan(_note, 2);
+        table.Controls.Add(_favori, 4, 0);
+        table.Controls.Add(_save, 4, 1);
+        table.Controls.Add(_status, 0, 2);
+        table.SetColumnSpan(_status, 5);
         Controls.Add(table);
 
         _phone1.EditValueChanged += (_, _) => OnEdited(_phone1);
@@ -89,12 +89,12 @@ public class PatientContactPanel : GroupControl
 
     private static TextEdit PhoneEdit()
     {
-        var edit = new TextEdit { Dock = DockStyle.Fill };
-        edit.Properties.NullValuePrompt = "06 61 23 45 67";
+        var edit = new TextEdit { Anchor = AnchorStyles.Left | AnchorStyles.Right };
+        edit.Properties.NullValuePrompt = "ex. 06 61 23 45 67";
         return edit;
     }
 
-    private static LabelControl Caption(string text) => new() { Text = text, Padding = new Padding(6, 5, 2, 0) };
+    private static LabelControl Caption(string text) => new() { Text = text, Anchor = AnchorStyles.Left, Padding = new Padding(6, 0, 4, 0) };
 
     private void OnEdited(TextEdit? phone)
     {

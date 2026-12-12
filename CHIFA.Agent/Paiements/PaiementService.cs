@@ -59,8 +59,13 @@ public class PaiementService(PaiementStore store, CnasSuiviClient cnas, ILogger 
     /// <summary>Every bordereau of the period (default: the last 12 months), latest first, and the Solde.</summary>
     public async Task<(List<SuiviBordereau> Items, SoldePaiements Solde)> GetSuiviAllAsync(DateTime? from, DateTime? to,
         CancellationToken ct = default)
+        => await GetSuiviAllAsync(await ReadBordereauxAsync(from, to, ct), ct);
+
+    /// <summary>The follow-up of bordereaux the caller already read from CHIFA (e.g. the rows of its grid).</summary>
+    public async Task<(List<SuiviBordereau> Items, SoldePaiements Solde)> GetSuiviAllAsync(IReadOnlyList<BordereauDto> bordereaux,
+        CancellationToken ct = default)
     {
-        var (bordereaux, factures) = await ReadChifaAsync(from, to, ct);
+        var factures = await ReadMontantsAsync(bordereaux, ct);
         var (etats, lignes, annulees) = await store.GetManyAsync(bordereaux.Select(b => b.Num!).ToList());
         var all = Sort(bordereaux.Select(b => Summarize(b, factures[b.Num!].Select(ToDue), etats.GetValueOrDefault(b.Num!),
             lignes[b.Num!], annulees[b.Num!].ToHashSet()).Suivi));
@@ -72,22 +77,30 @@ public class PaiementService(PaiementStore store, CnasSuiviClient cnas, ILogger 
     /// the CNAS answers nor the cancelled factures. The stages stop at "Déposé" unless CHIFA has the virement.
     /// </summary>
     public static async Task<List<SuiviBordereau>> GetSuiviSansCnasAsync(DateTime? from, DateTime? to, CancellationToken ct = default)
+        => await GetSuiviSansCnasAsync(await ReadBordereauxAsync(from, to, ct), ct);
+
+    public static async Task<List<SuiviBordereau>> GetSuiviSansCnasAsync(IReadOnlyList<BordereauDto> bordereaux, CancellationToken ct = default)
     {
-        var (bordereaux, factures) = await ReadChifaAsync(from, to, ct);
+        var factures = await ReadMontantsAsync(bordereaux, ct);
         return Sort(bordereaux.Select(b => Summarize(b, factures[b.Num!].Select(ToDue), null, [], new HashSet<string>()).Suivi));
     }
 
-    private static async Task<(List<BordereauDto> Bordereaux, ILookup<string, FactureMontantsDto> Factures)> ReadChifaAsync(
-        DateTime? from, DateTime? to, CancellationToken ct)
+    /// <summary>The bordereaux followed: still open, or whose last facture is in the period (default: the last 12 months).</summary>
+    public static bool IsFollowed(BordereauDto b, DateTime from)
+        => !string.IsNullOrEmpty(b.Num) && (b.State == 'O' || b.LastFacture >= from.Date);
+
+    private static async Task<List<BordereauDto>> ReadBordereauxAsync(DateTime? from, DateTime? to, CancellationToken ct)
     {
         var period = new Period { From = from ?? DateTime.Today.AddMonths(-MonthsFollowed), To = to };
-        var bordereaux = (await ChifaService.Instance.GetAllBordereauxAsync(period: period, cancellationToken: ct))
+        return (await ChifaService.Instance.GetAllBordereauxAsync(period: period, cancellationToken: ct))
             .Where(b => !string.IsNullOrEmpty(b.Num))
             .ToList();
-        var factures = (await ChifaService.Instance.GetFacturesMontantsAsync(bordereaux.Select(b => b.Num!).ToList(), ct))
-            .ToLookup(f => f.NumBord);
-        return (bordereaux, factures);
     }
+
+    private static async Task<ILookup<string, FactureMontantsDto>> ReadMontantsAsync(IReadOnlyList<BordereauDto> bordereaux,
+        CancellationToken ct)
+        => (await ChifaService.Instance.GetFacturesMontantsAsync(bordereaux.Select(b => b.Num!).ToList(), ct))
+            .ToLookup(f => f.NumBord);
 
     private static List<SuiviBordereau> Sort(IEnumerable<SuiviBordereau> items) => items
         .OrderBy(s => s.Etape == EtapeBordereau.Ouvert ? 0 : 1)

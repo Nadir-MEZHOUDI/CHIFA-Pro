@@ -7,7 +7,6 @@ public enum ProtectedItem
 {
     Statistics,
     Bordereaux,
-    HomeFactures,
     HomeMontant,
     HomeMarge
 }

@@ -53,6 +53,7 @@ namespace CHIFA.Pro.Views
             accLN = new DevExpress.XtraBars.Navigation.AccordionControlElement();
             accCM = new DevExpress.XtraBars.Navigation.AccordionControlElement();
             accRachat = new DevExpress.XtraBars.Navigation.AccordionControlElement();
+            accChroniques = new DevExpress.XtraBars.Navigation.AccordionControlElement();
             accordionControlSeparator2 = new DevExpress.XtraBars.Navigation.AccordionControlSeparator();
             accMedicaments = new DevExpress.XtraBars.Navigation.AccordionControlElement();
             accFormes = new DevExpress.XtraBars.Navigation.AccordionControlElement();
@@ -118,7 +119,7 @@ namespace CHIFA.Pro.Views
             // accordionControl1
             // 
             accordionControl1.Dock = DockStyle.Left;
-            accordionControl1.Elements.AddRange(new DevExpress.XtraBars.Navigation.AccordionControlElement[] { acHome, accordionControlSeparator1, accFactures, accTrtSps, accBordereaux, accAssures, accPsychotropes, accordionControlSeparator5, accLN, accCM, accRachat, accordionControlSeparator2, accStatistics, accReferentiels, accAdministration, accordionControlSeparator4, accMobile, accordionControlSeparator3, accLogin });
+            accordionControl1.Elements.AddRange(new DevExpress.XtraBars.Navigation.AccordionControlElement[] { acHome, accordionControlSeparator1, accFactures, accTrtSps, accBordereaux, accAssures, accPsychotropes, accordionControlSeparator5, accLN, accCM, accRachat, accChroniques, accordionControlSeparator2, accStatistics, accReferentiels, accAdministration, accordionControlSeparator4, accMobile, accordionControlSeparator3, accLogin });
             accordionControl1.Location = new Point(0, 0);
             accordionControl1.Margin = new Padding(5, 6, 5, 6);
             accordionControl1.Name = "accordionControl1";
@@ -137,7 +138,7 @@ namespace CHIFA.Pro.Views
             acHome.ImageOptions.Image = (Image)resources.GetObject("acHome.ImageOptions.Image");
             acHome.Name = "acHome";
             acHome.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
-            acHome.Text = "ACCUEIL";
+            acHome.Text = "Accueil";
             acHome.Click += acHome_Click;
             // 
             // accordionControlSeparator1
@@ -149,7 +150,7 @@ namespace CHIFA.Pro.Views
             accFactures.ImageOptions.Image = (Image)resources.GetObject("accFactures.ImageOptions.Image");
             accFactures.Name = "accFactures";
             accFactures.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
-            accFactures.Text = "FACTURES";
+            accFactures.Text = "Factures";
             accFactures.Click += accLastFactures_Click;
             // 
             // accTrtSps
@@ -157,7 +158,7 @@ namespace CHIFA.Pro.Views
             accTrtSps.ImageOptions.Image = (Image)resources.GetObject("accTrtSps.ImageOptions.Image");
             accTrtSps.Name = "accTrtSps";
             accTrtSps.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
-            accTrtSps.Text = "TRAITEMENTS SPÉCIFIQUES";
+            accTrtSps.Text = "Traitements spécifiques";
             accTrtSps.Click += accFactures_Click;
             // 
             // accBordereaux
@@ -165,7 +166,7 @@ namespace CHIFA.Pro.Views
             accBordereaux.ImageOptions.Image = (Image)resources.GetObject("accBordereaux.ImageOptions.Image");
             accBordereaux.Name = "accBordereaux";
             accBordereaux.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
-            accBordereaux.Text = "BORDEREAUX";
+            accBordereaux.Text = "Bordereaux";
             accBordereaux.Click += accBordereaux_Click;
             // 
             // accAssures
@@ -173,7 +174,7 @@ namespace CHIFA.Pro.Views
             accAssures.ImageOptions.Image = (Image)resources.GetObject("accAssures.ImageOptions.Image");
             accAssures.Name = "accAssures";
             accAssures.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
-            accAssures.Text = "ASSURÉS";
+            accAssures.Text = "Assurés";
             accAssures.Click += accAssures_Click;
             // 
             // accPsychotropes
@@ -181,7 +182,7 @@ namespace CHIFA.Pro.Views
             accPsychotropes.ImageOptions.Image = (Image)resources.GetObject("accPsychotropes.ImageOptions.Image");
             accPsychotropes.Name = "accPsychotropes";
             accPsychotropes.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
-            accPsychotropes.Text = "PSYCHOTROPES";
+            accPsychotropes.Text = "Psychotropes";
             accPsychotropes.Click += accPsychotropes_Click;
             // 
             // accStatistics
@@ -190,62 +191,62 @@ namespace CHIFA.Pro.Views
             accStatistics.Expanded = false;
             accStatistics.ImageOptions.Image = (Image)resources.GetObject("accStatistics.ImageOptions.Image");
             accStatistics.Name = "accStatistics";
-            accStatistics.Text = "STATISTIQUES";
+            accStatistics.Text = "Statistiques";
             // 
             // accStatisticsBordereaux
             // 
             accStatisticsBordereaux.Name = "accStatisticsBordereaux";
             accStatisticsBordereaux.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
-            accStatisticsBordereaux.Text = "BORDEREAUX";
+            accStatisticsBordereaux.Text = "Bordereaux";
             accStatisticsBordereaux.Click += accStatisticsBordereaux_Click;
             // 
             // accStatisticsYearly
             // 
             accStatisticsYearly.Name = "accStatisticsYearly";
             accStatisticsYearly.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
-            accStatisticsYearly.Text = "ANNUELLES";
+            accStatisticsYearly.Text = "Annuelles";
             accStatisticsYearly.Click += accStatisticsYearly_Click;
             // 
             // accStatisticsMonthly
             // 
             accStatisticsMonthly.Name = "accStatisticsMonthly";
             accStatisticsMonthly.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
-            accStatisticsMonthly.Text = "MENSUELLES";
+            accStatisticsMonthly.Text = "Mensuelles";
             accStatisticsMonthly.Click += accStatisticsMonthly_Click;
             // 
             // accStatisticsWeekly
             // 
             accStatisticsWeekly.Name = "accStatisticsWeekly";
             accStatisticsWeekly.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
-            accStatisticsWeekly.Text = "HEBDOMADAIRES";
+            accStatisticsWeekly.Text = "Hebdomadaires";
             accStatisticsWeekly.Click += accStatisticsWeekly_Click;
             // 
             // accStatisticsDaily
             // 
             accStatisticsDaily.Name = "accStatisticsDaily";
             accStatisticsDaily.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
-            accStatisticsDaily.Text = "QUOTIDIENNES";
+            accStatisticsDaily.Text = "Quotidiennes";
             accStatisticsDaily.Click += accStatisticsDaily_Click;
             // 
             // accStatisticsProducts
             // 
             accStatisticsProducts.Name = "accStatisticsProducts";
             accStatisticsProducts.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
-            accStatisticsProducts.Text = "PRODUITS";
+            accStatisticsProducts.Text = "Produits";
             accStatisticsProducts.Click += accStatisticsProducts_Click;
             // 
             // accStatisticsClients
             // 
             accStatisticsClients.Name = "accStatisticsClients";
             accStatisticsClients.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
-            accStatisticsClients.Text = "CLIENTS";
+            accStatisticsClients.Text = "Clients";
             accStatisticsClients.Click += accStatisticsClients_Click;
             // 
             // accDahsboard
             // 
             accDahsboard.Name = "accDahsboard";
             accDahsboard.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
-            accDahsboard.Text = "DASHBOARD";
+            accDahsboard.Text = "Dashboard";
             accDahsboard.Click += accDahsboard_Click;
             // 
             // accordionControlSeparator5
@@ -257,7 +258,7 @@ namespace CHIFA.Pro.Views
             accLN.ImageOptions.Image = (Image)resources.GetObject("accLN.ImageOptions.Image");
             accLN.Name = "accLN";
             accLN.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
-            accLN.Text = "LISTE NOIRE";
+            accLN.Text = "Liste noire";
             accLN.Click += accLN_Click;
             // 
             // accCM
@@ -265,16 +266,24 @@ namespace CHIFA.Pro.Views
             accCM.ImageOptions.Image = (Image)resources.GetObject("accCM.ImageOptions.Image");
             accCM.Name = "accCM";
             accCM.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
-            accCM.Text = "CONTRÔLE MÉDICAL";
+            accCM.Text = "Contrôle médical";
             accCM.Click += accCM_Click;
             //
             // accRachat
             //
-            accRachat.ImageOptions.Image = (Image)resources.GetObject("accCM.ImageOptions.Image");
+            accRachat.ImageOptions.Image = (Image)resources.GetObject("accRachat.ImageOptions.Image");
             accRachat.Name = "accRachat";
             accRachat.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
-            accRachat.Text = "RACHAT ANTICIPÉ";
+            accRachat.Text = "Rachat anticipé";
             accRachat.Click += accRachat_Click;
+            // 
+            // accChroniques
+            // 
+            accChroniques.ImageOptions.Image = (Image)resources.GetObject("accTrtSps.ImageOptions.Image");
+            accChroniques.Name = "accChroniques";
+            accChroniques.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
+            accChroniques.Text = "Prévision des chroniques";
+            accChroniques.Click += accChroniques_Click;
             //
             // accordionControlSeparator2
             // 
@@ -286,7 +295,7 @@ namespace CHIFA.Pro.Views
             accReferentiels.Expanded = false;
             accReferentiels.ImageOptions.Image = (Image)resources.GetObject("accMedicaments.ImageOptions.Image");
             accReferentiels.Name = "accReferentiels";
-            accReferentiels.Text = "RÉFÉRENTIELS";
+            accReferentiels.Text = "Référentiels";
             //
             // accAdministration
             //
@@ -294,14 +303,14 @@ namespace CHIFA.Pro.Views
             accAdministration.Expanded = false;
             accAdministration.ImageOptions.Image = (Image)resources.GetObject("accParametres.ImageOptions.Image");
             accAdministration.Name = "accAdministration";
-            accAdministration.Text = "RÉGLAGES";
+            accAdministration.Text = "Réglages";
             //
             // accMedicaments
             // 
             accMedicaments.ImageOptions.Image = (Image)resources.GetObject("accMedicaments.ImageOptions.Image");
             accMedicaments.Name = "accMedicaments";
             accMedicaments.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
-            accMedicaments.Text = "MÉDICAMENTS";
+            accMedicaments.Text = "Médicaments";
             accMedicaments.Click += accMedicaments_Click;
             // 
             // accFormes
@@ -309,7 +318,7 @@ namespace CHIFA.Pro.Views
             accFormes.ImageOptions.Image = (Image)resources.GetObject("accFormes.ImageOptions.Image");
             accFormes.Name = "accFormes";
             accFormes.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
-            accFormes.Text = "FORMES";
+            accFormes.Text = "Formes";
             accFormes.Click += accordionControlElement2_Click;
             // 
             // accActes
@@ -317,7 +326,7 @@ namespace CHIFA.Pro.Views
             accActes.ImageOptions.Image = (Image)resources.GetObject("accActes.ImageOptions.Image");
             accActes.Name = "accActes";
             accActes.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
-            accActes.Text = "SPÉCIALITÉS";
+            accActes.Text = "Spécialités";
             accActes.Click += accSpecialists_Click;
             // 
             // accordionControlSeparator4
@@ -329,7 +338,7 @@ namespace CHIFA.Pro.Views
             accUsers.ImageOptions.Image = (Image)resources.GetObject("accUsers.ImageOptions.Image");
             accUsers.Name = "accUsers";
             accUsers.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
-            accUsers.Text = "UTILISATEURS";
+            accUsers.Text = "Utilisateurs";
             accUsers.Click += accUsers_Click;
             // 
             // accCenters
@@ -337,7 +346,7 @@ namespace CHIFA.Pro.Views
             accCenters.ImageOptions.Image = (Image)resources.GetObject("accCenters.ImageOptions.Image");
             accCenters.Name = "accCenters";
             accCenters.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
-            accCenters.Text = "CENTRES";
+            accCenters.Text = "Centres";
             accCenters.Click += accCenters_Click;
             // 
             // accOfficine
@@ -345,7 +354,7 @@ namespace CHIFA.Pro.Views
             accOfficine.ImageOptions.Image = (Image)resources.GetObject("accOfficine.ImageOptions.Image");
             accOfficine.Name = "accOfficine";
             accOfficine.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
-            accOfficine.Text = "OFFICINE";
+            accOfficine.Text = "Officine";
             accOfficine.Click += accOfficine_Click;
             // 
             // accParametres
@@ -353,7 +362,7 @@ namespace CHIFA.Pro.Views
             accParametres.ImageOptions.Image = (Image)resources.GetObject("accParametres.ImageOptions.Image");
             accParametres.Name = "accParametres";
             accParametres.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
-            accParametres.Text = "PARAMÈTRES";
+            accParametres.Text = "Paramètres";
             accParametres.Click += accParametres_Click;
             //
             // accLogin
@@ -361,7 +370,7 @@ namespace CHIFA.Pro.Views
             accLogin.ImageOptions.Image = (Image)resources.GetObject("accLogin.ImageOptions.Image");
             accLogin.Name = "accLogin";
             accLogin.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
-            accLogin.Text = "CONNEXION ADMIN";
+            accLogin.Text = "Connexion admin";
             accLogin.Click += accLogin_Click;
             //
             // accSecurity
@@ -369,7 +378,7 @@ namespace CHIFA.Pro.Views
             accSecurity.ImageOptions.Image = (Image)resources.GetObject("accSecurity.ImageOptions.Image");
             accSecurity.Name = "accSecurity";
             accSecurity.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
-            accSecurity.Text = "SÉCURITÉ";
+            accSecurity.Text = "Sécurité";
             accSecurity.Click += accSecurity_Click;
             //
             // accLicence
@@ -377,7 +386,7 @@ namespace CHIFA.Pro.Views
             accLicence.ImageOptions.Image = (Image)resources.GetObject("accLicence.ImageOptions.Image");
             accLicence.Name = "accLicence";
             accLicence.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
-            accLicence.Text = "LICENCE";
+            accLicence.Text = "Licence";
             accLicence.Click += accLicence_Click;
             //
             // accMobile
@@ -385,7 +394,7 @@ namespace CHIFA.Pro.Views
             accMobile.ImageOptions.Image = (Image)resources.GetObject("accMobile.ImageOptions.Image");
             accMobile.Name = "accMobile";
             accMobile.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
-            accMobile.Text = "APPLICATION MOBILE";
+            accMobile.Text = "Application mobile";
             accMobile.Click += accMobile_Click;
             //
             // barDockControlTop
@@ -530,8 +539,7 @@ namespace CHIFA.Pro.Views
             // 
             // txtIP
             // 
-            txtIP.Font = new Font("Segoe UI", 9F, FontStyle.Bold | FontStyle.Italic);
-            txtIP.ForeColor = Color.Green;
+            txtIP.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             txtIP.Margin = new Padding(0, 3, 50, 2);
             txtIP.Name = "txtIP";
             txtIP.Size = new Size(21, 21);
@@ -545,8 +553,7 @@ namespace CHIFA.Pro.Views
             // 
             // txtServer
             // 
-            txtServer.Font = new Font("Segoe UI", 9F, FontStyle.Bold | FontStyle.Italic);
-            txtServer.ForeColor = Color.Red;
+            txtServer.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             txtServer.Margin = new Padding(0, 3, 50, 2);
             txtServer.Name = "txtServer";
             txtServer.Size = new Size(75, 21);
@@ -560,7 +567,7 @@ namespace CHIFA.Pro.Views
             // 
             // txtDatabase
             // 
-            txtDatabase.Font = new Font("Segoe UI", 9F, FontStyle.Bold | FontStyle.Italic);
+            txtDatabase.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             txtDatabase.Name = "txtDatabase";
             txtDatabase.Size = new Size(127, 20);
             txtDatabase.Text = "CHIFA_OFFICINE";
@@ -588,7 +595,7 @@ namespace CHIFA.Pro.Views
             // 
             // txtPharmacie
             // 
-            txtPharmacie.Font = new Font("Segoe UI", 9F, FontStyle.Bold | FontStyle.Italic);
+            txtPharmacie.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             txtPharmacie.Margin = new Padding(0, 3, 50, 2);
             txtPharmacie.Name = "txtPharmacie";
             txtPharmacie.Size = new Size(21, 21);
@@ -602,8 +609,7 @@ namespace CHIFA.Pro.Views
             // 
             // txtCodePs
             // 
-            txtCodePs.Font = new Font("Segoe UI", 9F, FontStyle.Bold | FontStyle.Italic);
-            txtCodePs.ForeColor = Color.FromArgb(0, 192, 192);
+            txtCodePs.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             txtCodePs.Margin = new Padding(0, 3, 20, 2);
             txtCodePs.Name = "txtCodePs";
             txtCodePs.Size = new Size(21, 21);
@@ -693,7 +699,6 @@ namespace CHIFA.Pro.Views
             Controls.Add(accordionControl1);
             Controls.Add(statusStrip1);
             Font = new Font("Segoe UI", 12F);
-            IconOptions.LargeImage = (Image)resources.GetObject("FrmMain.IconOptions.LargeImage");
             IsMdiContainer = true;
             Margin = new Padding(5, 4, 5, 4);
             Name = "FrmMain";
@@ -730,6 +735,7 @@ namespace CHIFA.Pro.Views
         private DevExpress.XtraBars.Navigation.AccordionControlElement accLN;
         private DevExpress.XtraBars.Navigation.AccordionControlElement accCM;
         private DevExpress.XtraBars.Navigation.AccordionControlElement accRachat;
+        private DevExpress.XtraBars.Navigation.AccordionControlElement accChroniques;
         private DevExpress.XtraBars.Navigation.AccordionControlSeparator accordionControlSeparator2;
         private DevExpress.XtraBars.Navigation.AccordionControlElement accFactures;
         private DevExpress.XtraBars.Navigation.AccordionControlElement accUsers;

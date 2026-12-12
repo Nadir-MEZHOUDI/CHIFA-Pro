@@ -51,6 +51,14 @@ try {
     if (Test-Path $target) { Remove-Item $target -Recurse -Force }
     New-Item -ItemType Directory -Force $target | Out-Null
     Copy-Item (Join-Path $Source '*') $target -Recurse -Force
+    # The published package keeps one copy of what the agent shares with SmartCHIFA (see share-agent-files.ps1).
+    $sharedList = Join-Path $Source 'shared-files.txt'
+    if (Test-Path $sharedList) {
+        $appDir = Split-Path $Source
+        foreach ($name in Get-Content $sharedList | Where-Object { $_ }) {
+            Copy-Item (Join-Path $appDir $name) $target -Force
+        }
+    }
     Write-Output "$((Get-ChildItem $target -Recurse -File).Count) files copied to $target"
 
     # The CHIFA database as SmartCHIFA sees it; an update keeps the previous values when none are given.

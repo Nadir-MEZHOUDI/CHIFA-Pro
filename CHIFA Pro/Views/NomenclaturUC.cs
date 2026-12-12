@@ -1,4 +1,4 @@
-﻿namespace CHIFA.Pro.Views;
+namespace CHIFA.Pro.Views;
 
 public partial class NomenclaturUc : XtraUserControl,INavigable
 {
@@ -8,7 +8,7 @@ public partial class NomenclaturUc : XtraUserControl,INavigable
         gridView1.SetOptions();
     }
 
-    public string Caption { get; } = "NOMENCLATURE";
+    public string Caption { get; } = "Nomenclature";
     public Image Image => FrmMain.Image(6);
 
     private void gridView1_CustomDrawCell(object sender, RowCellCustomDrawEventArgs e)
@@ -22,8 +22,11 @@ public partial class NomenclaturUc : XtraUserControl,INavigable
     {
         try
         {
-            if (gridView1.GetRow(gridView1.FocusedRowHandle) is MedicDto row)
-                txtObs.Text = await ChifaService.Instance.GetMedicObsAsync(row.NEnr!).ConfigureAwait(true);
+            await gridView1.WhenFocusSettlesAsync(async () =>
+            {
+                if (gridView1.GetRow(gridView1.FocusedRowHandle) is MedicDto row)
+                    txtObs.Text = await ChifaService.Instance.GetMedicObsAsync(row.NEnr!).ConfigureAwait(true);
+            });
         }
         catch (Exception ex)
         {

@@ -1,4 +1,5 @@
 using CHIFA.Pro.Helpers.Settings;
+using LinqToDB.Data;
 using Microsoft.Win32.SafeHandles;
 using Npgsql;
 
@@ -19,6 +20,9 @@ public static class DbChecker
     /// for example after the user changes the connection settings without restarting the app.
     /// </summary>
     internal static void ResetServerState() => _isConnected = false;
+
+    /// <summary>The startup check (or a later one) already reached the server.</summary>
+    internal static bool IsConnected => _isConnected;
 
     /// <param name="quiet">Only log to the file: used while waiting for a server that is still starting.</param>
     public static async Task<bool> CheckDbConnectionAsync(string? conStr = null, bool quiet = false)
@@ -342,6 +346,33 @@ public static class DbChecker
         catch (Exception ex)
         {
             ex.Log();
+        }
+    }
+
+    private static int _statisticsChecked;
+
+    /// <summary>
+    /// The CHIFA_OFFICINE server never analyzes its tables by itself: PostgreSQL then guesses a few hundred rows for
+    /// tables of hundreds of thousands and picks slow plans (the home page waited ~0.7 s on one query alone).
+    /// Refreshes the statistics in the background, once per run, when the factures were not analyzed in the last day.
+    /// </summary>
+    public static async Task RefreshStatisticsAsync()
+    {
+        if (Interlocked.Exchange(ref _statisticsChecked, 1) == 1) return;
+        try
+        {
+            await using var db = new ChifaDb();
+            db.CommandTimeout = 600;
+            var fresh = await db.ExecuteAsync<bool>("""
+                SELECT coalesce(greatest(last_analyze, last_autoanalyze) > now() - interval '1 day', false)
+                FROM pg_stat_user_tables WHERE relname = 'facture'
+                """);
+            if (!fresh)
+                await db.ExecuteAsync("ANALYZE");
+        }
+        catch (Exception ex)
+        {
+            ex.Log(showMessage: false);
         }
     }
 

@@ -428,6 +428,7 @@ namespace CHIFA.Pro.Views
             colMedicament.FieldName = "Medicament";
             colMedicament.MinWidth = 27;
             colMedicament.Name = "colMedicament";
+            colMedicament.Summary.AddRange(new DevExpress.XtraGrid.GridSummaryItem[] { new DevExpress.XtraGrid.GridColumnSummaryItem(DevExpress.Data.SummaryItemType.Count, "Medicament", "{0}") });
             colMedicament.Visible = true;
             colMedicament.VisibleIndex = 1;
             colMedicament.Width = 104;
@@ -473,6 +474,7 @@ namespace CHIFA.Pro.Views
             colMontAss1.FieldName = "MontAss";
             colMontAss1.MinWidth = 27;
             colMontAss1.Name = "colMontAss1";
+            colMontAss1.Summary.AddRange(new DevExpress.XtraGrid.GridSummaryItem[] { new DevExpress.XtraGrid.GridColumnSummaryItem(DevExpress.Data.SummaryItemType.Sum, "MontAss", "{0:N2}") });
             colMontAss1.Visible = true;
             colMontAss1.VisibleIndex = 6;
             colMontAss1.Width = 104;
@@ -482,6 +484,7 @@ namespace CHIFA.Pro.Views
             colMontPharm.FieldName = "MontPharm";
             colMontPharm.MinWidth = 27;
             colMontPharm.Name = "colMontPharm";
+            colMontPharm.Summary.AddRange(new DevExpress.XtraGrid.GridSummaryItem[] { new DevExpress.XtraGrid.GridColumnSummaryItem(DevExpress.Data.SummaryItemType.Sum, "MontPharm", "{0:N2}") });
             colMontPharm.Visible = true;
             colMontPharm.VisibleIndex = 7;
             colMontPharm.Width = 104;

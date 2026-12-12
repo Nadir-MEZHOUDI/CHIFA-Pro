@@ -10,15 +10,29 @@ public class EarlyRefillService
 {
     public static EarlyRefillService Instance { get; } = new();
 
-    /// <summary>Early renewals among the sales made since <paramref name="from"/>, the most days early first.</summary>
-    public async ValueTask<List<EarlyRefillDto>> GetEarlyRefillsAsync(DateTime from, CancellationToken cancellationToken = default)
+    /// <summary>
+    /// Early renewals among the sales made since <paramref name="from"/>, the most days early first.
+    /// <paramref name="openBordereauxOnly"/> keeps the sales still correctable (no bordereau, or an open one) and loads only
+    /// the history of their insured, instead of every sale of the last months.
+    /// </summary>
+    public async ValueTask<List<EarlyRefillDto>> GetEarlyRefillsAsync(DateTime from, CancellationToken cancellationToken = default,
+        bool openBordereauxOnly = false)
     {
         await using var db = new ChifaDb();
         var lookback = from.Date.AddDays(-MedicalThresholds.MaxTreatmentDurationDays);
 
-        var sales = await db.DetailFacts
+        var lines = db.DetailFacts
             .Where(d => d.Facture.DateFact >= lookback && d.DureeTrait > 0 && d.DureeTrait <= MedicalThresholds.MaxTreatmentDurationDays
-                        && d.Facture.NumAssure != null)
+                        && d.Facture.NumAssure != null);
+        if (openBordereauxOnly)
+        {
+            var insured = db.Factures
+                .Where(f => f.DateFact >= from && (f.NumBord == null || f.Bordereau!.Etat == 'O'))
+                .Select(f => f.NumAssure);
+            lines = lines.Where(d => insured.Contains(d.Facture.NumAssure));
+        }
+
+        var sales = await lines
             .Select(d => new RefillSale
             {
                 NumFact = d.Facture.NumFact,
@@ -76,6 +90,7 @@ public class EarlyRefillService
             row.Medicament = names.GetValueOrDefault((row.NumFact!, row.CodeDci!));
         }
 
+        if (openBordereauxOnly) flagged.RemoveAll(r => !r.BordereauOuvert);
         return flagged;
     }
 

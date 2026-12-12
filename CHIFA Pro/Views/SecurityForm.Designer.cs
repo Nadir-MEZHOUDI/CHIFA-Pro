@@ -23,7 +23,6 @@ namespace CHIFA.Pro.Views
             chkStatistics = new CheckEdit();
             chkBordereaux = new CheckEdit();
             grpHome = new GroupControl();
-            chkHomeFactures = new CheckEdit();
             chkHomeMontant = new CheckEdit();
             chkHomeMarge = new CheckEdit();
             grpPassword = new GroupControl();
@@ -40,7 +39,6 @@ namespace CHIFA.Pro.Views
             ((System.ComponentModel.ISupportInitialize)chkBordereaux.Properties).BeginInit();
             ((System.ComponentModel.ISupportInitialize)grpHome).BeginInit();
             grpHome.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)chkHomeFactures.Properties).BeginInit();
             ((System.ComponentModel.ISupportInitialize)chkHomeMontant.Properties).BeginInit();
             ((System.ComponentModel.ISupportInitialize)chkHomeMarge.Properties).BeginInit();
             ((System.ComponentModel.ISupportInitialize)grpPassword).BeginInit();
@@ -109,48 +107,36 @@ namespace CHIFA.Pro.Views
             // 
             // grpHome
             // 
-            grpHome.Controls.Add(chkHomeFactures);
             grpHome.Controls.Add(chkHomeMontant);
             grpHome.Controls.Add(chkHomeMarge);
             grpHome.Location = new Point(30, 228);
             grpHome.Margin = new Padding(4);
             grpHome.Name = "grpHome";
-            grpHome.Size = new Size(590, 150);
+            grpHome.Size = new Size(590, 115);
             grpHome.TabIndex = 3;
             grpHome.Text = "Écran d'accueil";
             // 
-            // chkHomeFactures
-            // 
-            chkHomeFactures.Location = new Point(18, 40);
-            chkHomeFactures.Margin = new Padding(4);
-            chkHomeFactures.Name = "chkHomeFactures";
-            chkHomeFactures.Properties.Appearance.Font = new Font("Segoe UI", 10F);
-            chkHomeFactures.Properties.Appearance.Options.UseFont = true;
-            chkHomeFactures.Properties.Caption = "Nombre de factures";
-            chkHomeFactures.Size = new Size(550, 25);
-            chkHomeFactures.TabIndex = 0;
-            // 
             // chkHomeMontant
             // 
-            chkHomeMontant.Location = new Point(18, 75);
+            chkHomeMontant.Location = new Point(18, 40);
             chkHomeMontant.Margin = new Padding(4);
             chkHomeMontant.Name = "chkHomeMontant";
             chkHomeMontant.Properties.Appearance.Font = new Font("Segoe UI", 10F);
             chkHomeMontant.Properties.Appearance.Options.UseFont = true;
             chkHomeMontant.Properties.Caption = "Chiffre d'affaires (montant par jour)";
             chkHomeMontant.Size = new Size(550, 25);
-            chkHomeMontant.TabIndex = 1;
+            chkHomeMontant.TabIndex = 0;
             // 
             // chkHomeMarge
             // 
-            chkHomeMarge.Location = new Point(18, 110);
+            chkHomeMarge.Location = new Point(18, 75);
             chkHomeMarge.Margin = new Padding(4);
             chkHomeMarge.Name = "chkHomeMarge";
             chkHomeMarge.Properties.Appearance.Font = new Font("Segoe UI", 10F);
             chkHomeMarge.Properties.Appearance.Options.UseFont = true;
             chkHomeMarge.Properties.Caption = "Marge bénéficiaire (majoration)";
             chkHomeMarge.Size = new Size(550, 25);
-            chkHomeMarge.TabIndex = 2;
+            chkHomeMarge.TabIndex = 1;
             // 
             // grpPassword
             // 
@@ -158,7 +144,7 @@ namespace CHIFA.Pro.Views
             grpPassword.Controls.Add(_txtNew);
             grpPassword.Controls.Add(lblConfirm);
             grpPassword.Controls.Add(_txtConfirm);
-            grpPassword.Location = new Point(30, 390);
+            grpPassword.Location = new Point(30, 355);
             grpPassword.Margin = new Padding(4);
             grpPassword.Name = "grpPassword";
             grpPassword.Size = new Size(590, 155);
@@ -214,7 +200,7 @@ namespace CHIFA.Pro.Views
             // 
             _lblError.Appearance.ForeColor = Color.Firebrick;
             _lblError.Appearance.Options.UseForeColor = true;
-            _lblError.Location = new Point(30, 565);
+            _lblError.Location = new Point(30, 530);
             _lblError.Margin = new Padding(4);
             _lblError.Name = "_lblError";
             _lblError.Size = new Size(0, 16);
@@ -225,7 +211,7 @@ namespace CHIFA.Pro.Views
             _btnSave.Appearance.Font = new Font("Segoe UI", 10F);
             _btnSave.Appearance.Options.UseFont = true;
             _btnSave.ImageOptions.Image = (Image)resources.GetObject("_btnSave.ImageOptions.Image");
-            _btnSave.Location = new Point(332, 553);
+            _btnSave.Location = new Point(332, 518);
             _btnSave.Margin = new Padding(4);
             _btnSave.Name = "_btnSave";
             _btnSave.Size = new Size(138, 40);
@@ -239,7 +225,7 @@ namespace CHIFA.Pro.Views
             _btnCancel.Appearance.Options.UseFont = true;
             _btnCancel.DialogResult = DialogResult.Cancel;
             _btnCancel.ImageOptions.Image = (Image)resources.GetObject("_btnCancel.ImageOptions.Image");
-            _btnCancel.Location = new Point(482, 553);
+            _btnCancel.Location = new Point(482, 518);
             _btnCancel.Margin = new Padding(4);
             _btnCancel.Name = "_btnCancel";
             _btnCancel.Size = new Size(138, 40);
@@ -253,7 +239,7 @@ namespace CHIFA.Pro.Views
             AutoScaleDimensions = new SizeF(120F, 120F);
             AutoScaleMode = AutoScaleMode.Dpi;
             CancelButton = _btnCancel;
-            ClientSize = new Size(642, 606);
+            ClientSize = new Size(642, 571);
             Controls.Add(lblTitle);
             Controls.Add(lblIntro);
             Controls.Add(grpScreens);
@@ -278,7 +264,6 @@ namespace CHIFA.Pro.Views
             ((System.ComponentModel.ISupportInitialize)chkBordereaux.Properties).EndInit();
             ((System.ComponentModel.ISupportInitialize)grpHome).EndInit();
             grpHome.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)chkHomeFactures.Properties).EndInit();
             ((System.ComponentModel.ISupportInitialize)chkHomeMontant.Properties).EndInit();
             ((System.ComponentModel.ISupportInitialize)chkHomeMarge.Properties).EndInit();
             ((System.ComponentModel.ISupportInitialize)grpPassword).EndInit();
@@ -296,7 +281,6 @@ namespace CHIFA.Pro.Views
         private CheckEdit chkStatistics;
         private CheckEdit chkBordereaux;
         private GroupControl grpHome;
-        private CheckEdit chkHomeFactures;
         private CheckEdit chkHomeMontant;
         private CheckEdit chkHomeMarge;
         private GroupControl grpPassword;

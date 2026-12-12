@@ -9,12 +9,13 @@ public partial class PrevisionChroniquesUc : XtraUserControl, INavigable
     private CancellationTokenSource? _reloadCts;
     private List<ForecastRefillDto> _allForecasts = [];
 
-    public string Caption { get; } = "PRÉVISION DES CHRONIQUES";
+    public string Caption { get; } = "Prévision des chroniques";
     public Image Image => FrmMain.Image(6);
 
     public PrevisionChroniquesUc()
     {
         InitializeComponent();
+        ribbonControl1.HideEmptyHeader();
         viewForecast.SetOptions();
         viewForecast.CustomDrawCell += ViewForecast_CustomDrawCell;
 

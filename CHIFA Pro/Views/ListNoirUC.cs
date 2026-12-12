@@ -16,7 +16,7 @@ public partial class ListNoirUc : XtraUserControl,INavigable
         gridView1.RowCellStyle += GridView1_RowCellStyle;
     }
 
-    public string Caption { get; } = "LISTE NOIRE";
+    public string Caption { get; } = "Liste noire";
     public Image Image => FrmMain.Image(9);
 
     private async void ListNoirUc_Load(object sender, EventArgs e)

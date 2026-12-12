@@ -36,23 +36,32 @@ internal static partial class Program
 #if DEBUG
                 .WriteTo.Debug()
 #endif
-                .WriteTo.File("../logs/log.txt", rollingInterval: RollingInterval.Day)
+                .WriteTo.File("../logs/log.txt", rollingInterval: RollingInterval.Day,
+                    fileSizeLimitBytes: 10 * 1024 * 1024, rollOnFileSizeLimit: true, retainedFileCountLimit: 20)
                 .CreateLogger();
- 
+            RenameMigration.CopySettings();
+
             SetExceptionHandling();
             SetTelemetry();
 
-            Velopack.VelopackApp.Build().Run();
+            // Velopack replaces the exe at the same path: without this, Explorer keeps the previous version's
+            // taskbar icon (the generic one, before Icon.ico had small sizes) until the user signs out.
+            Velopack.VelopackApp.Build()
+                .OnAfterInstallFastCallback(_ => RefreshShellIcons())
+                .OnAfterUpdateFastCallback(_ => RefreshShellIcons())
+                .Run();
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
             Application.SetHighDpiMode(HighDpiMode.PerMonitorV2);
             SetCulture();
             SetLookAndFeel();
+            if (RenameMigration.HandOverToNewInstall()) return;
 
             ChifaDb.ConString = DatabaseDefaults.ForDesktop(ChifaDb.ConString);
             if (!DbChecker.EnsureConnectedAtStartup()) return;
             if (!LicenseGate.EnsureLicensed()) return;
 
+            RenameMigration.CleanUpOldInstallInBackground();
             DesktopPaiements.Start();
             Application.Run(new FrmMain());
         }
@@ -75,6 +84,12 @@ internal static partial class Program
             Log.CloseAndFlush();
         }
     }
+
+    [System.Runtime.InteropServices.DllImport("shell32.dll")]
+    private static extern void SHChangeNotify(int eventId, uint flags, IntPtr item1, IntPtr item2);
+
+    /// <summary>SHCNE_ASSOCCHANGED: Explorer drops its cached icons and reads them again from the files.</summary>
+    private static void RefreshShellIcons() => SHChangeNotify(0x08000000, 0, IntPtr.Zero, IntPtr.Zero);
 
     private static void SetTelemetry()
     {
@@ -150,6 +165,8 @@ internal static partial class Program
     private static void SetLookAndFeel()
     {
         WindowsFormsSettings.DefaultFont = new Font("Segoe UI", 10F);
+        DevExpress.XtraGrid.Localization.GridLocalizer.Active = new FrenchGridLocalizer();
+        DevExpress.XtraEditors.Controls.Localizer.Active = new FrenchEditorsLocalizer();
         var settings = Helpers.Settings.AppSettings.Default;
         if (!settings.SkinMigrated)
         {

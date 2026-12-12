@@ -5,7 +5,9 @@ public partial class AssuresUc : XtraUserControl, INavigable
     public AssuresUc()
     {
         InitializeComponent();
+        ribbonControl1.HideEmptyHeader();
         gridView1.SetOptions();
+        XtraHelper.Emphasize(colBeneficiare);
         gridView1.RowCellStyle += (_, e) =>
         {
             if (e.Column == colFinDroit && e.CellValue is DateTime fin && fin.Date < DateTime.Today)
@@ -14,7 +16,7 @@ public partial class AssuresUc : XtraUserControl, INavigable
         Load += async (_, _) => await gridView1.LoadDataAsync(ChifaService.Instance.GetBeneficiaresAsync);
     }
 
-    public string Caption { get; } = "ASSURES";
+    public string Caption { get; } = "Assurés";
     public Image Image => FrmMain.Image(5);
 
     private void btnConsumption_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)

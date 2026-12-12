@@ -2,7 +2,7 @@ namespace CHIFA.Pro.Views;
 
 public partial class OfficineUc : XtraUserControl, INavigable
 {
-    public string Caption { get; } = "OFFICINE";
+    public string Caption { get; } = "Officine";
     public Image Image => FrmMain.Image(13);
 
     public OfficineUc()

@@ -196,30 +196,30 @@ public class ChifaService
     {
         await using var db = new ChifaDb();
 
-        var centerByBenef = await db.Factures
-            .Where(f => f.NumAssure != null && f.RangAd != null)
-            .GroupBy(f => new { f.NumAssure, f.RangAd })
-            .Select(g => new
+        var perBenef =
+            from f in db.Factures
+            where f.NumAssure != null && f.RangAd != null
+            group f by new { f.NumAssure, f.RangAd } into g
+            select new
             {
                 g.Key.NumAssure,
                 g.Key.RangAd,
                 MinNumFact = g.Min(f => f.NumFact),
                 FinDroit = g.Max(f => f.DateFinDroitBenef ?? f.DateFinDroit)
-            })
+            };
+
+        // The centre of each beneficiary's first facture, joined in SQL: an IN list of every first facture
+        // sent one parameter per beneficiary (PostgreSQL refuses more than 65 535).
+        var centerByBenef = await (
+                from b in perBenef
+                from f in db.Factures.LeftJoin(f => f.NumFact == b.MinNumFact)
+                select new { b.NumAssure, b.RangAd, b.FinDroit, HasFirst = f.NumFact != null, Center = f.Center!.Nom })
             .ToListAsync(cancellationToken);
 
-        var minFact = centerByBenef.Select(x => x.MinNumFact).Distinct().ToList();
-
-        var centers = await db.Factures
-            .Where(f => minFact.Contains(f.NumFact))
-            .Select(f => new { f.NumFact, Center = f.Center!.Nom })
-            .ToListAsync(cancellationToken);
-
-        var centerByNumFact = centers.ToDictionary(c => c.NumFact, c => c.Center);
         var finDroitByBenef = centerByBenef.ToDictionary(x => (x.NumAssure!, x.RangAd!), x => x.FinDroit);
         var centerByBenefDict = centerByBenef
-            .Where(x => x.MinNumFact != null && centerByNumFact.ContainsKey(x.MinNumFact))
-            .ToDictionary(x => (x.NumAssure, x.RangAd), x => centerByNumFact[x.MinNumFact!]);
+            .Where(x => x.HasFirst)
+            .ToDictionary(x => (x.NumAssure, x.RangAd), x => x.Center);
 
         var coverage = await Coverage.LoadAsync(db, null, cancellationToken);
 
@@ -632,6 +632,21 @@ public class ChifaService
         return list;
     }
 
+    /// <summary>How many contrôle-médical ordonnances since <paramref name="since"/> are in each status, counted by the server.</summary>
+    public async ValueTask<IReadOnlyDictionary<CmStatut, int>> CountControlsMedicalAsync(DateTime since)
+    {
+        await using var db = new ChifaDb();
+        var groups = await db.FactureCms
+            .Where(f => f.DateFact >= since)
+            .GroupBy(f => new { f.Etat, f.DecisionCm })
+            .Select(g => new { g.Key.Etat, g.Key.DecisionCm, Count = g.Count() })
+            .ToListAsync().ConfigureAwait(false);
+
+        return groups
+            .GroupBy(g => ControleMedicalDto.Decode(g.Etat, g.DecisionCm))
+            .ToDictionary(g => g.Key, g => g.Sum(x => x.Count));
+    }
+
     public async ValueTask<IEnumerable<ControleMedicalDto>> LoadControlsMedicalAsync()
     {
         await using var db = new ChifaDb();
@@ -677,10 +692,12 @@ public class ChifaService
         return factures;
     }
 
-    public async ValueTask<IEnumerable<FactureDto>> LoadHistoryAsync(string noAssure, string rang, CancellationToken cancellationToken = default)
+    /// <param name="take">Only the latest ones, limited by the server; null for the whole history.</param>
+    public async ValueTask<IEnumerable<FactureDto>> LoadHistoryAsync(string noAssure, string rang, CancellationToken cancellationToken = default,
+        int? take = null)
     {
         await using var db = new ChifaDb();
-        var query = await db.Factures
+        var history = db.Factures
             .Where(x => x.NumAssure == noAssure && x.RangAd == rang)
             .Select(f => new FactureDto
             {
@@ -697,10 +714,10 @@ public class ChifaService
                 MontAss = f.MontAs,
                 MontOff = f.MontOff
             })
-            .OrderByDescending(x => x.DateFact)
+            .OrderByDescending(x => x.DateFact);
+        return await (take is { } n ? history.Take(n) : history)
             .ToListAsync(cancellationToken)
             .ConfigureAwait(false);
-        return query;
     }
 
     public async ValueTask<IEnumerable<TraitSpec2>> PatientsWithTraitSpec2Async(Expression<Func<DetailFact, bool>>? predicate = default)

@@ -141,8 +141,7 @@ public class PatientService
             .OrderByDescending(t => t.DerniereDate)
             .ToList();
 
-        patient.Factures = (await ChifaService.Instance.LoadHistoryAsync(numAssure, rang).ConfigureAwait(false))
-            .Take(RecentFactures)
+        patient.Factures = (await ChifaService.Instance.LoadHistoryAsync(numAssure, rang, take: RecentFactures).ConfigureAwait(false))
             .ToList();
 
         return patient;

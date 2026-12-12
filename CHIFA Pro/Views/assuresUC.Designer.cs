@@ -160,8 +160,8 @@ namespace CHIFA.Pro.Views
             // 
             // colCenter
             // 
+            colCenter.Caption = "Centre";
             colCenter.FieldName = "Center";
-            colCenter.ImageOptions.Image = (Image)resources.GetObject("colCenter.ImageOptions.Image");
             colCenter.MinWidth = 14;
             colCenter.Name = "colCenter";
             colCenter.Visible = true;
@@ -170,23 +170,19 @@ namespace CHIFA.Pro.Views
             // 
             // colNumAssure
             // 
-            colNumAssure.AppearanceCell.BackColor = Color.FromArgb(255, 255, 192);
-            colNumAssure.AppearanceCell.Options.UseBackColor = true;
+            colNumAssure.Caption = "N° assuré";
             colNumAssure.FieldName = "NumAssure";
-            colNumAssure.ImageOptions.Image = (Image)resources.GetObject("colNumAssure.ImageOptions.Image");
             colNumAssure.MinWidth = 11;
             colNumAssure.Name = "colNumAssure";
-            colNumAssure.Summary.AddRange(new DevExpress.XtraGrid.GridSummaryItem[] { new DevExpress.XtraGrid.GridColumnSummaryItem(DevExpress.Data.SummaryItemType.Count, "NumAssure", "{0}") });
+            colNumAssure.Summary.AddRange(new DevExpress.XtraGrid.GridSummaryItem[] { new DevExpress.XtraGrid.GridColumnSummaryItem(DevExpress.Data.SummaryItemType.Count, "NumAssure", "{0:n0} assurés") });
             colNumAssure.Visible = true;
             colNumAssure.VisibleIndex = 1;
             colNumAssure.Width = 110;
             // 
             // colBeneficiare
             // 
-            colBeneficiare.AppearanceCell.BackColor = Color.FromArgb(192, 255, 192);
-            colBeneficiare.AppearanceCell.Options.UseBackColor = true;
+            colBeneficiare.Caption = "Bénéficiaire";
             colBeneficiare.FieldName = "Beneficiare";
-            colBeneficiare.ImageOptions.Image = (Image)resources.GetObject("colBeneficiare.ImageOptions.Image");
             colBeneficiare.MinWidth = 11;
             colBeneficiare.Name = "colBeneficiare";
             colBeneficiare.Visible = true;
@@ -195,14 +191,11 @@ namespace CHIFA.Pro.Views
             // 
             // colAssure
             // 
-            colAssure.AppearanceCell.BackColor = Color.FromArgb(255, 224, 192);
-            colAssure.AppearanceCell.Options.UseBackColor = true;
+            colAssure.Caption = "Assuré";
             colAssure.FieldName = "Assure";
-            colAssure.ImageOptions.Image = (Image)resources.GetObject("colAssure.ImageOptions.Image");
             colAssure.MinWidth = 11;
             colAssure.Name = "colAssure";
-            colAssure.Summary.AddRange(new DevExpress.XtraGrid.GridSummaryItem[] { new DevExpress.XtraGrid.GridColumnSummaryItem(DevExpress.Data.SummaryItemType.Count, "Assure", "{0}") });
-            colAssure.Visible = true;
+           colAssure.Visible = true;
             colAssure.VisibleIndex = 3;
             colAssure.Width = 178;
             // 

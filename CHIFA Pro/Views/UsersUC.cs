@@ -1,4 +1,4 @@
-﻿using DevExpress.XtraLayout.Utils;
+using DevExpress.XtraLayout.Utils;
 
 namespace CHIFA.Pro.Views;
 
@@ -32,7 +32,7 @@ public partial class UsersUc : XtraUserControl, INavigable
         };
     }
 
-    public string Caption { get; } = "UTILISATEURS";
+    public string Caption { get; } = "Utilisateurs";
     public Image Image => FrmMain.Image(11);
 
     /// <summary>

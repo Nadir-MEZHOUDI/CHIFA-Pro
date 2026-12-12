@@ -10,16 +10,32 @@ internal static class BordereauAlerts
     {
         // Undisposed, the connection never went back to the pool: one leaked server connection per refresh.
         await using var db = new ChifaDb();
-        var bords = await db.Bordereaus
-            .Where(x => x.Etat == 'O')
-            .Select(x => new BordNotification
+        var open = db.Bordereaus.Where(x => x.Etat == 'O');
+        // One GROUP BY over the open bordereaux' factures, not four correlated subqueries per bordereau.
+        var totals =
+            from f in db.Factures
+            where open.Select(b => b.NumBord).Contains(f.NumBord)
+            group f by f.NumBord into g
+            select new
+            {
+                NumBord = g.Key,
+                Nmbr = g.Count(),
+                Min = g.Min(f => f.DateFact),
+                Max = g.Max(f => f.DateFact),
+                Montant = g.Sum(f => f.MontOff + f.MontMaj + f.MontMajFae)
+            };
+
+        var bords = await (
+            from x in open
+            from t in totals.LeftJoin(t => t.NumBord == x.NumBord)
+            select new BordNotification
             {
                 NumBord = x.NumBord,
                 Center = x.Center!.Nom,
-                NmbrFact = x.Factures.Count(),
-                Min = x.Factures.Min(f => f.DateFact),
-                Max = x.Factures.Max(f => f.DateFact),
-                Montant = x.Factures.Sum(f => f.MontOff + f.MontMaj + f.MontMajFae)
+                NmbrFact = (int?)t.Nmbr ?? 0,
+                Min = t.Min,
+                Max = t.Max,
+                Montant = t.Montant
             })
             .ToListAsync();
 

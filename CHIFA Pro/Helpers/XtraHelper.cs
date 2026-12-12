@@ -18,6 +18,28 @@ public static class XtraHelper
     /// <summary>One load per grid: starting a new one cancels the query of the previous one.</summary>
     private static readonly ConditionalWeakTable<GridView, ReloadCancellation> GridLoads = new();
 
+    private static readonly ConditionalWeakTable<GridView, ReloadCancellation> FocusMoves = new();
+    private static readonly TimeSpan FocusSettleDelay = TimeSpan.FromMilliseconds(200);
+
+    /// <summary>
+    /// Runs <paramref name="action"/> once the focused row stops moving: holding an arrow key
+    /// sends one query for the row it stops on, not one per row it passes.
+    /// </summary>
+    public static async Task WhenFocusSettlesAsync(this GridView gridView, Func<Task> action)
+    {
+        var token = FocusMoves.GetValue(gridView, _ => new ReloadCancellation()).Next();
+        try
+        {
+            await Task.Delay(FocusSettleDelay, token);
+        }
+        catch (OperationCanceledException)
+        {
+            return;
+        }
+
+        await action();
+    }
+
     public static Task LoadDataAsync<T>(this GridView gridView, Func<ValueTask<IEnumerable<T>>> func,
         CancellationToken cancellationToken = default)
         => LoadDataAsync(gridView, _ => func(), cancellationToken);
@@ -143,8 +165,17 @@ public static class XtraHelper
         });
     }
 
+    // A grid on a tab page not shown yet has no handle of its own: Invoke marshals through the nearest
+    // parent that has one, so requiring the grid's own handle would drop its rows until a reload.
     private static bool CanUseControl(Control? control)
-        => control is { IsDisposed: false, Disposing: false, IsHandleCreated: true };
+    {
+        if (control is null or { IsDisposed: true } or { Disposing: true })
+            return false;
+        for (var c = control; c is not null; c = c.Parent)
+            if (c.IsHandleCreated)
+                return true;
+        return false;
+    }
 
     private static void TryInvoke(Control? control, Action action)
     {
@@ -182,6 +213,20 @@ public static class XtraHelper
                 ex.Log();
             }
         };
+    }
+
+    /// <summary>
+    /// Drops the empty bar a ribbon shows above its items. FrmMain is an MDI container: the ribbon then keeps its
+    /// page-header row for the MDI child buttons even with ShowPageHeadersMode = Hide. No MDI child is ever opened.
+    /// </summary>
+    public static void HideEmptyHeader(this DevExpress.XtraBars.Ribbon.RibbonControl ribbon)
+    {
+        ribbon.AllowMdiChildButtons = false;
+        // Any of these buttons alone keeps the page-header row visible.
+        ribbon.ShowExpandCollapseButton = DevExpress.Utils.DefaultBoolean.False;
+        ribbon.ShowDisplayOptionsMenuButton = DevExpress.Utils.DefaultBoolean.False;
+        ribbon.ShowFullScreenButton = DevExpress.Utils.DefaultBoolean.False;
+        ribbon.ShowSearchItem = false;
     }
 
     /// <summary>Width the columns need at their best fit, kept per grid to decide again when it is resized.</summary>
@@ -222,6 +267,30 @@ public static class XtraHelper
         grid.OptionsFind.FindNullPrompt = "...";
         grid.OptionsView.ShowFooter = true;
         grid.OptionsView.BestFitMaxRowCount = 40;
+    }
+
+    /// <summary>Bold on the shared <see cref="RowColors.KeyColumn"/> tint; a coloured row still shows its own colour.</summary>
+    public static void Emphasize(params DevExpress.XtraGrid.Columns.GridColumn[] columns)
+    {
+        foreach (var column in columns)
+        {
+            column.AppearanceCell.BackColor = RowColors.KeyColumn;
+            column.AppearanceCell.FontStyleDelta = FontStyle.Bold;
+            column.AppearanceCell.Options.UseBackColor = true;
+            column.AppearanceCell.Options.UseFont = true;
+        }
+    }
+
+    /// <summary>Writes <paramref name="text"/> in the middle of the grid once it is loaded with no row.</summary>
+    public static void ShowWhenEmpty(this GridView view, string text)
+    {
+        view.CustomDrawEmptyForeground += (_, e) =>
+        {
+            if (view.GridControl?.DataSource is null || view.RowCount > 0) return;
+            using var font = new Font(e.Appearance.Font.FontFamily, 11F);
+            TextRenderer.DrawText(e.Cache.Graphics, text, font, e.Bounds, Color.DimGray,
+                TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.WordBreak);
+        };
     }
 
     public static void Log(this Exception ex, bool showMessage = true, [CallerMemberName] string methodName = "",
@@ -309,7 +378,30 @@ public static class XtraHelper
         return localIp?.ToString() ?? "";
     }
 
-    public static async Task<string[]> ListAllDevicesOnLocalNetwork()
+    private static readonly TimeSpan NetworkScanLifetime = TimeSpan.FromMinutes(10);
+    private static readonly Lock NetworkScanLock = new();
+    private static Task<string[]>? _networkScan;
+    private static DateTime _networkScanStarted;
+
+    /// <summary>
+    /// The PCs answering a ping on the local /24. The sweep (253 pings) is shared and reused for a few minutes,
+    /// so opening Paramètres or the connection dialog again does not flood the network.
+    /// </summary>
+    public static Task<string[]> ListAllDevicesOnLocalNetwork()
+    {
+        lock (NetworkScanLock)
+        {
+            if (_networkScan is null || _networkScan.IsFaulted || DateTime.UtcNow - _networkScanStarted > NetworkScanLifetime)
+            {
+                _networkScanStarted = DateTime.UtcNow;
+                _networkScan = ScanLocalNetworkAsync();
+            }
+
+            return _networkScan;
+        }
+    }
+
+    private static async Task<string[]> ScanLocalNetworkAsync()
     {
         var activeIPs = new ConcurrentBag<string>();
         var localIp = GetThis_PC_IP_Address();
@@ -317,24 +409,20 @@ public static class XtraHelper
         if (!string.IsNullOrEmpty(localIp))
         {
             var baseIp = localIp[..(localIp.LastIndexOf('.') + 1)];
-            var tasks = Enumerable.Range(2, 254).AsParallel().Select(i =>
-            {
-                var ip = baseIp + i;
-                return Task.Run(async () =>
+            await Parallel.ForEachAsync(Enumerable.Range(2, 253), new ParallelOptions { MaxDegreeOfParallelism = 64 },
+                async (i, _) =>
                 {
-                    var ping = new Ping();
+                    var ip = baseIp + i;
+                    using var ping = new Ping();
                     try
                     {
                         var reply = await ping.SendPingAsync(ip, 500);
                         if (reply.Status == IPStatus.Success) activeIPs.Add(ip);
                     }
-                    catch
+                    catch (PingException)
                     {
-                        // Handle exceptions (e.g., network errors)
                     }
                 });
-            }).ToArray();
-            await Task.WhenAll(tasks);
         }
 
         activeIPs.Add("localhost");

@@ -14,6 +14,12 @@ public partial class FrmMain : XtraForm
     {
         _instance = this;
         InitializeComponent();
+        if (Icon.ExtractAssociatedIcon(Environment.ProcessPath!) is { } appIcon)
+        {
+            IconOptions.Icon = appIcon;
+            Icon = appIcon;
+            Notification.Icon = appIcon;
+        }
         Updater = new AppUpdater(this, components!,progressBar, statusStrip1, ShowNotification);
         SetStatisticsAccordionImages();
         _loginImage = accLogin.ImageOptions.Image;
@@ -98,7 +104,7 @@ public partial class FrmMain : XtraForm
     private void ApplyAccess()
     {
         var admin = AccessGuard.IsAdmin;
-        accLogin.Text = admin ? "DÉCONNEXION" : "CONNEXION ADMIN";
+        accLogin.Text = admin ? "Déconnexion" : "Connexion admin";
         accLogin.ImageOptions.Image = admin
             ? _logoutImage.Value ?? _loginImage
             : _loginImage;
@@ -199,6 +205,11 @@ public partial class FrmMain : XtraForm
     private void accRachat_Click(object sender, EventArgs e)
     {
         sender.NavigateTo<RachatAnticipeUc>();
+    }
+
+    private void accChroniques_Click(object sender, EventArgs e)
+    {
+        sender.NavigateTo<PrevisionChroniquesUc>();
     }
 
     private void accFactures_Click(object sender, EventArgs e)
@@ -340,7 +351,8 @@ public partial class FrmMain : XtraForm
     /// </summary>
     private async Task UpdateMobileServiceAsync()
     {
-        if (!Mobile.MobileLink.IsLinked || Mobile.AgentService.State != Mobile.AgentServiceState.Outdated)
+        // The service query and the DLL version reads stay off the UI thread while the dashboard paints.
+        if (!Mobile.MobileLink.IsLinked || await Task.Run(() => Mobile.AgentService.State) != Mobile.AgentServiceState.Outdated)
             return;
 
         var answer = XtraMessageBox.Show(this,
@@ -363,8 +375,8 @@ public partial class FrmMain : XtraForm
 
     private async Task<bool> EnsureDatabaseConnectionAsync()
     {
-
-        if (await DbChecker.CheckDbConnectionAsync())
+        // Program.Main has just connected: a third connection before the first screen only delays it.
+        if (DbChecker.IsConnected || await DbChecker.CheckDbConnectionAsync())
             return true;
 
         using var dialog = new ConnectionForm();
@@ -443,7 +455,8 @@ public partial class FrmMain : XtraForm
 
     private void timer_Tick(object sender, EventArgs e)
     {
-        txtSpring.Text = DateTime.Now.ToString("dddd, dd MMMM yyyy HH:mm:ss").ToUpperInvariant();
+        var now = DateTime.Now.ToString("dddd d MMMM yyyy · HH:mm:ss");
+        txtSpring.Text = char.ToUpper(now[0]) + now[1..];
     }
 
     private async void FrmMain_FormClosing(object sender, FormClosingEventArgs e)
@@ -453,7 +466,15 @@ public partial class FrmMain : XtraForm
             if (e.CloseReason == CloseReason.UserClosing)
             {
                 e.Cancel = true;
-                await MinimizeApp();
+                switch (CloseAppForm.Ask(this))
+                {
+                    case CloseChoice.Minimize:
+                        await MinimizeApp();
+                        break;
+                    case CloseChoice.Exit:
+                        Application.Exit();
+                        break;
+                }
             }
             else
             {
@@ -495,7 +516,7 @@ public partial class FrmMain : XtraForm
     {
         try
         {
-            foreach (var message in await BordereauAlerts.GetMessagesAsync())
+            foreach (var message in await Task.Run(BordereauAlerts.GetMessagesAsync))
                 await ShowNotification(message, ToolTipIcon.Warning);
         }
         catch (Exception ex)

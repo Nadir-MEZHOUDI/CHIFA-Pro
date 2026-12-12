@@ -57,7 +57,9 @@ internal static class DateFilter
     /// </summary>
     public static async Task ConfigureAsync(BarEditItem fromEdit, BarEditItem toEdit)
     {
-        await ChifaService.Instance.GetMinAndMaxDatesAsync();
+        // The first facture date does not move during a session: read it once, not on every screen open.
+        if (Period.MinDate == default)
+            await ChifaService.Instance.GetMinAndMaxDatesAsync();
 
         var fromRepo = (RepositoryItemDateEdit)fromEdit.Edit;
         var toRepo = (RepositoryItemDateEdit)toEdit.Edit;

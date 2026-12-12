@@ -4,6 +4,7 @@
  		<OutputType>WinExe</OutputType>
  		<UseWindowsForms>true</UseWindowsForms>
  		<RootNamespace>CHIFA.Pro</RootNamespace>
+		<AssemblyName>SmartCHIFA</AssemblyName>
    		<StartupObject>CHIFA.Pro.Program</StartupObject>
   		<Product>SmartCHIFA</Product>
   		<ApplicationIcon>Assets\Icon.ico</ApplicationIcon>
@@ -36,13 +37,11 @@
 	  <PackageReference Include="QRCoder" Version="1.*" />
 	  <PackageReference Include="ReportViewerCore.WinForms" Version="15.*" />
 	  <PackageReference Include="Serilog.Extensions.Logging" Version="10.*" />
-	  <PackageReference Include="Serilog.Sinks.Debug" Version="3.*" />
+	  <PackageReference Include="Serilog.Sinks.Debug" Version="3.*" Condition="'$(Configuration)' == 'Debug'" />
 	  <PackageReference Include="Serilog.Sinks.File" Version="7.*" />
 	  <PackageReference Include="SmartApp.Licensing.Client" Version="1.*" />
 	  <PackageReference Include="SmartApp.Telemetry.Client" Version="1.*" />
 	  <PackageReference Include="Velopack" Version="1.2.0" />
-	  <PackageReference Include="ZXing.Net" Version="0.16.*" />
-	  <PackageReference Include="ZXing.Net.Bindings.Windows.Compatibility" Version="0.16.*" />
  	</ItemGroup>
 
 	<ItemGroup>
@@ -69,6 +68,8 @@
 	</Target>
 	<Target Name="PublishAgentForService" AfterTargets="Publish">
 		<MSBuild Projects="..\CHIFA.Agent\CHIFA.Agent.csproj" Targets="Publish" Properties="Configuration=$(Configuration);RuntimeIdentifier=win-x64;SelfContained=false;PublishDir=$(PublishDir)agent\" />
+		<!-- Most of the agent's assemblies are byte-identical to SmartCHIFA's: ship them once (~19 MB). -->
+		<Exec Command="powershell.exe -NoProfile -ExecutionPolicy Bypass -File &quot;$(MSBuildThisFileDirectory)..\CHIFA.Agent\share-agent-files.ps1&quot; -AgentDir &quot;$([MSBuild]::NormalizePath('$(MSBuildProjectDirectory)', '$(PublishDir)', 'agent'))&quot;" />
 	</Target>
 
 </Project>
