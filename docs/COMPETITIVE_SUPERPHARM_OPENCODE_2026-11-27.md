@@ -209,7 +209,7 @@ Found in the audit, ordered by risk:
 4. **Telemetry may carry patient data**, with no opt-out (`Program.cs:74-102`, `XtraHelper.cs:173-249`) — Algerian law 18-07 exposure. Scrub exception payloads, add an opt-out.
 5. **Backup.** Manual `pg_dump`/`pg_restore` from the server PC only, no schedule, retention or pre-restore backup (`DbChecker.cs:311-408`). The competitor ships scheduled backup + restore.
 6. **Compliance.** The psychotrope register has no prescription number and the invoice-number column is hidden (`PsychotropesUc.cs:151-153`). That is an inspection finding waiting to happen.
-7. **Dead or unreachable code.** `PrevisionChroniquesUc` is not wired into navigation (while mobile has the relances list); `RejetDetailDto` is unused; `BtnDeleteFacture` has a handler but no button; `CHIFA.Stat Velopack.yml` points at a missing project; stray `nul` file.
+7. **Dead or unreachable code.** `PrevisionChroniquesUc` is not wired into navigation (while mobile has the relances list); `RejetDetailDto` is unused; `BtnDeleteFacture` has a handler but no button; `CHIFA.Stat Velopack.yml` pointed at a missing project (removed 2026-12-17); stray `nul` file.
 8. **Ops.** Log path `../logs/log.txt` can resolve under System32 (`Program.cs:37`); the startup update can restart without asking (`frmMain.cs:303→389`); restore runs `pg_restore -c` with no confirmation.
 
 **Data accuracy:** `ProductStat.Total = Qt × Max(PPA)` instead of `Sum(Mont)`; `BordStatDto.MontantFacture` and `DailyStat` divide by facture count (zero-facture risk). Small fixes, outsized trust value.

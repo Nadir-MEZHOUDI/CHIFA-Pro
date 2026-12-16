@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>خطة نقل ملفات التثبيت والتحديث من Azure إلى Cloudflare R2 — SmartCHIFA</title>
+<style>
+  :root { --ink:#1f2933; --muted:#5f6b7a; --line:#d9dee5; --bg:#f7f8fa; --card:#fff;
+          --ok:#1f7a4d; --warn:#a86400; --bad:#b42318; --acc:#0f5f73; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+         font:15px/1.75 "Segoe UI", Tahoma, "Noto Naskh Arabic", sans-serif; }
+  main { max-width:1040px; margin:0 auto; padding:32px 20px 80px; }
+  h1 { font-size:26px; margin:0 0 4px; }
+  h2 { font-size:20px; margin:40px 0 12px; padding-bottom:6px; border-bottom:2px solid var(--line); }
+  h3 { font-size:16px; margin:24px 0 8px; color:var(--acc); }
+  .meta { color:var(--muted); font-size:13px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:16px 20px; margin:12px 0; }
+  table { width:100%; border-collapse:collapse; background:var(--card); margin:10px 0; font-size:14px; }
+  th, td { border:1px solid var(--line); padding:7px 10px; text-align:right; vertical-align:top; }
+  th { background:#eef1f5; }
+  code, .ltr { direction:ltr; unicode-bidi:embed; font-family:Consolas, "Cascadia Mono", monospace; font-size:13px; }
+  code { background:#eef1f5; padding:1px 5px; border-radius:4px; }
+  pre { direction:ltr; text-align:left; background:#1f2933; color:#e6edf3; padding:12px 14px; border-radius:6px; overflow:auto; font-size:13px; line-height:1.5; }
+  .tag { display:inline-block; font-size:12px; padding:1px 8px; border-radius:10px; color:#fff; }
+  .ok { background:var(--ok); } .warn { background:var(--warn); } .bad { background:var(--bad); } .acc { background:var(--acc); }
+  .rec { border-inline-start:4px solid var(--ok); }
+  .phase { border-inline-start:4px solid var(--acc); }
+  ol.check li, ul.files li { margin:3px 0; }
+  ul.files { direction:ltr; text-align:left; font-family:Consolas, monospace; font-size:13px; }
+  .mock { border:1px solid var(--line); border-radius:6px; overflow:hidden; font-size:13px; background:#fff; }
+  .mock .bar { background:#0f5f73; color:#fff; padding:6px 12px; }
+  .mock .body { padding:14px; }
+  .btn { display:inline-block; background:#0f5f73; color:#fff; padding:8px 16px; border-radius:6px; text-decoration:none; }
+</style>
+</head>
+<body>
+<main>
+
+<h1>خطة نقل ملفات التثبيت والتحديث من Azure إلى Cloudflare R2</h1>
+<p class="meta">16 ديسمبر 2026 · الحالة: <b>موافق عليها (المقاربة A) — المرحلتان 1 و2 منفّذتان (16 ديسمبر 2026)</b> · المشروع: <code>CHIFA.Pro</code> (SmartCHIFA؛ CHIFA.Stat أُوقف في 17 ديسمبر 2026) · مبنية على النقل نفسه الذي نُفّذ اليوم لـ SmartPharm (commit <code>25acd56d</code> في مستودع SmartPharm)</p>
+
+<!-- ───────────────────────── 1 ───────────────────────── -->
+<h2>1. ملخص المشكلة</h2>
+<div class="card">
+<p>كل ملفات التثبيت والتحديث لـ SmartCHIFA تُخدَّم من حساب Azure Blob <code>nadirsmartapp</code> في US East. قِسنا اليوم تحميل <code>SmartCHIFA-win-Setup.exe</code> من الجزائر: <b>≈ 82 KB/s</b>، أي قرابة 18 دقيقة لملف تثبيت 85 ميغابايت، وكل تحديث كامل يمرّ بالبطء نفسه. نفس النقل لـ SmartPharm رفع السرعة إلى <b>≈ 1.43 MB/s</b> (×16) عبر Cloudflare R2.</p>
+<table>
+<tr><th>الحاوية في Azure</th><th>ما فيها</th><th>الملفات</th><th>الحجم</th><th>من يقرؤها</th></tr>
+<tr><td><code>smartchifa</code></td><td>تطبيق SmartCHIFA (معرّف Velopack: <code>SmartCHIFA</code>)</td><td>14</td><td>502 MB</td><td>كل التثبيتات الجديدة · <code>RenameMigration.UpdateFeedUrl</code></td></tr>
+<tr><td><code>chifa-pro</code></td><td>الجسر للأجهزة التي ما زالت مثبّتة باسم <code>CHIFA.Pro</code></td><td>33</td><td>1 287 MB</td><td>التثبيتات القديمة · <b>رابط التحميل في الموقع</b></td></tr>
+<tr><td><code>chifa-stat</code></td><td>تطبيق CHIFA.Stat <b>(متوقف)</b></td><td>8</td><td>295 MB</td><td>لا أحد: CHIFA.Stat لم يعد مستعملًا وحُذف الـ pipeline الخاص به. لا يُنقل، وتُحذف الحاوية</td></tr>
+</table>
+<p>المجموع بعد استبعاد <code>chifa-stat</code> ≈ 1.8 GB. مع حاوية SmartPharm (≈ 2.2 GB في دلو منفصل) نبقى تحت 10 GB المجانية في R2، ولا رسوم على التحميل (egress) في R2.</p>
+<p><b>القيد الحاكم:</b> رابط الـ feed مكتوب داخل التطبيق (<code>RenameMigration.FeedRoot</code>). كل جهاز مثبّت اليوم سيبقى يسأل Azure إلى أن يحصل على إصدار مبني بالرابط الجديد، لذلك <b>يجب أن يستمر الرفع إلى Azure بالتوازي</b> طوال فترة الانتقال.</p>
+</div>
+
+<!-- ───────────────────────── 2 ───────────────────────── -->
+<h2>2. مقاربات التنفيذ</h2>
+
+<div class="card">
+<h3>المقاربة A — دلو واحد مشترك <code>smartapp-downloads</code> على <code>download.smartappdz.org</code>، بنفس أسماء الحاويات كبادئات</h3>
+<p>ننسخ كل حاوية كما هي إلى بادئة بنفس الاسم: <code>smartchifa/</code> و <code>chifa-pro/</code>. الرابط يتغيّر في <b>المضيف فقط</b>:</p>
+<pre>https://nadirsmartapp.blob.core.windows.net/smartchifa  →  https://download.smartappdz.org/smartchifa</pre>
+<p>في الكود يكفي تغيير <code>FeedRoot</code> وحده؛ <code>UpdateFeedUrl</code> و <code>NewSetupUrl</code> يُبنيان منه. والدلو نفسه يستقبل لاحقًا بقية المشاريع التي ما زالت على Azure (CHIFA.Server، CHIFA.Reader، CHIFA.Edit، CHIFA.Fixs، Maharat، SmartApp.ChifaReader) كبادئات جديدة دون نطاق أو token إضافي لكل واحد.</p>
+</div>
+
+<div class="card">
+<h3>المقاربة B — دلو ونطاق فرعي لكل feed</h3>
+<p>دلوان (<code>smartchifa</code> و <code>chifa-pro</code>) كلٌّ بنطاقه، مثل <code>smartchifa-dl.smartappdz.org</code>. عزل أقوى (token لكل تطبيق)، لكن نطاقان و tokenان، والكود يحتاج خريطة اسم ← نطاق بدل تبديل المضيف، ويتكرر ذلك مع كل مشروع لاحق.</p>
+</div>
+
+<div class="card">
+<h3>المقاربة C — إبقاء Azure ووضع Cloudflare أمامه (Worker proxy + cache)</h3>
+<p>Worker على <code>download.smartappdz.org</code> يمرّر الطلبات إلى Azure ويُبقي الملفات في cache Cloudflare. لا نسخ ولا تغيير في الرفع. لكن أول تحميل لكل ملف في كل موقع edge يبقى بطيئًا، وتكاليف egress في Azure تبقى، والـ cache لا يضمن بقاء ملفات 150 MB، وتحديث <code>releases.win.json</code> يحتاج قواعد عدم-cache دقيقة. يصلح حلًا مؤقتًا فقط.</p>
+</div>
+
+<!-- ───────────────────────── 3 ───────────────────────── -->
+<h2>3. جدول المقارنة</h2>
+<table>
+<tr><th>المعيار</th><th>A — دلو مشترك</th><th>B — دلو لكل feed</th><th>C — proxy أمام Azure</th></tr>
+<tr><td>التعقيد</td><td><span class="tag ok">منخفض</span> نطاق و token واحد، تبديل مضيف</td><td><span class="tag warn">متوسط</span> نطاقان و tokenان</td><td><span class="tag warn">متوسط</span> Worker + قواعد cache</td></tr>
+<tr><td>السرعة للمستخدم</td><td><span class="tag ok">عالية</span> R2 في أوروبا الغربية</td><td><span class="tag ok">عالية</span></td><td><span class="tag warn">متفاوتة</span> أول طلب من الولايات المتحدة</td></tr>
+<tr><td>الصيانة</td><td><span class="tag ok">سهلة</span> المشاريع القادمة = بادئة جديدة</td><td><span class="tag warn">تتضاعف</span> مع كل مشروع</td><td><span class="tag bad">صعبة</span> كودان (Azure + Worker)</td></tr>
+<tr><td>التكلفة</td><td>0 $ تحت 10 GB</td><td>0 $ تحت 10 GB</td><td>egress في Azure يبقى</td></tr>
+<tr><td>الوقت</td><td>≈ نصف يوم + فترة انتقال</td><td>≈ يوم + فترة انتقال</td><td>≈ نصف يوم، وحل غير نهائي</td></tr>
+<tr><td>العزل بين التطبيقات</td><td>token واحد يكتب في كل البادئات</td><td>كامل</td><td>—</td></tr>
+</table>
+
+<!-- ───────────────────────── 4 ───────────────────────── -->
+<h2>4. المقاربة الموصى بها: A</h2>
+<div class="card rec">
+<p><b>A</b> لأن تغيير الكود يصبح سطرًا واحدًا (<code>FeedRoot</code>)، ولأن تبديل المضيف مع الإبقاء على أسماء الحاويات يجعل التحقق آليًا (ملف بملف، نفس المسار)، ولأن الدلو المشترك يجهّز نقل بقية مشاريع SmartApp. العزل الأضعف في الـ token مقبول: كل هذه المشاريع تُنشَر من جهاز واحد ومن pipeline واحد.</p>
+<p>النطاق <code>download.smartappdz.org</code> متاح: الـ zone <code>smartappdz.org</code> في Cloudflare على الحساب نفسه، ولا يوجد سجل لـ <code>download</code> ولا wildcard (تحقّقنا اليوم بـ <code>nslookup</code>). R2 مفعّل على الحساب منذ اليوم.</p>
+<p><b>طريقة الرفع:</b> <code>aws s3 cp --recursive</code> إلى R2، لأنه ينسخ الملفات كما يفعل <code>azcopy copy</code> اليوم ولا يحذف شيئًا. <code>vpk upload s3</code> (المستعمل في SmartPharm) يعيد كتابة <code>releases.win.json</code> ويحذف مع <code>--keepMaxReleases</code>، وهذا قد يتعارض مع خطوة «Keep delta history» التي تضيف deltas قديمة إلى الـ feed.</p>
+</div>
+
+<!-- ───────────────────────── 5 ───────────────────────── -->
+<h2>5. الملفات المتأثرة</h2>
+<ul class="files">
+  <li>CHIFA Pro/Helpers/RenameMigration.cs  — FeedRoot (line 17); NewSetupUrl and UpdateFeedUrl follow it</li>
+  <li>CHIFA.Pro.Velopack.yml  — feeds (lines 6, 8), "Download latest" (line 109), R2 upload step (new), delta-history listing (Azure ?comp=list → S3 ListObjectsV2)</li>
+  <li>publish.bat  (gitignored)  — vpk download URL, azcopy + aws s3 cp, R2 credentials from %USERPROFILE%\.smartapp\r2.cmd</li>
+  <li>publish-local.bat  (gitignored)  — vpk download URL (lines 31-35, 90)</li>
+  <li>website/index.html  — lines 109 (JSON-LD downloadUrl), 568, 657, 987</li>
+  <li>website/ar/index.html  — generated: node deploy/website/build-ar.mjs (lines 110, 570, 659, 989)</li>
+  <li>website/comment-ca-marche/index.html  — lines 233, 475</li>
+  <li>Azure DevOps: release pipeline that uploads the build artifacts (not in this repo) + new variable group r2-smartapp</li>
+</ul>
+
+<!-- ───────────────────────── 6 ───────────────────────── -->
+<h2>6. المخاطر والنقاط الحساسة</h2>
+<table>
+<tr><th>#</th><th>الخطر</th><th>المعالجة</th></tr>
+<tr><td>1</td><td><b>الأجهزة المثبّتة تقرأ Azure</b> حتى تصلها نسخة مبنية بالرابط الجديد. أي إيقاف مبكر للرفع إلى Azure يوقف تحديثها نهائيًا</td><td>رفع مزدوج إلى أن تُظهر بيانات الترخيص/الـ gateway أن كل الأجهزة على إصدار ≥ إصدار الانتقال، ثم مهلة إضافية لا تقل عن شهر</td></tr>
+<tr><td>2</td><td><b>جسر CHIFA.Pro</b>: الأجهزة القديمة تقرأ <code>chifa-pro</code> على Azure، ثم تحمّل <code>SmartCHIFA-win-Setup.exe</code> من <code>NewSetupUrl</code></td><td>الجسر الجديد يأخذ الرابطين من R2؛ الجسر القديم يبقى يعمل لأن Azure يبقى محدّثًا</td></tr>
+<tr><td>3</td><td><b>خطوة «Keep delta history»</b> تستعمل قائمة Azure (<code>?restype=container&amp;comp=list</code>). نطاق R2 العام <b>لا يعرض قائمة</b></td><td>استعمال <code>aws s3api list-objects-v2</code> بمفاتيح R2 على الـ S3 endpoint، مع <code>--prefix smartchifa/SmartCHIFA-</code></td></tr>
+<tr><td>4</td><td>إصدارات AWS CLI الحديثة ترسل checksums (CRC) افتراضيًا؛ قد يرفضها R2 في بعض الحالات</td><td>ضبط <code>AWS_REQUEST_CHECKSUM_CALCULATION=WHEN_REQUIRED</code> و <code>AWS_DEFAULT_REGION=auto</code> إذا فشل الرفع</td></tr>
+<tr><td>5</td><td>أسرار الـ pipeline لا تصل إلى سكربتات PowerShell تلقائيًا</td><td>variable group <code>r2-smartapp</code> بمتغيرات secret، وتمريرها صراحة عبر <code>env:</code> في كل خطوة</td></tr>
+<tr><td>6</td><td><b>المستودع عام على GitHub</b></td><td><code>publish.bat</code> و <code>publish-local.bat</code> في <code>.gitignore</code> (تحقّقنا)؛ مفاتيح R2 تذهب إلى <code>%USERPROFILE%\.smartapp\r2.cmd</code> وإلى variable group فقط، ولا تُكتب في أي ملف YAML</td></tr>
+<tr><td>7</td><td>مفتاح حساب Azure و SAS نفسه مشتركان مع SmartPharm وبقية المشاريع</td><td>لا تدوير ولا حذف للحساب قبل أن تتوقف <b>كل</b> المشاريع عن الرفع إليه؛ الحذف النهائي يكون لحاويات SmartCHIFA فقط</td></tr>
+<tr><td>8</td><td>الموقع يربط زر التحميل بـ <code>chifa-pro/CHIFA.Pro-win-Setup.exe</code> (مثبّت الجسر) وليس بـ SmartCHIFA مباشرة</td><td>قرار مطلوب: الأرجح ربطه بـ <code>smartchifa/SmartCHIFA-win-Setup.exe</code> في الخطوة نفسها (انظر الأسئلة المفتوحة)</td></tr>
+<tr><td>9</td><td>CHIFA.Stat أُوقف، لكن حاوية <code>chifa-stat</code> في Azure وبادئة <code>chifa-stat/</code> في R2 (نُسخت في المرحلة 2) ما زالتا موجودتين</td><td>لا رفع مزدوج لها. تُحذفان معًا (انظر المرحلة 6)</td></tr>
+<tr><td>10</td><td>cache Cloudflare قد يقدّم ملف Setup قديمًا بعد نشر جديد</td><td>تحقّقنا في SmartPharm: <code>cf-cache-status: DYNAMIC</code> (لا cache) لملفات R2 دون Cache-Control. نعيد التحقق، ولا نضيف قواعد cache لـ <code>*.json</code></td></tr>
+<tr><td>11</td><td>R2 يبدأ بالفوترة فوق 10 GB (0.015 $/GB، ثم 0.0185 $ للاشتراكات الجديدة من 1 يناير 2027)</td><td>الحجم المتوقع ≈ 4.3 GB مع SmartPharm. <code>azcopy</code> و <code>aws s3 cp</code> لا يحذفان شيئًا؛ إضافة قاعدة lifecycle أو تنظيف يدوي للحزم الأقدم من 20 إصدارًا لاحقًا</td></tr>
+</table>
+
+<!-- ───────────────────────── 7 ───────────────────────── -->
+<h2>7. شكل النتيجة (الروابط وزر التحميل)</h2>
+<table>
+<tr><th>الاستعمال</th><th>قبل</th><th>بعد</th></tr>
+<tr><td>Feed SmartCHIFA</td><td class="ltr">nadirsmartapp.blob.core.windows.net/smartchifa</td><td class="ltr">download.smartappdz.org/smartchifa</td></tr>
+<tr><td>Feed الجسر</td><td class="ltr">nadirsmartapp.blob.core.windows.net/chifa-pro</td><td class="ltr">download.smartappdz.org/chifa-pro</td></tr>
+<tr><td>مثبّت الموقع</td><td class="ltr">…/chifa-pro/CHIFA.Pro-win-Setup.exe</td><td class="ltr">download.smartappdz.org/smartchifa/SmartCHIFA-win-Setup.exe</td></tr>
+</table>
+<div class="mock">
+  <div class="bar">smartchifa.smartappdz.org — قسم التحميل</div>
+  <div class="body">
+    <p><b>ثبّت SmartCHIFA في دقائق.</b><br>ملف واحد تشغّله على الحاسوب الذي يوجد فيه برنامج الشفاء.</p>
+    <a class="btn" href="#">تحميل SmartCHIFA</a> <span class="meta">≈ 85 ميغابايت · ≈ دقيقة واحدة بدل ≈ 18 دقيقة</span>
+    <p class="meta ltr" style="text-align:left">href="https://download.smartappdz.org/smartchifa/SmartCHIFA-win-Setup.exe"</p>
+  </div>
+</div>
+
+<!-- ───────────────────────── 8 ───────────────────────── -->
+<h2>8. قائمة التنفيذ (بالترتيب)</h2>
+
+<div class="card phase">
+<h3>المرحلة 1 — Cloudflare (دون أي أثر على المستخدمين) <span class="tag ok">منفّذة</span></h3>
+<p class="meta">16 ديسمبر 2026: الدلو <code>smartapp-downloads</code> (WEUR)، النطاق <code>download.smartappdz.org</code> مربوط، الـ token <code>smartapp-publish</code> (Object R/W على هذا الدلو فقط)، المفاتيح في <code>%USERPROFILE%\.smartapp\r2.cmd</code>. الـ variable group في Azure DevOps لم يُنشأ بعد (يُنجز مع المرحلة 3).</p>
+<ol class="check">
+  <li>إنشاء الدلو <code>smartapp-downloads</code> (Automatic → Western Europe، Standard).</li>
+  <li>ربط النطاق <code>download.smartappdz.org</code> بالدلو (Settings → Custom Domains)، والانتظار حتى الحالة Active.</li>
+  <li>إنشاء Account API token باسم <code>smartapp-publish</code>: Object Read &amp; Write على <code>smartapp-downloads</code> فقط.</li>
+  <li>حفظ المفاتيح في <code>%USERPROFILE%\.smartapp\r2.cmd</code> (<code>R2_ACCESS_KEY_ID</code>، <code>R2_SECRET_ACCESS_KEY</code>، <code>R2_ENDPOINT</code>، <code>R2_BUCKET</code>).</li>
+  <li>إنشاء variable group <code>r2-smartapp</code> في Azure DevOps بنفس المتغيرات (المفتاحان secret)، وربطه بالـ pipelines.</li>
+</ol>
+</div>
+
+<div class="card phase">
+<h3>المرحلة 2 — نسخ الملفات الحالية وتحقق <span class="tag ok">منفّذة</span></h3>
+<p class="meta">16 ديسمبر 2026: 55 ملفًا نُسخت دون أي فشل (14 + 33 + 8). كل الأحجام مطابقة لـ Azure ملفًا بملف، و<code>releases.win.json</code> مطابق بايتًا ببايت في البادئات الثلاث. <code>cf-cache-status: DYNAMIC</code>. السرعة من الـ VPS ≈ 65 MB/s. قياس السرعة من جهاز التطوير غير حاسم اليوم (الاتصال المحلي كان مزدحمًا: حتى <code>download.smartpharm.cc</code> نزل إلى 75–150 KB/s)، فيُعاد قبل المرحلة 4. لم يُشغَّل <code>vpk download http</code> على الرابط الجديد بعد.</p>
+<ol class="check">
+  <li>تشغيل سكربت النسخ على الـ VPS (نسخة من سكربت SmartPharm مع بادئة): لكل حاوية <code>smartchifa</code>، <code>chifa-pro</code>، <code>chifa-stat</code>، تحميل كل ملف من Azure ورفعه إلى <code>smartapp-downloads/&lt;container&gt;/&lt;file&gt;</code> بـ <code>curl --aws-sigv4</code>. تمرير المفاتيح عبر stdin وملف config مؤقت بصلاحية 600 يُحذف في النهاية.</li>
+  <li>مقارنة عدد الملفات وأحجامها لكل بادئة (14 / 33 / 8)، ومقارنة <code>releases.win.json</code> بايتًا ببايت مع Azure.</li>
+  <li><code>vpk download http --url https://download.smartappdz.org/smartchifa</code> في مجلد مؤقت: يجب أن يجد الإصدار الأخير ويطابق الـ checksum.</li>
+  <li>قياس السرعة من جهاز التطوير (هدف ≥ 1 MB/s) والتحقق من <code>cf-cache-status</code> على Setup.exe و releases.win.json.</li>
+</ol>
+</div>
+
+<div class="card phase">
+<h3>المرحلة 3 — رفع مزدوج (Azure + R2) دون تغيير التطبيق</h3>
+<ol class="check">
+  <li>تحديد مكان الرفع الفعلي إلى Azure في Azure DevOps (الـ YAML ينشر artifacts فقط؛ الرفع في release pipeline خارج المستودع).</li>
+  <li>إضافة خطوة رفع إلى R2 بعد رفع Azure لكل feed:
+<pre>aws s3 cp "$(Build.ArtifactStagingDirectory)/Releases/SmartCHIFA" "s3://$env:R2_BUCKET/smartchifa/" `
+  --recursive --endpoint-url $env:R2_ENDPOINT</pre>
+  مع <code>env:</code> لـ <code>AWS_ACCESS_KEY_ID</code> و <code>AWS_SECRET_ACCESS_KEY</code> و <code>AWS_DEFAULT_REGION=auto</code>. نفس الشيء لـ <code>chifa-pro</code>.</li>
+  <li><code>publish.bat</code>: قراءة <code>r2.cmd</code>، رفع <code>azcopy</code> كما هو ثم <code>aws s3 cp --recursive</code> إلى R2، والتوقف برسالة واضحة إذا فشل أحدهما. تثبيت AWS CLI محليًا: <code>winget install Amazon.AWSCLI</code>.</li>
+  <li>نشر إصدار واحد بهذه الحالة، ثم التحقق من أن <code>releases.win.json</code> في R2 مطابق لنظيره في Azure.</li>
+</ol>
+</div>
+
+<div class="card phase">
+<h3>المرحلة 4 — تحويل المصدر إلى R2</h3>
+<ol class="check">
+  <li><code>RenameMigration.FeedRoot</code> ← <code>https://download.smartappdz.org</code>.</li>
+  <li>في <code>CHIFA.Pro.Velopack.yml</code>: روابط الـ feeds (السطران 6 و 8) ← R2، فيصبح <code>vpk download http</code> يقرأ من R2.</li>
+  <li>خطوة «Keep delta history»: استبدال قائمة Azure بـ <code>aws s3api list-objects-v2 --bucket $env:R2_BUCKET --prefix "smartchifa/$id-" --endpoint-url $env:R2_ENDPOINT</code> وقراءة <code>Contents[].Key</code> بعد حذف البادئة.</li>
+  <li><code>publish-local.bat</code> ← R2.</li>
+  <li>نشر الإصدار الانتقالي (يُرفع إلى الاثنين). الأجهزة الحالية تأخذه من Azure، وبعده تقرأ من R2.</li>
+  <li>اختبار على جهاز نظيف أو VM: تثبيت إصدار سابق من Azure، التحديث إلى الإصدار الانتقالي، ثم نشر إصدار تجريبي ثانٍ والتأكد من وصوله عبر R2 (سجل Velopack يذكر الرابط).</li>
+  <li>اختبار الجسر: جهاز مثبّت باسم <code>CHIFA.Pro</code> يتحدّث ثم يثبّت SmartCHIFA من <code>NewSetupUrl</code> الجديد.</li>
+</ol>
+</div>
+
+<div class="card phase">
+<h3>المرحلة 5 — الموقع</h3>
+<ol class="check">
+  <li>استبدال الروابط في <code>website/index.html</code> (4) و <code>website/comment-ca-marche/index.html</code> (2)، ثم <code>node deploy/website/build-ar.mjs</code> لتوليد <code>website/ar/index.html</code>.</li>
+  <li>نشر الموقع إلى <code>/var/www/smartapp/smartchifa</code> على الـ VPS والتحقق من الأزرار والـ JSON-LD.</li>
+</ol>
+</div>
+
+<div class="card phase">
+<h3>المرحلة 6 — إنهاء الانتقال</h3>
+<ol class="check">
+  <li>حذف حاوية <code>chifa-stat</code> من Azure وبادئة <code>chifa-stat/</code> من R2 (CHIFA.Stat متوقف، يمكن تنفيذ ذلك في أي وقت).</li>
+  <li>متابعة الإصدارات المثبّتة (بيانات الترخيص / الـ gateway) حتى لا يبقى جهاز تحت الإصدار الانتقالي، ثم شهر إضافي.</li>
+  <li>إزالة الرفع إلى Azure من الـ pipeline و <code>publish.bat</code>.</li>
+  <li>بعد شهر آخر دون طلبات تُذكر على الحاويتين (Azure metrics): حذف <code>smartchifa</code> و <code>chifa-pro</code> من Azure.</li>
+  <li>تدوير مفتاح حساب Azure و SAS فقط بعد أن تتوقف كل المشاريع الأخرى عن الرفع إليه.</li>
+  <li>ملاحظة الإصدار: «تحميل وتحديثات أسرع» في ملاحظات الإصدار الانتقالي.</li>
+</ol>
+</div>
+
+<!-- ───────────────────────── 9 ───────────────────────── -->
+<h2>9. التراجع</h2>
+<div class="card">
+<p>طوال فترة الرفع المزدوج يبقى Azure محدّثًا بالكامل. إذا ظهرت مشكلة في R2: إعادة <code>FeedRoot</code> وروابط الـ YAML والموقع إلى Azure ونشر إصدار؛ الأجهزة التي انتقلت إلى R2 تأخذ هذا الإصدار من R2 (ما زال يُرفع إليه) ثم تعود إلى Azure. لا شيء في هذه الخطة يحذف ملفًا من Azure قبل المرحلة 6.</p>
+</div>
+
+<!-- ───────────────────────── 10 ───────────────────────── -->
+<h2>10. أسئلة مفتوحة</h2>
+<div class="card">
+<ol>
+  <li>هل يُربط زر التحميل في الموقع بمثبّت <b>SmartCHIFA</b> مباشرة بدل مثبّت الجسر CHIFA.Pro؟ (الموصى به: نعم.)</li>
+  <li>أين يتم الرفع إلى Azure في Azure DevOps (اسم الـ release pipeline)؟</li>
+  <li>الاسم: <code>download.smartappdz.org</code> أم نطاق خاص بـ SmartCHIFA مثل <code>dl.smartchifa…</code>؟ (الموصى به: الأول، لأنه يخدم كل مشاريع SmartApp.)</li>
+</ol>
+</div>
+
+</main>
+</body>
+</html>
