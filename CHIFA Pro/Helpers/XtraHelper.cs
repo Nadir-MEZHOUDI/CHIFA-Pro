@@ -37,6 +37,9 @@ public static class XtraHelper
             return;
         }
 
+        // The page may have closed during the delay: its views then have no GridControl.
+        if (!CanUseControl(gridView.GridControl)) return;
+
         await action();
     }
 

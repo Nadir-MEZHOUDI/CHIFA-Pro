@@ -149,7 +149,7 @@ namespace CHIFA.Pro.Mobile
             _btnCopy.Appearance.Font = new Font("Microsoft Sans Serif", 10.2F);
             _btnCopy.Appearance.Options.UseFont = true;
             _btnCopy.Enabled = false;
-            _btnCopy.ImageOptions.ImageUri.Uri = "Copy;Size16x16";
+            _btnCopy.ImageOptions.Image = MobileLinkForm.CopyImage;
             _btnCopy.Location = new Point(510, 380);
             _btnCopy.Margin = new Padding(4);
             _btnCopy.Name = "_btnCopy";

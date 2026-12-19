@@ -414,7 +414,19 @@ Vérifiez l'installation du dossier « CHIFA_OFFICINE_DB » dans le chemin CHIFA
 
         try
         {
-            Directory.CreateDirectory(AppSettings.Default.ChifaBackup);
+            try
+            {
+                Directory.CreateDirectory(AppSettings.Default.ChifaBackup);
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                // A missing drive or read-only folder on the customer's PC, not a bug: tell them, report nothing.
+                Serilog.Log.Warning(ex, "Backup folder {Folder} unavailable", AppSettings.Default.ChifaBackup);
+                XtraMessageBox.Show($"Le dossier de sauvegarde « {AppSettings.Default.ChifaBackup} » est inaccessible.\n{ex.Message}",
+                    @"Sauvegarde", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
             var backupFile = Path.Combine(AppSettings.Default.ChifaBackup, BackupFileName);
             await RunPgToolAsync(AppSettings.Default.ChifaDump, $"""-c -Ft -f "{backupFile}" """,
                 @"Sauvegarde", @"Sauvegarde effectuée avec succès.", @"Échec de la sauvegarde.");

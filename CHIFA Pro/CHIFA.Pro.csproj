@@ -48,6 +48,7 @@
 	  <EmbeddedResource Include="Reports\Facture.rdlc" />
 	  <EmbeddedResource Include="Reports\Verso_Ord.rdlc" />
 	  <EmbeddedResource Include="Assets\Unlock_32x32.png" LogicalName="CHIFA.Pro.Assets.Unlock_32x32.png" />
+	  <EmbeddedResource Include="Assets\Copy_16x16.png" LogicalName="CHIFA.Pro.Assets.Copy_16x16.png" />
 	</ItemGroup>
 	<ItemGroup>
 	  <None Remove="Reports\Facture.rdlc" />

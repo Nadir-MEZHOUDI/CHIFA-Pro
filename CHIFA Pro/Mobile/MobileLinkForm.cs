@@ -15,6 +15,10 @@ public sealed partial class MobileLinkForm : XtraForm
     /// <summary>Not asked again during this session of SmartCHIFA once the user refused the Windows prompt.</summary>
     private static bool _serviceDeclined;
 
+    /// <summary>Embedded: Release builds ship without DevExpress.Images, so an ImageUri icon throws there.</summary>
+    internal static readonly Image? CopyImage =
+        typeof(MobileLinkForm).Assembly.GetManifestResourceStream("CHIFA.Pro.Assets.Copy_16x16.png") is { } s ? Image.FromStream(s) : null;
+
     private PairingCodeResponse? _code;
     private List<LinkedDevice> _devices = [];
     private bool _busy;
